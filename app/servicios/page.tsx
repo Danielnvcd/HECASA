@@ -1,0 +1,117 @@
+import type { Metadata } from "next";
+import { CtaBand } from "@/components/cta-band";
+import { PageIntro } from "@/components/page-intro";
+import { ProcessSteps } from "@/components/process-steps";
+import { JsonLd } from "@/components/ui/json-ld";
+import { Photo } from "@/components/ui/photo";
+import { Reveal } from "@/components/ui/reveal";
+import { SectionHeader } from "@/components/ui/section-header";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { services } from "@/lib/services";
+import { siteUrl } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Servicios de carpintería en Puebla",
+  description:
+    "Muebles a medida, cocinas integrales, closets y vestidores, mobiliario residencial y comercial. Fabricación e instalación en Puebla.",
+  path: "/servicios",
+});
+
+export default function ServiciosPage() {
+  return (
+    <>
+      <PageIntro
+        label="Servicios"
+        title="Carpintería a medida para cada espacio"
+        lead="Soluciones de carpintería y mobiliario diseñadas para cada espacio. Fabricamos e instalamos en Puebla y su zona metropolitana."
+      />
+
+      <div className="wrap pb-24 md:pb-32">
+        {services.map((service, index) => {
+          const imageLeft = index % 2 === 1;
+          return (
+            <Reveal
+              as="article"
+              key={service.slug}
+              className="border-t border-rule py-12 md:py-20"
+            >
+              <div
+                id={service.slug}
+                className="grid scroll-mt-28 gap-x-8 gap-y-10 md:grid-cols-12"
+              >
+                <div
+                  className={`md:row-start-1 ${
+                    imageLeft
+                      ? "md:col-span-5 md:col-start-8"
+                      : "md:col-span-6 md:col-start-1"
+                  }`}
+                >
+                  <p className="type-label text-graphite">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <h2 className="type-h2 mt-6">{service.title}</h2>
+                  <p className="type-body mt-6 max-w-md text-graphite">
+                    {service.body}
+                  </p>
+                </div>
+
+                <figure
+                  className={`md:row-start-1 ${
+                    imageLeft
+                      ? "md:col-span-6 md:col-start-1"
+                      : "md:col-span-5 md:col-start-8"
+                  }`}
+                >
+                  <Photo
+                    src={service.image.src}
+                    alt={service.image.alt}
+                    shape={imageLeft ? "landscape" : "portrait"}
+                    sizes="(min-width: 768px) 42vw, 100vw"
+                  />
+                </figure>
+              </div>
+            </Reveal>
+          );
+        })}
+      </div>
+
+      <section aria-labelledby="proceso" className="wrap pb-24 md:pb-32">
+        <SectionHeader
+          id="proceso"
+          label="Cómo trabajamos"
+          title="Nuestro proceso"
+          lead="El mismo camino en todos los proyectos, del primer contacto a la instalación."
+        />
+        <ProcessSteps />
+      </section>
+
+      <CtaBand />
+
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: "Inicio", path: "/" },
+            { name: "Servicios", path: "/servicios" },
+          ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "Servicios de HECASA",
+            itemListElement: services.map((service, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              item: {
+                "@type": "Service",
+                name: service.title,
+                description: service.summary,
+                serviceType: service.title,
+                provider: { "@id": `${siteUrl}/#hecasa` },
+                areaServed: { "@type": "City", name: "Puebla" },
+              },
+            })),
+          },
+        ]}
+      />
+    </>
+  );
+}

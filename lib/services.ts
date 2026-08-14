@@ -1,0 +1,98 @@
+export type Service = {
+  slug: string;
+  title: string;
+  /** Una línea. Describe el trabajo, no lo adjetiva. */
+  summary: string;
+  /** Párrafo para la página /servicios. */
+  body: string;
+  image: {
+    src: string;
+    alt: string;
+  };
+};
+
+export const services: Service[] = [
+  {
+    slug: "muebles-a-medida",
+    title: "Muebles a medida",
+    summary: "Piezas diseñadas para un espacio y unas medidas concretas.",
+    body: "Mesas, libreros, escritorios, cabeceras y muebles de apoyo fabricados a partir del levantamiento del espacio. Definimos proporción, materiales y acabado antes de cortar la primera pieza.",
+    image: {
+      src: "/images/servicios/muebles-a-medida.jpg",
+      alt: "Mesa de madera maciza fabricada a medida en el taller de HECASA",
+    },
+  },
+  {
+    slug: "cocinas-integrales",
+    title: "Cocinas integrales",
+    summary: "Gabinetes, cubiertas y herrajes resueltos como un solo conjunto.",
+    body: "Diseñamos la cocina alrededor del uso real: alturas de trabajo, orden interior, ventilación de electrodomésticos y herrajes que soporten el uso diario. Fabricación e instalación completas.",
+    image: {
+      src: "/images/servicios/cocinas-integrales.jpg",
+      alt: "Cocina integral de madera con gabinetes a piso y alacena superior",
+    },
+  },
+  {
+    slug: "closets-y-vestidores",
+    title: "Closets y vestidores",
+    summary: "Organización interior planeada prenda por prenda.",
+    body: "Distribución interior según lo que se guarda: colgado largo y corto, cajonería, entrepaños, zapateras y accesorios. Puertas corredizas, abatibles o vestidor abierto.",
+    image: {
+      src: "/images/servicios/closets-y-vestidores.jpg",
+      alt: "Vestidor a medida con entrepaños, cajonería y colgado en madera",
+    },
+  },
+  {
+    slug: "mobiliario-residencial",
+    title: "Mobiliario residencial",
+    summary: "Carpintería fija para casa: muros, paneles y muebles de baño.",
+    body: "Muebles de TV, paneles de muro, lambrines, muebles de lavabo, bancas y todo el trabajo de carpintería que se integra a la obra sin verse añadido.",
+    image: {
+      src: "/images/servicios/mobiliario-residencial.jpg",
+      alt: "Panel de muro y mueble bajo de madera en una sala",
+    },
+  },
+  {
+    slug: "mobiliario-comercial",
+    title: "Mobiliario comercial",
+    summary: "Barras, mostradores y exhibidores para operación diaria.",
+    body: "Mobiliario para locales, oficinas y cafeterías, con materiales y herrajes elegidos por resistencia al uso intensivo y por facilidad de mantenimiento.",
+    image: {
+      src: "/images/servicios/mobiliario-comercial.jpg",
+      alt: "Barra de madera y mostrador fabricados para un local comercial",
+    },
+  },
+  {
+    slug: "proyectos-especiales",
+    title: "Proyectos especiales",
+    summary: "Piezas fuera de estándar, resueltas desde el detalle constructivo.",
+    body: "Escaleras, celosías, puertas, remates y piezas que no existen en catálogo. Trabajamos a partir de plano, render o levantamiento en sitio.",
+    image: {
+      src: "/images/servicios/proyectos-especiales.jpg",
+      alt: "Detalle de una pieza de carpintería especial en proceso de fabricación",
+    },
+  },
+];
+
+export const process = [
+  {
+    step: "01",
+    title: "Consulta",
+    body: "Cuéntanos qué necesitas. Visitamos el espacio o revisamos tus planos y medidas.",
+  },
+  {
+    step: "02",
+    title: "Propuesta",
+    body: "Definimos materiales, medidas, herrajes y acabado, con costo y tiempo por escrito.",
+  },
+  {
+    step: "03",
+    title: "Fabricación",
+    body: "Construimos el proyecto en taller, con control de medidas antes de salir.",
+  },
+  {
+    step: "04",
+    title: "Instalación",
+    body: "Llevamos e instalamos el mobiliario, ajustamos herrajes y entregamos limpio.",
+  },
+] as const;

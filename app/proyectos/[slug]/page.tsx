@@ -47,14 +47,14 @@ export default async function ProyectoPage({ params }: Params) {
           <p className="type-lead mt-6 text-graphite">{project.location}</p>
         </header>
 
-        <div className="relative aspect-[4/5] w-full bg-bone md:aspect-[16/9]">
+        <div className="relative aspect-[4/5] w-full overflow-hidden bg-bone md:aspect-[16/9]">
           <Image
             src={project.cover.src}
             alt={project.cover.alt}
             fill
             priority
             sizes="100vw"
-            className="object-cover"
+            className="entra-imagen object-cover"
           />
         </div>
 

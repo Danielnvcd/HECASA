@@ -12,10 +12,12 @@ export function PageIntro({
 }) {
   return (
     <div className="wrap pb-16 pt-16 md:pb-24 md:pt-24">
-      <p className="type-label text-graphite">{label}</p>
-      <h1 className="type-h1 mt-8 max-w-[16ch]">{title}</h1>
+      <p className="entra-suave type-label text-graphite">{label}</p>
+      <h1 className="entra retraso-1 type-h1 mt-8 max-w-[16ch]">{title}</h1>
       {lead ? (
-        <p className="type-lead mt-8 max-w-xl text-graphite">{lead}</p>
+        <p className="entra retraso-2 type-lead mt-8 max-w-xl text-graphite">
+          {lead}
+        </p>
       ) : null}
     </div>
   );

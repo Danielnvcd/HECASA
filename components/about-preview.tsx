@@ -12,7 +12,7 @@ export function AboutPreview() {
       <Reveal as="figure" className="lg:col-span-5">
         <Photo
           src="/images/taller/proceso.jpg"
-          alt="Carpintero de HECASA trabajando una pieza de madera en el taller"
+          alt="Trabajo de taller en HECASA: pieza en proceso de fabricación"
           shape="portrait"
           sizes="(min-width: 1024px) 42vw, 100vw"
         />
@@ -20,13 +20,14 @@ export function AboutPreview() {
 
       <div className="lg:col-span-6 lg:col-start-7 lg:pt-8">
         <p className="type-lead max-w-xl">
-          HECASA es un taller de carpintería en Puebla. Trabajamos por encargo:
-          medimos el espacio, definimos el material y fabricamos la pieza que
-          corresponde a ese lugar y a ese uso.
+          HECASA es un taller de herrería y carpintería en Puebla. Trabajamos por
+          encargo: medimos el espacio, definimos el material y fabricamos la
+          pieza que corresponde a ese lugar y a ese uso.
         </p>
         <p className="type-body mt-8 max-w-xl text-graphite">
-          Cada proyecto pasa por las mismas manos de principio a fin, del trazo al
-          montaje. Es la forma de sostener el nivel de acabado que entregamos.
+          Madera y metal en el mismo taller. Cada proyecto pasa por las mismas manos
+          de principio a fin, del trazo al montaje, y es la forma de sostener el
+          nivel de acabado que entregamos.
         </p>
         <p className="type-body mt-8 max-w-xl text-graphite">[HISTORIA DE HECASA]</p>
 

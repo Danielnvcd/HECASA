@@ -41,6 +41,8 @@ const manifest = [
   ["public/images/servicios/closets-y-vestidores.jpg", "portrait"],
   ["public/images/servicios/mobiliario-residencial.jpg", "portrait"],
   ["public/images/servicios/mobiliario-comercial.jpg", "portrait"],
+  ["public/images/servicios/herreria-y-estructuras.jpg", "portrait"],
+  ["public/images/servicios/puertas-portones-y-barandales.jpg", "portrait"],
   ["public/images/servicios/proyectos-especiales.jpg", "portrait"],
 
   ["public/images/proyectos/cocina-residencial/01.jpg", "landscape"],
@@ -67,6 +69,16 @@ const manifest = [
   ["public/images/proyectos/barra-para-cafeteria/02.jpg", "wide"],
   ["public/images/proyectos/barra-para-cafeteria/03.jpg", "portrait"],
   ["public/images/proyectos/barra-para-cafeteria/04.jpg", "portrait"],
+
+  ["public/images/proyectos/escalera-metal-y-madera/01.jpg", "portrait"],
+  ["public/images/proyectos/escalera-metal-y-madera/02.jpg", "portrait"],
+  ["public/images/proyectos/escalera-metal-y-madera/03.jpg", "portrait"],
+  ["public/images/proyectos/escalera-metal-y-madera/04.jpg", "wide"],
+
+  ["public/images/proyectos/porton-y-barandal/01.jpg", "landscape"],
+  ["public/images/proyectos/porton-y-barandal/02.jpg", "wide"],
+  ["public/images/proyectos/porton-y-barandal/03.jpg", "portrait"],
+  ["public/images/proyectos/porton-y-barandal/04.jpg", "portrait"],
 
   ["public/images/proyectos/librero-a-medida/01.jpg", "portrait"],
   ["public/images/proyectos/librero-a-medida/02.jpg", "portrait"],
@@ -160,7 +172,7 @@ async function main() {
   <rect width="${ogWidth}" height="${ogHeight}" fill="#0b0b0b"/>
   <g font-family="Helvetica, Arial, sans-serif" fill="#ffffff">
     <text x="80" y="330" font-size="86" letter-spacing="26" font-weight="500">HECASA</text>
-    <text x="84" y="392" font-size="26" letter-spacing="2" fill-opacity="0.62">Carpintería y mobiliario a medida en Puebla</text>
+    <text x="84" y="392" font-size="26" letter-spacing="2" fill-opacity="0.62">Herrería y carpintería a medida en Puebla</text>
   </g>
 </svg>`;
   if (await write("public/images/og/hecasa.jpg", ogSvg)) created++;

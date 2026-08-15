@@ -3,35 +3,22 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
-type RevealProps = {
-  children: ReactNode;
-  className?: string;
-  /** Retraso en milisegundos para escalonar elementos de una misma fila. */
-  delay?: number;
-  as?: "div" | "section" | "article" | "li" | "figure";
-};
-
 /**
- * Aparición mínima al entrar en pantalla: opacidad y 12px de desplazamiento.
- * Se observa una sola vez y se respeta `prefers-reduced-motion` desde el CSS.
+ * Observa un elemento y avisa la primera vez que entra en pantalla.
+ * Se desconecta enseguida: nada queda escuchando el scroll.
  */
-export function Reveal({
-  children,
-  className,
-  delay = 0,
-  as: Tag = "div",
-}: RevealProps) {
-  const ref = useRef<HTMLElement>(null);
-  const [revealed, setRevealed] = useState(false);
+function useEnPantalla<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const node = ref.current;
-    if (!node || revealed) return;
+    if (!node || visible) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setRevealed(true);
+          setVisible(true);
           observer.disconnect();
         }
       },
@@ -40,7 +27,30 @@ export function Reveal({
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, [revealed]);
+  }, [visible]);
+
+  return { ref, visible };
+}
+
+type RevealProps = {
+  children: ReactNode;
+  className?: string;
+  /** Retraso en milisegundos, para escalonar elementos de una misma lista. */
+  delay?: number;
+  as?: "div" | "section" | "article" | "li" | "figure";
+};
+
+/**
+ * Aparición mínima al entrar en pantalla: opacidad y 12 px de desplazamiento.
+ * El estilo vive en `globals.css`, y se anula con `prefers-reduced-motion`.
+ */
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+  as: Tag = "div",
+}: RevealProps) {
+  const { ref, visible } = useEnPantalla<HTMLElement>();
 
   return (
     <Tag
@@ -48,10 +58,38 @@ export function Reveal({
       ref={ref}
       className={className}
       data-reveal=""
-      data-revealed={revealed ? "true" : undefined}
+      data-revealed={visible ? "true" : undefined}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
     >
       {children}
     </Tag>
+  );
+}
+
+/**
+ * Línea de 1 px que se traza de izquierda a derecha al entrar en pantalla.
+ * Es el divisor de las secciones: el mismo gesto de trazar que hay en el taller.
+ */
+export function Rule({
+  tone = "dark",
+  className = "",
+  delay = 0,
+}: {
+  /** `dark`: línea sobre fondo claro. `light`: línea sobre negro. */
+  tone?: "dark" | "light";
+  className?: string;
+  delay?: number;
+}) {
+  const { ref, visible } = useEnPantalla<HTMLDivElement>();
+
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      data-linea=""
+      data-revealed={visible ? "true" : undefined}
+      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+      className={`h-px w-full ${tone === "light" ? "bg-rule-dark" : "bg-rule"} ${className}`}
+    />
   );
 }

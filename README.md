@@ -1,6 +1,6 @@
 # HECASA
 
-Sitio web de HECASA, carpintería y mobiliario a medida en Puebla, México.
+Sitio web de HECASA, herrería y carpintería a medida en Puebla, México.
 
 Next.js 16 (App Router) · TypeScript · Tailwind CSS 4. Sin librerías de UI, sin
 animación externa, sin dependencias que no aporten algo al resultado.
@@ -94,11 +94,25 @@ Está pensado para fondo negro, que es donde el sitio lo usa siempre. Si en alg�
 momento hace falta sobre fondo claro, conviene pedir la versión en negro del
 logotipo en lugar de invertir esta.
 
-> **Nota de contenido**: el logotipo dice *"Herrería y carpintería"*, pero todo
-> el texto y el SEO del sitio hablan solo de carpintería, según el brief. Ver
-> "Herrería" más abajo.
+### 4. Aviso de privacidad — revisar antes de publicar
 
-### 4. Fotografías
+Está en `/aviso-de-privacidad`, enlazado desde el pie de página y desde el
+formulario. Se redactó conforme a la LFPDPPP y a partir de lo que el sitio hace
+de verdad: el formulario recaba nombre, teléfono, correo y la descripción del
+proyecto, y no hay analítica ni cookies propias.
+
+Dos cosas antes de darlo por bueno:
+
+1. **Completar `[EMAIL]` y `[DIRECCION]`** en `lib/site.ts`. Sin un correo real
+   no se pueden ejercer los derechos ARCO, que es justo lo que la ley obliga a
+   garantizar.
+2. **Que lo revise quien lleve lo legal de HECASA.** El texto es una base
+   honesta y ajustada al sitio, no un dictamen jurídico.
+
+La fecha de última actualización es la constante `actualizado` en
+`app/aviso-de-privacidad/page.tsx`; hay que cambiarla al editar el texto.
+
+### 5. Fotografías
 
 Todas las imágenes de `public/images/` son provisionales —gris neutro con la
 ruta y el tamaño impresos encima— salvo `logo.png`, que es el archivo real.
@@ -111,7 +125,7 @@ nombre.** No hay que tocar el código.
 | `public/images/servicios/`    | una por servicio                 | vertical 4:5   |
 | `public/images/proyectos/…/`  | portada (`01`) y galería de cada proyecto | según `lib/projects.ts` |
 | `public/images/taller/`       | taller, proceso, herramienta     | 16:9 y 4:5     |
-| `public/images/detalle/`      | detalle macro de madera          | 16:9           |
+| `public/images/detalle/`      | detalle macro de madera o metal  | 16:9           |
 | `public/images/og/`           | imagen para redes sociales       | 1200 × 630     |
 
 Recomendaciones: fotografía real del trabajo (proyectos terminados, taller,
@@ -122,7 +136,7 @@ Si se agregan proyectos y hacen falta más archivos provisionales, agregar las
 rutas al manifiesto de `scripts/generate-placeholders.mjs` y correr
 `npm run placeholders`. El script nunca sobrescribe una imagen existente.
 
-### 5. Dominio y correo — `.env.local`
+### 6. Dominio y correo — `.env.local`
 
 Copiar `.env.example` a `.env.local` y completar:
 
@@ -144,27 +158,26 @@ proveedor, el único lugar a cambiar es `lib/contact-action.ts`.
 
 ---
 
-## Herrería
+## Los dos oficios
 
-El logotipo de HECASA dice **"Herrería y carpintería"**. El sitio, en cambio,
-está escrito y optimizado solo para carpintería: los textos, los seis servicios,
-los proyectos y las palabras clave locales (*carpintería en Puebla*, *muebles a
-medida*, *cocinas integrales*, *closets*) no mencionan el trabajo en metal.
+El nombre lo dice: **HE**rrería y **CA**rpintería. Los dos trabajos pesan igual
+en el sitio y aparecen en ese orden, como en el logotipo.
 
-Es una decisión pendiente, no un olvido. Si HECASA quiere que la herrería
-aparezca, lo que habría que tocar:
+Dónde queda reflejado, por si hay que ajustar el equilibrio entre uno y otro:
 
-| Dónde                    | Qué                                                        |
-| ------------------------ | ---------------------------------------------------------- |
-| `lib/site.ts`            | `tagline` y `description` del negocio                       |
-| `lib/services.ts`        | uno o dos servicios de herrería (estructuras, barandales, herrería fina) |
-| `lib/projects.ts`        | proyectos de metal, o piezas que combinen madera y metal    |
-| `app/page.tsx`, `app/nosotros/page.tsx` | h1, textos de portada y del taller           |
-| `lib/seo.ts`             | `knowsAbout` del JSON-LD                                    |
-| metadata de cada página  | title y description                                         |
+| Dónde | Qué |
+| --- | --- |
+| `lib/site.ts` | `tagline` y `description` del negocio |
+| `lib/services.ts` | los ocho servicios: cinco de carpintería, dos de herrería y uno mixto |
+| `lib/projects.ts` | ocho proyectos de muestra, dos de ellos de metal |
+| `components/hero.tsx` | h1 de la portada y su bajada |
+| `app/nosotros/page.tsx` | el origen del nombre y el texto del taller |
+| `lib/seo.ts` | `knowsAbout` del JSON-LD |
+| metadata de cada página | title y description |
 
-Vale la pena decidirlo antes de publicar: es la clase de cambio que conviene
-hacer una vez, y no después de que Google haya indexado el sitio.
+Las palabras clave locales cubren ahora los dos oficios: *herrería en Puebla*,
+*carpintería en Puebla*, *muebles a medida*, *cocinas integrales*, *closets*,
+*portones*, *barandales* y *estructuras metálicas*.
 
 ---
 
@@ -207,6 +220,7 @@ app/
   proyectos/            /proyectos y /proyectos/[slug]
   nosotros/             /nosotros
   contacto/             /contacto
+  aviso-de-privacidad/  /aviso-de-privacidad
   sitemap.ts robots.ts  SEO técnico
   not-found.tsx         404
   globals.css           sistema visual completo
@@ -246,10 +260,20 @@ Todo el sistema está en `app/globals.css`, en un solo lugar:
   rejilla de 12 columnas; separación entre bloques con líneas de 1px.
 - **Sin esquinas redondeadas**: las utilidades de radio están desactivadas en el
   tema (`--radius-*: initial`), así que un `rounded-*` accidental no compila.
-- **Movimiento**: solo opacidad y 12px de desplazamiento al entrar en pantalla,
-  más cambios de color al pasar el cursor. Se anula por completo con
-  `prefers-reduced-motion`, y el contenido nunca queda oculto si no hay
-  JavaScript (`@media (scripting: enabled)`).
+- **Movimiento**: tres gestos y ninguno más, todos con la misma curva
+  (`cubic-bezier(.22,1,.36,1)`) y duraciones largas.
+  1. `.entra` / `.entra-suave` — al cargar: la portada y los h1 suben 14px
+     mientras aparecen, escalonados con `.retraso-1…4`. Es CSS puro, funciona
+     sin JavaScript.
+  2. `[data-reveal]` — al hacer scroll: opacidad y 12px, una sola vez por
+     elemento (`components/ui/reveal.tsx`). Las listas se escalonan por índice.
+  3. `[data-linea]` — la línea superior de cada sección se traza de izquierda a
+     derecha (`<Rule />`).
+
+  Más los cambios de color al pasar el cursor y el fundido de la fotografía en
+  la lista de servicios. Nada se repite, nada se mueve solo, no hay parallax.
+  Todo se anula con `prefers-reduced-motion`, y el contenido nunca queda oculto
+  si no hay JavaScript (`@media (scripting: enabled)`).
 
 ---
 

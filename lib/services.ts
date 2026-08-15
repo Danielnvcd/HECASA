@@ -63,13 +63,33 @@ export const services: Service[] = [
     },
   },
   {
+    slug: "herreria-y-estructuras",
+    title: "Herrería y estructuras metálicas",
+    summary: "Estructura, escaleras y entrepisos calculados para carga real.",
+    body: "Escaleras, entrepisos, marquesinas y estructura metálica a medida. Fabricamos y soldamos en taller, y llevamos la pieza al sitio para montarla con el menor trabajo posible en obra.",
+    image: {
+      src: "/images/servicios/herreria-y-estructuras.jpg",
+      alt: "Estructura metálica fabricada y soldada en el taller de HECASA",
+    },
+  },
+  {
+    slug: "puertas-portones-y-barandales",
+    title: "Puertas, portones y barandales",
+    summary: "Herrería de acceso y protección, con el herraje resuelto.",
+    body: "Portones abatibles y corredizos, puertas, rejas, barandales y protecciones. El diseño parte del claro a cubrir, del peso de la hoja y del acabado que va a resistir la intemperie.",
+    image: {
+      src: "/images/servicios/puertas-portones-y-barandales.jpg",
+      alt: "Portón de herrería con barandal fabricado a medida",
+    },
+  },
+  {
     slug: "proyectos-especiales",
     title: "Proyectos especiales",
-    summary: "Piezas fuera de estándar, resueltas desde el detalle constructivo.",
-    body: "Escaleras, celosías, puertas, remates y piezas que no existen en catálogo. Trabajamos a partir de plano, render o levantamiento en sitio.",
+    summary: "Piezas fuera de estándar, en madera, metal o las dos juntas.",
+    body: "Escaleras con estructura de metal y huella de madera, celosías, muebles con base metálica, remates y piezas que no existen en catálogo. Trabajar los dos oficios en el mismo taller evita el problema de siempre: que el carpintero y el herrero se echen la culpa del ajuste.",
     image: {
       src: "/images/servicios/proyectos-especiales.jpg",
-      alt: "Detalle de una pieza de carpintería especial en proceso de fabricación",
+      alt: "Pieza que combina madera y metal en proceso de fabricación",
     },
   },
 ];

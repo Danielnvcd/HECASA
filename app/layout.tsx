@@ -10,7 +10,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "HECASA · Carpintería y mobiliario a medida en Puebla",
+    default: "HECASA · Herrería y carpintería a medida en Puebla",
     template: "%s · HECASA",
   },
   description: site.description,
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_MX",
     siteName: site.name,
-    title: "HECASA · Carpintería y mobiliario a medida en Puebla",
+    title: "HECASA · Herrería y carpintería a medida en Puebla",
     description: site.description,
     url: siteUrl,
     images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "HECASA · Carpintería y mobiliario a medida en Puebla",
+    title: "HECASA · Herrería y carpintería a medida en Puebla",
     description: site.description,
     images: [ogImage.url],
   },

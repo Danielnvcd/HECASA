@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Reveal, Rule } from "@/components/ui/reveal";
 
 type SectionHeaderProps = {
   /** Etiqueta corta en la columna izquierda. */
@@ -12,8 +13,8 @@ type SectionHeaderProps = {
 };
 
 /**
- * Encabezado de sección: línea superior, etiqueta a la izquierda y título a la
- * derecha. Repetirlo en todas las secciones es lo que da ritmo a la página.
+ * Encabezado de sección: la línea se traza, y la etiqueta y el título suben
+ * detrás, escalonados. Repetirlo en todas las secciones es lo que da ritmo.
  */
 export function SectionHeader({
   label,
@@ -26,16 +27,15 @@ export function SectionHeader({
   const light = tone === "light";
 
   return (
-    <header
-      className={`border-t pt-6 md:pt-8 ${light ? "border-rule-dark" : "border-rule"}`}
-    >
-      <div className="grid gap-y-8 md:grid-cols-12 md:gap-x-8">
-        <p
-          className={`type-label md:col-span-3 ${light ? "text-silver" : "text-graphite"}`}
-        >
-          {label}
-        </p>
-        <div className="md:col-span-9 lg:col-span-8">
+    <header>
+      <Rule tone={tone} />
+      <div className="grid gap-y-8 pt-6 md:grid-cols-12 md:gap-x-8 md:pt-8">
+        <Reveal className="md:col-span-3" delay={120}>
+          <p className={`type-label ${light ? "text-silver" : "text-graphite"}`}>
+            {label}
+          </p>
+        </Reveal>
+        <Reveal className="md:col-span-9 lg:col-span-8" delay={200}>
           <Heading
             id={id}
             className={`type-h2 ${light ? "text-paper" : "text-ink"}`}
@@ -49,7 +49,7 @@ export function SectionHeader({
               {lead}
             </p>
           ) : null}
-        </div>
+        </Reveal>
       </div>
     </header>
   );

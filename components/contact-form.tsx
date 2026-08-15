@@ -1,11 +1,24 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useId } from "react";
 import { submitContact } from "@/lib/contact-action";
 import { initialContactState, projectTypes } from "@/lib/contact";
 
-const fieldClass =
-  "w-full border-b border-rule-dark bg-transparent pb-3 pt-2 text-paper transition-colors duration-300 placeholder:text-graphite focus:border-paper focus:outline-none";
+/**
+ * Campos rectangulares, con fondo propio y borde visible: sobre negro, una
+ * línea inferior sola no se distingue y no se ve dónde hay que escribir.
+ * Al enfocar, el borde pasa a blanco; si el campo tiene un error, también,
+ * porque la paleta no admite un rojo de aviso.
+ */
+const fieldClass = [
+  "w-full border border-rule-strong bg-ink-soft px-4 py-3.5 text-paper",
+  "transition-colors duration-200",
+  "placeholder:text-graphite",
+  "hover:border-silver",
+  "focus:border-paper focus:outline-none",
+  "aria-invalid:border-paper",
+].join(" ");
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
@@ -35,42 +48,87 @@ export function ContactForm() {
   return (
     <form action={formAction} className="mt-12 md:mt-0">
       {/* Campo trampa contra envíos automatizados: oculto y fuera del orden de tabulación. */}
-      <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute left-[-9999px] h-0 w-0 overflow-hidden"
+      >
         <label htmlFor={`${id}-empresa`}>Empresa</label>
-        <input id={`${id}-empresa`} name="empresa" type="text" tabIndex={-1} autoComplete="off" />
+        <input
+          id={`${id}-empresa`}
+          name="empresa"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
       </div>
 
-      <div className="grid gap-x-8 gap-y-10 md:grid-cols-2">
+      <div className="grid gap-x-8 gap-y-8 md:grid-cols-2">
         <div>
-          <label htmlFor={`${id}-nombre`} className="type-label block text-silver">
+          <label
+            htmlFor={`${id}-nombre`}
+            className="type-label mb-3 block text-silver"
+          >
             Nombre
           </label>
-          <input {...field("nombre")} type="text" autoComplete="name" required />
+          <input
+            {...field("nombre")}
+            type="text"
+            autoComplete="name"
+            placeholder="Nombre y apellido"
+            required
+          />
           <FieldError id={`${id}-nombre-error`} message={state.errors?.nombre} />
         </div>
 
         <div>
-          <label htmlFor={`${id}-telefono`} className="type-label block text-silver">
+          <label
+            htmlFor={`${id}-telefono`}
+            className="type-label mb-3 block text-silver"
+          >
             Teléfono
           </label>
-          <input {...field("telefono")} type="tel" autoComplete="tel" required />
-          <FieldError id={`${id}-telefono-error`} message={state.errors?.telefono} />
+          <input
+            {...field("telefono")}
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            placeholder="10 dígitos"
+            required
+          />
+          <FieldError
+            id={`${id}-telefono-error`}
+            message={state.errors?.telefono}
+          />
         </div>
 
         <div>
-          <label htmlFor={`${id}-email`} className="type-label block text-silver">
-            Correo electrónico <span className="normal-case tracking-normal">(opcional)</span>
+          <label
+            htmlFor={`${id}-email`}
+            className="type-label mb-3 block text-silver"
+          >
+            Correo electrónico{" "}
+            <span className="normal-case tracking-normal text-graphite">
+              (opcional)
+            </span>
           </label>
-          <input {...field("email")} type="email" autoComplete="email" />
+          <input
+            {...field("email")}
+            type="email"
+            autoComplete="email"
+            placeholder="nombre@correo.com"
+          />
           <FieldError id={`${id}-email-error`} message={state.errors?.email} />
         </div>
 
         <div>
-          <label htmlFor={`${id}-tipo`} className="type-label block text-silver">
+          <label
+            htmlFor={`${id}-tipo`}
+            className="type-label mb-3 block text-silver"
+          >
             Tipo de proyecto
           </label>
           <div className="relative">
-            <select {...field("tipo")} className={`${fieldClass} appearance-none pr-8`}>
+            <select {...field("tipo")} className={`${fieldClass} appearance-none pr-11`}>
               <option value="" className="bg-ink">
                 Selecciona una opción
               </option>
@@ -82,7 +140,7 @@ export function ContactForm() {
             </select>
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-3 right-0 text-silver"
+              className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-silver"
             >
               ↓
             </span>
@@ -90,15 +148,27 @@ export function ContactForm() {
         </div>
 
         <div className="md:col-span-2">
-          <label htmlFor={`${id}-mensaje`} className="type-label block text-silver">
+          <label
+            htmlFor={`${id}-mensaje`}
+            className="type-label mb-3 block text-silver"
+          >
             Mensaje
           </label>
-          <textarea {...field("mensaje")} rows={4} required />
-          <FieldError id={`${id}-mensaje-error`} message={state.errors?.mensaje} />
+          <textarea
+            {...field("mensaje")}
+            rows={5}
+            placeholder="Qué necesitas, dónde va y con qué medidas aproximadas."
+            className={`${fieldClass} resize-y`}
+            required
+          />
+          <FieldError
+            id={`${id}-mensaje-error`}
+            message={state.errors?.mensaje}
+          />
         </div>
       </div>
 
-      <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">
+      <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
         <button
           type="submit"
           disabled={pending}
@@ -112,6 +182,17 @@ export function ContactForm() {
           {state.status !== "idle" ? state.message : null}
         </p>
       </div>
+
+      <p className="type-body mt-8 max-w-md text-silver">
+        Al enviar esta solicitud aceptas nuestro{" "}
+        <Link
+          href="/aviso-de-privacidad"
+          className="border-b border-silver text-paper transition-colors duration-300 hover:border-paper"
+        >
+          aviso de privacidad
+        </Link>
+        . Solo usamos tus datos para responderte.
+      </p>
     </form>
   );
 }

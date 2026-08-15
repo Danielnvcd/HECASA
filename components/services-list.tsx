@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { Reveal } from "@/components/ui/reveal";
 import { services } from "@/lib/services";
 
 /**
@@ -17,7 +18,12 @@ export function ServicesList() {
     <div className="mt-16 grid gap-x-8 md:mt-24 lg:grid-cols-12">
       <ul className="lg:col-span-7">
         {services.map((service, index) => (
-          <li key={service.slug} className="border-t border-rule last:border-b">
+          <Reveal
+            as="li"
+            key={service.slug}
+            delay={Math.min(index, 4) * 70}
+            className="border-t border-rule last:border-b"
+          >
             <Link
               href={`/servicios#${service.slug}`}
               className="group grid grid-cols-[3rem_1fr] items-baseline gap-x-4 py-8 md:grid-cols-[5rem_1fr] md:py-10"
@@ -36,7 +42,7 @@ export function ServicesList() {
                 </span>
               </span>
             </Link>
-          </li>
+          </Reveal>
         ))}
       </ul>
 

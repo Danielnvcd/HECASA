@@ -17,6 +17,8 @@
   --color-silver: #9b9b9b;
   --color-rule: #e2e0dc;
   --color-rule-dark: #2b2b2b;
+  /* Borde de los campos del formulario: tiene que verse sobre negro. */
+  --color-rule-strong: #4a4a4a;
 
   /* La marca no usa esquinas redondeadas: se eliminan las utilidades de radio. */
   --radius-*: initial;
@@ -164,6 +166,86 @@
 }
 
 /* --------------------------- Movimiento ---------------------------- */
+/* Tres gestos, y ninguno más: algo que sube mientras aparece, algo que
+   aparece sin moverse, y una línea que se traza. Todo con la misma curva y
+   duraciones largas, para que se note poco. Nada se repite ni se mueve solo.  */
+
+@keyframes hecasa-sube {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hecasa-aparece {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hecasa-asienta {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Entrada al cargar la página: la usa la portada y los encabezados de página.
+   Es una animación CSS, así que también funciona sin JavaScript. */
+.entra {
+  animation: hecasa-sube 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.entra-suave {
+  animation: hecasa-aparece 1100ms ease both;
+}
+
+/* Para fotografías: el encuadre se asienta desde un 3.5% de más. */
+.entra-imagen {
+  animation: hecasa-asienta 1400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Escalonado. Se aplica sobre cualquiera de las clases anteriores. */
+.retraso-1 {
+  animation-delay: 90ms;
+}
+.retraso-2 {
+  animation-delay: 180ms;
+}
+.retraso-3 {
+  animation-delay: 270ms;
+}
+.retraso-4 {
+  animation-delay: 360ms;
+}
+
+/* Línea que se traza de izquierda a derecha al entrar en pantalla. */
+[data-linea] {
+  transform-origin: left;
+  transition: transform 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (scripting: enabled) {
+  [data-linea] {
+    transform: scaleX(0);
+  }
+}
+
+[data-linea][data-revealed="true"] {
+  transform: none;
+}
+
 /* Aparición mínima al hacer scroll. Solo se oculta el contenido inicial
    cuando hay JavaScript disponible, para no romper el acceso sin scripts. */
 
@@ -185,10 +267,19 @@
   transform: none;
 }
 
+/* Quien pide menos movimiento no ve ninguno: ni entradas, ni líneas, ni
+   apariciones al hacer scroll. El contenido queda tal cual, sin animar. */
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal] {
+  [data-reveal],
+  [data-linea] {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+
+  .entra,
+  .entra-suave,
+  .entra-imagen {
+    animation: none !important;
   }
 }

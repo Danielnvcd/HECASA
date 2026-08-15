@@ -9,7 +9,7 @@ import { siteUrl } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Contacto · Solicitar cotización",
   description:
-    "Solicita una cotización de carpintería a medida en Puebla: muebles, cocinas integrales, closets y vestidores. Cuéntanos qué necesitas.",
+    "Solicita una cotización de herrería o carpintería a medida en Puebla: muebles, cocinas, closets, portones y barandales. Cuéntanos qué necesitas.",
   path: "/contacto",
 });
 

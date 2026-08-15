@@ -11,9 +11,9 @@ import { services } from "@/lib/services";
 import { siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Servicios de carpintería en Puebla",
+  title: "Servicios de herrería y carpintería en Puebla",
   description:
-    "Muebles a medida, cocinas integrales, closets y vestidores, mobiliario residencial y comercial. Fabricación e instalación en Puebla.",
+    "Muebles a medida, cocinas integrales y closets; estructuras metálicas, portones y barandales. Fabricación e instalación en Puebla.",
   path: "/servicios",
 });
 
@@ -22,8 +22,8 @@ export default function ServiciosPage() {
     <>
       <PageIntro
         label="Servicios"
-        title="Carpintería a medida para cada espacio"
-        lead="Soluciones de carpintería y mobiliario diseñadas para cada espacio. Fabricamos e instalamos en Puebla y su zona metropolitana."
+        title="Herrería y carpintería para cada espacio"
+        lead="Soluciones de herrería, carpintería y mobiliario diseñadas para cada espacio. Fabricamos e instalamos en Puebla y su zona metropolitana."
       />
 
       <div className="wrap pb-24 md:pb-32">

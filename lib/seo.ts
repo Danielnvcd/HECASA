@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { contact, isPlaceholder, site, siteUrl } from "./site";
+import { contact, isPlaceholder, location, site, siteUrl } from "./site";
 
 type PageMetaInput = {
   title: string;
@@ -13,7 +13,7 @@ export const ogImage = {
   url: "/images/og/hecasa.jpg",
   width: 1200,
   height: 630,
-  alt: "HECASA — carpintería y mobiliario a medida en Puebla",
+  alt: "HECASA — herrería y carpintería a medida en Puebla",
 };
 
 /** Metadata coherente para cada página: canonical, Open Graph y Twitter. */
@@ -71,11 +71,21 @@ export function localBusinessJsonLd() {
       },
     },
     knowsAbout: [
+      "Herrería",
       "Carpintería",
       "Muebles a medida",
       "Cocinas integrales",
       "Closets y vestidores",
+      "Estructuras metálicas",
+      "Portones y barandales",
     ],
+    // Coordenadas reales del taller, tomadas de su ficha en Google Maps.
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: location.lat,
+      longitude: location.lng,
+    },
+    hasMap: location.place,
   };
 
   if (!isPlaceholder(contact.phone.value)) {

@@ -229,6 +229,84 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "escalera-metal-y-madera",
+    title: "Escalera de metal y madera",
+    location: "Puebla, México",
+    category: "Herrería y estructuras metálicas",
+    excerpt: "Estructura de acero con huella de madera y barandal a medida.",
+    description: [
+      "La escalera se resolvió con los dos oficios del taller: estructura y barandal en acero, huella y pasamanos en madera.",
+      "La estructura se fabricó por tramos para poder meterla por el vano existente, y se soldó en sitio. Las huellas se montaron después, ya con la estructura aplomada, para que ninguna quedara forzada.",
+    ],
+    details: [
+      { label: "Materiales", value: "[MATERIALES]" },
+      { label: "Acabado", value: "[ACABADO]" },
+      { label: "Herrajes", value: "[HERRAJES]" },
+      { label: "Tiempo de fabricación", value: "[TIEMPO]" },
+    ],
+    cover: {
+      src: "/images/proyectos/escalera-metal-y-madera/01.jpg",
+      alt: "Escalera con estructura de acero y huellas de madera",
+      shape: "portrait",
+    },
+    gallery: [
+      {
+        src: "/images/proyectos/escalera-metal-y-madera/02.jpg",
+        alt: "Detalle del encuentro entre la huella de madera y la estructura metálica",
+        shape: "portrait",
+      },
+      {
+        src: "/images/proyectos/escalera-metal-y-madera/03.jpg",
+        alt: "Barandal de acero visto desde el descanso",
+        shape: "portrait",
+      },
+      {
+        src: "/images/proyectos/escalera-metal-y-madera/04.jpg",
+        alt: "Vista completa de la escalera dentro del espacio",
+        shape: "wide",
+      },
+    ],
+  },
+  {
+    slug: "porton-y-barandal",
+    title: "Portón y barandal",
+    location: "Puebla, México",
+    category: "Puertas, portones y barandales",
+    excerpt: "Portón corredizo y barandal de fachada, resueltos como un conjunto.",
+    description: [
+      "El portón y el barandal se diseñaron con el mismo ritmo de perfiles, para que la fachada se lea como una sola pieza y no como dos trabajos distintos.",
+      "El peso de la hoja definió el herraje: riel inferior, guías superiores y refuerzo en el bastidor. El acabado se eligió pensando en la intemperie y en poder repararlo sin desmontar nada.",
+    ],
+    details: [
+      { label: "Materiales", value: "[MATERIALES]" },
+      { label: "Acabado", value: "[ACABADO]" },
+      { label: "Herrajes", value: "[HERRAJES]" },
+      { label: "Tiempo de fabricación", value: "[TIEMPO]" },
+    ],
+    cover: {
+      src: "/images/proyectos/porton-y-barandal/01.jpg",
+      alt: "Portón corredizo de herrería en la fachada de una casa",
+      shape: "landscape",
+    },
+    gallery: [
+      {
+        src: "/images/proyectos/porton-y-barandal/02.jpg",
+        alt: "Barandal de fachada con el mismo ritmo de perfiles del portón",
+        shape: "wide",
+      },
+      {
+        src: "/images/proyectos/porton-y-barandal/03.jpg",
+        alt: "Detalle de la soldadura y el acabado del bastidor",
+        shape: "portrait",
+      },
+      {
+        src: "/images/proyectos/porton-y-barandal/04.jpg",
+        alt: "Guía superior y riel del portón corredizo",
+        shape: "portrait",
+      },
+    ],
+  },
+  {
     slug: "librero-a-medida",
     title: "Librero a medida",
     location: "Puebla, México",

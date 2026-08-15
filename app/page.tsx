@@ -20,7 +20,7 @@ export default function HomePage() {
           id="servicios"
           label="01 · Qué hacemos"
           title="Servicios"
-          lead="Soluciones de carpintería y mobiliario diseñadas para cada espacio."
+          lead="Soluciones de herrería, carpintería y mobiliario diseñadas para cada espacio."
         />
         <ServicesList />
         <div className="mt-16">

@@ -11,14 +11,44 @@
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://hecasa.mx";
 
+/**
+ * El nombre viene del oficio: HErrería y CArpintería. Los dos trabajos pesan
+ * igual en el sitio, y en ese orden, como en el logotipo.
+ */
 export const site = {
   name: "HECASA",
-  tagline: "Carpintería y mobiliario a medida en Puebla.",
+  tagline: "Herrería y carpintería a medida en Puebla.",
   description:
-    "Taller de carpintería en Puebla. Fabricamos muebles a medida, cocinas integrales, closets y vestidores para proyectos residenciales y comerciales.",
+    "Taller de herrería y carpintería en Puebla. Fabricamos muebles a medida, cocinas integrales y closets, y estructuras, portones y barandales de herrería.",
   locality: "Puebla",
   region: "Puebla",
   country: "MX",
+} as const;
+
+/**
+ * Ubicación del taller, tomada de la ficha de HECASA en Google Maps.
+ * Las coordenadas son reales y se declaran en los datos estructurados.
+ * Falta la dirección escrita (calle y número), que sigue como marcador.
+ */
+export const location = {
+  /**
+   * Coordenadas del marcador de HECASA, no del centro del mapa incrustado:
+   * el `pb` del iframe lleva el centro del encuadre, que está unos 270 m al
+   * oeste del taller. Si se usaran esas, "Cómo llegar" mandaría al lugar
+   * equivocado.
+   */
+  lat: 19.0371808,
+  lng: -98.2574322,
+  /** Identificador de la ficha en Google Maps (CID). */
+  cid: "5778859522184710335",
+  /** Mapa incrustado. Sale de "Compartir → Insertar un mapa" en Google Maps. */
+  embed:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.6034968597687!2d-98.26000712398536!3d19.03718585318826!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85cfc70f0d403ff5%3A0x5032a21e22b408bf!2sHECASA!5e0!3m2!1ses-419!2smx!4v1786751659308!5m2!1ses-419!2smx",
+  /** Ficha del negocio en Google Maps. */
+  place: "https://www.google.com/maps?cid=5778859522184710335",
+  /** Indicaciones hasta el taller, desde donde esté quien lo abra. */
+  directions:
+    "https://www.google.com/maps/dir/?api=1&destination=19.0371808%2C-98.2574322",
 } as const;
 
 export type ContactField = {

@@ -9,9 +9,9 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Nosotros · Taller de carpintería en Puebla",
+  title: "Nosotros · Taller de herrería y carpintería en Puebla",
   description:
-    "HECASA es un taller de carpintería en Puebla. Fabricamos mobiliario a medida por encargo, del levantamiento en sitio a la instalación.",
+    "HECASA es un taller de herrería y carpintería en Puebla. Fabricamos por encargo, del levantamiento en sitio a la instalación.",
   path: "/nosotros",
 });
 
@@ -23,12 +23,12 @@ const principios = [
   {
     step: "01",
     title: "Materiales",
-    body: "Elegimos la madera, el tablero y el herraje en función del uso que va a tener la pieza y de la humedad del lugar donde se instala. [MATERIALES QUE TRABAJAMOS]",
+    body: "Elegimos la madera, el tablero, el perfil y el herraje según el uso que va a tener la pieza y las condiciones del lugar: humedad si va dentro, intemperie si va fuera. [MATERIALES QUE TRABAJAMOS]",
   },
   {
     step: "02",
     title: "Fabricación",
-    body: "El proyecto se construye en nuestro taller. Trabajar con medidas propias, y no con módulos de catálogo, es lo que permite que la pieza cierre contra el muro sin remates improvisados.",
+    body: "Se corta, se arma y se suelda en nuestro taller. Trabajar con medidas propias, y no con módulos de catálogo, es lo que permite que la pieza cierre contra el muro sin remates improvisados.",
   },
   {
     step: "03",
@@ -42,14 +42,14 @@ export default function NosotrosPage() {
     <>
       <PageIntro
         label="Nosotros"
-        title="Un taller de carpintería en Puebla"
+        title="Un taller de herrería y carpintería en Puebla"
         lead="Fabricamos por encargo. Cada proyecto se mide, se dibuja y se construye para un espacio concreto."
       />
 
       <div className="relative aspect-[4/5] w-full bg-bone md:aspect-[16/9]">
         <Image
           src="/images/taller/interior.jpg"
-          alt="Interior del taller de carpintería de HECASA en Puebla"
+          alt="Interior del taller de herrería y carpintería de HECASA en Puebla"
           fill
           priority
           sizes="100vw"
@@ -62,20 +62,30 @@ export default function NosotrosPage() {
           <p className="type-label text-graphite md:col-span-3">El oficio</p>
           <div className="md:col-span-8 lg:col-span-7">
             <p className="type-lead">
-              HECASA es un taller de carpintería en Puebla. Trabajamos por encargo,
-              proyecto por proyecto, sin catálogo fijo: lo que se fabrica depende de
-              las medidas del espacio, del uso y del presupuesto de cada cliente.
+              HECASA es un taller de herrería y carpintería en Puebla. El nombre
+              viene del oficio: HErrería y CArpintería. Trabajamos por encargo,
+              proyecto por proyecto, sin catálogo fijo: lo que se fabrica depende
+              de las medidas del espacio, del uso y del presupuesto de cada
+              cliente.
             </p>
             <p className="type-body mt-8 text-graphite">[HISTORIA DE HECASA]</p>
             <p className="type-body mt-6 text-graphite">
-              Llevamos [AÑOS DE EXPERIENCIA] años dedicados a la carpintería
-              residencial y comercial en la ciudad y su zona metropolitana.
+              Llevamos [AÑOS DE EXPERIENCIA] años trabajando la madera y el metal
+              para proyectos residenciales y comerciales en la ciudad y su zona
+              metropolitana.
+            </p>
+            <p className="type-body mt-6 text-graphite">
+              Tener los dos oficios bajo el mismo techo cambia el resultado. Una
+              escalera con estructura metálica y huella de madera, un mueble con
+              base de acero o un portón con tablero de madera se resuelven
+              completos aquí, sin coordinar dos talleres ni repartir culpas por un
+              ajuste de milímetros.
             </p>
             <p className="type-body mt-6 text-graphite">
               El trabajo empieza en el sitio, con el levantamiento de medidas, y
               termina en el mismo lugar, con la instalación. Entre una cosa y otra
-              hay dibujo, corte, armado, ajuste de herrajes y acabado; ningún paso
-              se resuelve por teléfono.
+              hay dibujo, corte, armado, soldadura, ajuste de herrajes y acabado;
+              ningún paso se resuelve por teléfono.
             </p>
           </div>
         </div>
@@ -88,8 +98,13 @@ export default function NosotrosPage() {
           title="Cómo trabajamos"
         />
         <ol className="mt-16 md:mt-20">
-          {principios.map((item) => (
-            <li key={item.step} className="border-t border-rule last:border-b">
+          {principios.map((item, index) => (
+            <Reveal
+              as="li"
+              key={item.step}
+              delay={index * 80}
+              className="border-t border-rule last:border-b"
+            >
               <div className="grid gap-y-4 py-10 md:grid-cols-12 md:gap-x-8 md:py-14">
                 <p className="type-index text-graphite md:col-span-2">{item.step}</p>
                 <h3 className="type-h3 md:col-span-4">{item.title}</h3>
@@ -97,7 +112,7 @@ export default function NosotrosPage() {
                   {item.body}
                 </p>
               </div>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </section>
@@ -115,7 +130,7 @@ export default function NosotrosPage() {
           <Reveal as="figure" className="md:col-span-4 md:col-start-9 md:mt-24">
             <Photo
               src="/images/taller/herramienta.jpg"
-              alt="Herramienta de carpintería sobre el banco de trabajo"
+              alt="Herramienta de taller sobre el banco de trabajo"
               shape="portrait"
               sizes="(min-width: 768px) 33vw, 100vw"
             />

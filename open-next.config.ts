@@ -11,7 +11,7 @@ import { defineCloudflareConfig } from "@opennextjs/cloudflare";
  * añadir aquí el caché incremental en R2 y sus bindings en `wrangler.jsonc`:
  * https://opennext.js.org/cloudflare/caching
  */
-export default {
+const config = {
   ...defineCloudflareConfig(),
 
   /**
@@ -22,3 +22,5 @@ export default {
    */
   buildCommand: "npm run build:next",
 };
+
+export default config;

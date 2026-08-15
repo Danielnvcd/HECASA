@@ -3,6 +3,7 @@
 import type { ContactState } from "./contact";
 import { projectTypes } from "./contact";
 import { allowContact, clientIp } from "./rate-limit";
+import { allowContactMonthly, registrarEnvio } from "./monthly-limit";
 
 /** Tope de caracteres por campo. Lo que exceda se rechaza, no se recorta. */
 const LIMITES = {
@@ -36,8 +37,12 @@ function unaLinea(value: string): string {
  * Capas antes de enviar nada:
  *   1. campo trampa (honeypot) para software automatizado;
  *   2. límite de 3 envíos por IP cada 60 segundos (Cloudflare);
- *   3. validación de formato y de longitud, con lista blanca para el tipo;
- *   4. limpieza del asunto.
+ *   3. límite de 3 envíos por IP cada 30 días (KV, ver `lib/monthly-limit.ts`);
+ *   4. validación de formato y de longitud, con lista blanca para el tipo;
+ *   5. limpieza del asunto.
+ *
+ * El tope mensual se comprueba antes de trabajar, pero solo se descuenta si el
+ * correo llegó a salir: un campo mal puesto no gasta intento.
  *
  * El envío se hace con Resend (https://resend.com) mediante su API HTTP, sin
  * SDK. Requiere tres variables de entorno:
@@ -72,6 +77,16 @@ export async function submitContact(
       status: "error",
       message:
         "Recibimos varias solicitudes desde esta conexión. Espera un minuto antes de volver a enviar, o escríbenos por WhatsApp.",
+      errors: {},
+      values: {},
+    };
+  }
+
+  if (!(await allowContactMonthly(ip))) {
+    return {
+      status: "error",
+      message:
+        "Ya recibimos varias solicitudes desde esta conexión este mes. Escríbenos por WhatsApp o por teléfono y te atendemos igual.",
       errors: {},
       values: {},
     };
@@ -186,6 +201,9 @@ export async function submitContact(
       values,
     };
   }
+
+  // El correo salió: ahora sí se descuenta un intento del tope mensual.
+  await registrarEnvio(ip);
 
   return {
     status: "ok",

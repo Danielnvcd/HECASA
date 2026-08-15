@@ -21,15 +21,27 @@
     "binding": "IMAGES"
   },
 
-  // Límite de envíos del formulario: 3 por IP cada 60 segundos.
+  // Freno de ráfaga: 3 envíos por IP cada 60 segundos.
   // El conteo lo lleva Cloudflare en el borde; no se almacena ninguna IP.
   // `namespace_id` es un identificador libre dentro de este Worker: cambiarlo
-  // reinicia el contador. `period` solo admite 10 o 60.
+  // reinicia el contador. `period` solo admite 10 o 60, y por eso el límite
+  // mensual de abajo no puede hacerse con este mismo mecanismo.
   "ratelimits": [
     {
       "name": "CONTACTO_POR_IP",
       "namespace_id": "1001",
       "simple": { "limit": 3, "period": 60 }
+    }
+  ],
+
+  // Freno de fondo: 3 envíos por IP cada 30 días. Necesita recordar algo entre
+  // peticiones, así que va en KV y no en el limitador del borde.
+  // La clave es un hash SHA-256 de la IP, nunca la IP en claro, y cada entrada
+  // caduca sola a los 30 días. Ver `lib/monthly-limit.ts`.
+  "kv_namespaces": [
+    {
+      "binding": "CONTACTO_MENSUAL",
+      "id": "3a6bcce2508b435999bab81a8f62eff9"
     }
   ],
 

@@ -216,6 +216,27 @@
   animation: hecasa-asienta 1400ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Aviso del formulario: mismo gesto que `.entra`, pero corto. Una respuesta a
+   lo que acabas de pulsar tiene que llegar enseguida; 900 ms se sentirían como
+   un retraso, no como calma. */
+.entra-aviso {
+  animation: hecasa-sube 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── La excepción a "nada se repite" ──
+   El giro del botón mientras se envía es el único movimiento en bucle del
+   sitio. Se admite porque no decora: informa de que algo está ocurriendo, y
+   deja de girar en cuanto termina. Un trazo de 1 px, sin color, como el resto. */
+@keyframes hecasa-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.girando {
+  animation: hecasa-gira 700ms linear infinite;
+}
+
 /* Escalonado. Se aplica sobre cualquiera de las clases anteriores. */
 .retraso-1 {
   animation-delay: 90ms;
@@ -279,7 +300,14 @@
 
   .entra,
   .entra-suave,
-  .entra-imagen {
+  .entra-imagen,
+  .entra-aviso {
+    animation: none !important;
+  }
+
+  /* El indicador de envío deja de girar: se queda como una marca fija junto a
+     "Enviando", que ya dice por escrito lo que está pasando. */
+  .girando {
     animation: none !important;
   }
 }

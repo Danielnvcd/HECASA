@@ -20,6 +20,39 @@ const fieldClass = [
   "aria-invalid:border-paper",
 ].join(" ");
 
+/**
+ * Indicador de envío. Va en SVG y no con un borde redondeado porque el sistema
+ * elimina las utilidades de radio (`--radius-*: initial` en `globals.css`).
+ * El arco claro es la pista; el oscuro, la parte que gira.
+ */
+function Indicador() {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      width="11"
+      height="11"
+      aria-hidden="true"
+      className="girando self-center"
+    >
+      <circle
+        cx="8"
+        cy="8"
+        r="7"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        opacity="0.25"
+      />
+      <path
+        d="M8 1a7 7 0 0 1 7 7"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
+    </svg>
+  );
+}
+
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
@@ -179,11 +212,22 @@ export function ContactForm() {
           className="type-label inline-flex items-baseline gap-3 bg-paper px-8 py-5 text-ink transition-opacity duration-300 hover:opacity-80 disabled:opacity-50"
         >
           {pending ? "Enviando" : "Enviar solicitud"}
-          <span aria-hidden="true">→</span>
+          {pending ? <Indicador /> : <span aria-hidden="true">→</span>}
         </button>
 
+        {/* El párrafo con `aria-live` no se desmonta nunca: si cambiara de
+            identidad en cada envío, algún lector de pantalla dejaría de
+            anunciarlo. Lo que se renueva —y por tanto se anima— es el span de
+            dentro, gracias a la `key`. */}
         <p aria-live="polite" className="type-body max-w-sm text-silver">
-          {state.status !== "idle" ? state.message : null}
+          {state.status !== "idle" ? (
+            <span
+              key={`${state.status}:${state.message}`}
+              className="entra-aviso inline-block"
+            >
+              {state.message}
+            </span>
+          ) : null}
         </p>
       </div>
 

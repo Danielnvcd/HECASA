@@ -305,7 +305,8 @@ antes de enviar nada:
 | Capa | Qué hace |
 | --- | --- |
 | Campo trampa | un campo oculto que solo rellenan los bots; si viene lleno, se responde "gracias" y no se envía nada |
-| Límite por IP | **3 envíos cada 60 segundos**, con el limitador nativo de Cloudflare (binding `CONTACTO_POR_IP`). No se guarda ninguna IP: el conteo lo lleva el borde |
+| Límite de ráfaga | **3 envíos cada 60 segundos**, con el limitador nativo de Cloudflare (binding `CONTACTO_POR_IP`). No se guarda ninguna IP: el conteo lo lleva el borde |
+| Límite mensual | **3 envíos cada 30 días**, en KV (binding `CONTACTO_MENSUAL`). Aquí sí hay algo guardado: un hash SHA-256 de la IP con sal, nunca la IP en claro, y cada entrada caduca sola a los 30 días. Solo descuenta si el correo llegó a salir, para que un campo mal puesto no gaste intento. Ver `lib/monthly-limit.ts` |
 | Validación | formato y longitud máxima de cada campo (nombre 80, teléfono 25, correo 120, mensaje 2000). El tipo de proyecto se contrasta con una lista blanca |
 | Limpieza | se quitan saltos de línea y caracteres de control del asunto del correo, que es el vector clásico de inyección de cabeceras |
 
@@ -333,7 +334,8 @@ de lo horneado, así que el formulario funciona igual y no queda ninguna clave e
 el paquete. El `.env` sigue sirviendo para `npm run dev`.
 
 Verificado también que `wrangler deploy` no sube el contenido de `.env`: los
-únicos bindings del Worker son `IMAGES`, `CONTACTO_POR_IP` y `ASSETS`.
+únicos bindings del Worker son `IMAGES`, `CONTACTO_POR_IP`, `CONTACTO_MENSUAL` y
+`ASSETS`.
 
 ### Cabeceras
 

@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/cta-band";
+import { FaqList } from "@/components/faq-list";
 import { PageIntro } from "@/components/page-intro";
 import { ProcessSteps } from "@/components/process-steps";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Photo } from "@/components/ui/photo";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 import { services } from "@/lib/services";
 import { siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Servicios de herrería y carpintería en Puebla",
   description:
-    "Muebles a medida, cocinas integrales y closets; estructuras metálicas, portones y barandales. Fabricación e instalación en Puebla.",
+    "Carpinteros y herreros en Puebla: muebles a medida, cocinas integrales y closets; estructuras metálicas, portones y barandales. Fabricación e instalación.",
   path: "/servicios",
 });
 
@@ -85,6 +86,15 @@ export default function ServiciosPage() {
         <ProcessSteps />
       </section>
 
+      <section aria-labelledby="preguntas" className="wrap pb-24 md:pb-32">
+        <SectionHeader
+          id="preguntas"
+          label="Preguntas frecuentes"
+          title="Lo que suelen preguntarnos"
+        />
+        <FaqList />
+      </section>
+
       <CtaBand />
 
       <JsonLd
@@ -93,6 +103,7 @@ export default function ServiciosPage() {
             { name: "Inicio", path: "/" },
             { name: "Servicios", path: "/servicios" },
           ]),
+          faqJsonLd(),
           {
             "@context": "https://schema.org",
             "@type": "ItemList",

@@ -72,8 +72,16 @@ export function ContactSection({
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-6 border-b border-rule-dark py-5">
+                <dt className="type-label text-silver">Horario</dt>
+                <dd className="type-body text-right">
+                  <ContactValue field={contact.hours} />
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-6 border-b border-rule-dark py-5">
                 <dt className="type-label text-silver">Zona</dt>
-                <dd className="type-body text-right">Puebla, México</dd>
+                <dd className="type-body text-right">
+                  Puebla y zona metropolitana
+                </dd>
               </div>
             </dl>
           </div>

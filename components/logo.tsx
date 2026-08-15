@@ -15,7 +15,7 @@ type LogoSize = "sm" | "md" | "lg";
 
 /** Alturas. Es lo único que hay que tocar para ajustar su tamaño. */
 const sizes: Record<LogoSize, string> = {
-  sm: "h-7 md:h-9", // header: 28 px en móvil, 36 px en escritorio
+  sm: "h-8 md:h-11", // header: 32 px en móvil, 44 px en escritorio
   md: "h-11",
   lg: "h-12 md:h-14", // pie de página: 48 px y 56 px
 };
@@ -26,7 +26,7 @@ const sizes: Record<LogoSize, string> = {
  * Si se cambia una altura, actualizar también el ancho.
  */
 const widths: Record<LogoSize, string> = {
-  sm: "(min-width: 768px) 94px, 73px",
+  sm: "(min-width: 768px) 115px, 84px",
   md: "115px",
   lg: "(min-width: 768px) 147px, 126px",
 };

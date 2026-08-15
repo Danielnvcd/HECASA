@@ -27,11 +27,49 @@ export const siteUrl =
 export const site = {
   name: "HECASA",
   tagline: "Herrería y carpintería a medida en Puebla.",
+  /**
+   * Alimenta la meta descripción de la portada, Open Graph y el JSON-LD.
+   *
+   * Dice «herreros y carpinteros», en plural y en persona, además de los
+   * oficios en abstracto: quien busca a alguien que le haga un clóset escribe
+   * «carpintero en Puebla», no «carpintería». El sitio nombraba siempre el
+   * oficio y nunca a quien lo ejerce, así que no aparecía para esa búsqueda.
+   */
   description:
-    "Taller de herrería y carpintería en Puebla. Fabricamos muebles a medida, cocinas integrales y closets, y estructuras, portones y barandales de herrería.",
-  locality: "Puebla",
+    "Herreros y carpinteros en Puebla. Muebles a medida, cocinas integrales, closets, portones y barandales; del levantamiento en sitio a la instalación.",
+  /**
+   * Municipio del taller, no la ciudad que aparece en los textos.
+   *
+   * El sitio se dirige a Puebla y por eso lo dice en todos los titulares, pero
+   * el taller está en San Bernardino Tlaxcalancingo, que pertenece a San
+   * Andrés Cholula. `locality` va al `PostalAddress` de los datos
+   * estructurados, y ahí tiene que decir dónde está de verdad: si el sitio y
+   * la ficha de Google no coinciden, la búsqueda local lo penaliza.
+   */
+  locality: "San Andrés Cholula",
   region: "Puebla",
+  postalCode: "72824",
   country: "MX",
+} as const;
+
+/**
+ * Horario del taller.
+ *
+ * Dos formas del mismo dato porque tienen dos destinos: `texto` es lo que se
+ * lee en la página, y `spec` es lo que entiende schema.org. Escribir el texto
+ * humano en el marcado no sirve de nada —Google no lo interpreta—, y escribir
+ * el formato de schema en la página sería ilegible.
+ */
+export const openingHours = {
+  texto: "Lunes a viernes de 8:00 a 18:00 · Sábado de 8:00 a 15:00",
+  spec: [
+    {
+      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "08:00",
+      closes: "18:00",
+    },
+    { days: ["Saturday"], opens: "08:00", closes: "15:00" },
+  ],
 } as const;
 
 /**
@@ -79,13 +117,19 @@ export const contact = {
     value: "hecasapuebla@gmail.com",
     href: (v: string) => `mailto:${v}`,
   },
+  /**
+   * Solo la parte de calle: el municipio, el estado y el código postal viven
+   * en `site`, y el JSON-LD los junta en un `PostalAddress` con cada dato en
+   * su campo. La ficha de Google no tiene calle ni número —el taller se
+   * localiza por colonia—, así que esto es todo lo que hay.
+   */
   address: {
     label: "Dirección",
-    value: "[DIRECCION]",
+    value: "Col. Emiliano Zapata, San Bernardino Tlaxcalancingo",
   },
   hours: {
     label: "Horario",
-    value: "[HORARIO]",
+    value: openingHours.texto,
   },
 } satisfies Record<string, ContactField>;
 

@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
-import { contact, isPlaceholder, location, site, siteUrl } from "./site";
+import { faq } from "./faq";
+import {
+  contact,
+  isPlaceholder,
+  location,
+  openingHours,
+  site,
+  siteUrl,
+} from "./site";
 
 type PageMetaInput = {
   title: string;
@@ -57,19 +65,34 @@ export function localBusinessJsonLd() {
     "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
     "@id": `${siteUrl}/#hecasa`,
     name: site.name,
+    // Cómo lo escribe la gente al buscarlo. Ayuda a que Google reconozca que
+    // el sitio y la ficha del taller son la misma entidad.
+    alternateName: [
+      "Herrería y Carpintería HECASA",
+      "HECASA Puebla",
+    ],
     description: site.description,
     url: siteUrl,
     image: `${siteUrl}${ogImage.url}`,
-    areaServed: {
-      "@type": "City",
-      name: "Puebla",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: site.locality,
-        addressRegion: site.region,
-        addressCountry: site.country,
+    /**
+     * `sameAs` apuntando a la ficha de Google Maps. Es la señal que enlaza
+     * este sitio con el perfil de negocio: sin ella, Google tiene dos cosas
+     * sueltas —una web y una ficha— y le cuesta más entender que son el mismo
+     * taller. La reputación de la ficha es lo que más pesa en la búsqueda
+     * local, así que conviene que quede atada.
+     */
+    sameAs: [location.place],
+    // El texto del sitio dice «la ciudad y su zona metropolitana»; aquí se
+    // declara igual, porque buena parte de los encargos caen en Cholula.
+    areaServed: [
+      { "@type": "City", name: "Puebla" },
+      { "@type": "City", name: "San Andrés Cholula" },
+      { "@type": "City", name: "San Pedro Cholula" },
+      {
+        "@type": "AdministrativeArea",
+        name: "Zona metropolitana de Puebla",
       },
-    },
+    ],
     knowsAbout: [
       "Herrería",
       "Carpintería",
@@ -99,15 +122,43 @@ export function localBusinessJsonLd() {
       streetAddress: contact.address.value,
       addressLocality: site.locality,
       addressRegion: site.region,
+      postalCode: site.postalCode,
       addressCountry: site.country,
     };
   }
 
-  if (!isPlaceholder(contact.hours.value)) {
-    data.openingHours = contact.hours.value;
-  }
+  // `openingHoursSpecification` y no la cadena `openingHours`: es la forma que
+  // documenta Google para negocios locales, y separa días, apertura y cierre
+  // en campos propios en vez de dejarlos en un texto que hay que adivinar.
+  data.openingHoursSpecification = openingHours.spec.map((tramo) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: tramo.days.map((dia) => `https://schema.org/${dia}`),
+    opens: tramo.opens,
+    closes: tramo.closes,
+  }));
 
   return data;
+}
+
+/**
+ * Preguntas frecuentes en formato `FAQPage`.
+ *
+ * Google retiró hace tiempo los resultados enriquecidos de FAQ para sitios
+ * corrientes, así que esto no pinta nada distinto en la página de resultados.
+ * Sigue valiendo la pena por otro motivo: es la forma legible por máquina de
+ * decir «esta es la pregunta y esta es la respuesta», y de ahí es de donde los
+ * asistentes y los buscadores con IA sacan lo que citan.
+ */
+export function faqJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
 }
 
 export function breadcrumbJsonLd(items: { name: string; path: string }[]) {

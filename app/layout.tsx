@@ -37,6 +37,20 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
   formatDetection: { telephone: false },
+  /**
+   * Verificación de Google Search Console.
+   *
+   * Es el paso cero de todo lo demás: sin la propiedad verificada no se puede
+   * enviar el sitemap, ni ver por qué búsquedas aparece el sitio, ni pedir la
+   * indexación de una página nueva. Se trabaja a ciegas.
+   *
+   * El código se saca de Search Console (método «etiqueta HTML») y se pone en
+   * la variable `NEXT_PUBLIC_GOOGLE_VERIFICATION` de Cloudflare. Sin variable
+   * no se imprime nada: la etiqueta solo aparece cuando hay algo que poner.
+   */
+  verification: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION }
+    : undefined,
 };
 
 export const viewport: Viewport = {

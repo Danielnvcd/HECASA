@@ -48,12 +48,6 @@ export function SiteFooter() {
                 pieza: se le deja partir antes que desbordar. */}
             <ul className="mt-4 space-y-3 break-words md:mt-6">
               <li className="type-body">
-                <ContactValue field={contact.whatsapp} />
-              </li>
-              <li className="type-body">
-                <ContactValue field={contact.phone} />
-              </li>
-              <li className="type-body">
                 <ContactValue field={contact.email} />
               </li>
               <li className="type-body text-silver">Puebla, México</li>

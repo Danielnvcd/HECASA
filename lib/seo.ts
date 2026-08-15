@@ -88,10 +88,7 @@ export function localBusinessJsonLd() {
     hasMap: location.place,
   };
 
-  if (!isPlaceholder(contact.phone.value)) {
-    data.telephone = contact.phone.value;
-  }
-
+  // Sin `telephone`: el negocio no publica número. Google no lo exige.
   if (!isPlaceholder(contact.email.value)) {
     data.email = contact.email.value;
   }

@@ -68,11 +68,17 @@ export default function NosotrosPage() {
               de las medidas del espacio, del uso y del presupuesto de cada
               cliente.
             </p>
-            <p className="type-body mt-8 text-graphite">[HISTORIA DE HECASA]</p>
+            <p className="type-body mt-8 text-graphite">
+              El taller viene del oficio de su fundador, Quirino Rivera
+              Córdoba, con más de treinta años en el ramo: vivienda en La Vista
+              y en Lomas de Angelópolis, y la remodelación del Hotel Royalty,
+              en el centro de Puebla. De ahí sale la forma de trabajar de hoy
+              —medir en sitio, sostener un plazo, entregar instalado—, y se
+              aplica igual a un clóset que a un portón.
+            </p>
             <p className="type-body mt-6 text-graphite">
-              Llevamos [AÑOS DE EXPERIENCIA] años trabajando la madera y el metal
-              para proyectos residenciales y comerciales en la ciudad y su zona
-              metropolitana.
+              Trabajamos la madera y el metal para proyectos residenciales y
+              comerciales en la ciudad y su zona metropolitana.
             </p>
             <p className="type-body mt-6 text-graphite">
               Tener los dos oficios bajo el mismo techo cambia el resultado. Una

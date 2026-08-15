@@ -62,12 +62,20 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 bg-ink text-paper">
-      <div className="wrap flex h-16 items-center justify-between md:h-24">
+      {/* En el teléfono son dos cosas en los extremos y basta con `justify-between`.
+          En escritorio hay tres, y ahí `justify-between` repartía el sobrante
+          entre ellas: la navegación quedaba donde la dejaran los anchos del
+          logotipo y de la llamada, nunca en el centro. Con tres columnas
+          —`1fr auto 1fr`— la del medio queda centrada en el header pase lo que
+          pase, y las de los lados se reparten el resto por igual. */}
+      <div className="wrap flex h-16 items-center justify-between md:grid md:h-24 md:grid-cols-[1fr_auto_1fr]">
         <Link
           href="/"
           aria-label="HECASA, inicio"
           onClick={alNavegar("/")}
-          className="shrink-0 py-2 text-paper"
+          // `justify-self-start` para que el enlace no se estire a lo ancho de
+          // su columna: el área pulsable se queda en el logotipo.
+          className="shrink-0 py-2 text-paper md:justify-self-start"
         >
           {/* El enlace ya se anuncia con `aria-label`: la imagen no repite el nombre. */}
           <Logo size="sm" alt="" priority />
@@ -100,7 +108,7 @@ export function SiteHeader() {
         <Link
           href={cta.href}
           onClick={alNavegar(cta.href)}
-          className="hidden type-label items-baseline gap-3 border-b border-paper pb-1 text-paper transition-colors duration-300 hover:border-silver hover:text-silver md:inline-flex"
+          className="hidden type-label items-baseline gap-3 border-b border-paper pb-1 text-paper transition-colors duration-300 hover:border-silver hover:text-silver md:inline-flex md:justify-self-end"
         >
           {cta.label}
           <span aria-hidden="true">→</span>
@@ -150,10 +158,10 @@ export function SiteHeader() {
               {cta.label}
               <span aria-hidden="true">→</span>
             </Link>
-            {!isPlaceholder(contact.phone.value) ? (
-              <p className="type-body mt-8 text-silver">
-                <a href={contact.phone.href(contact.phone.value)}>
-                  {contact.phone.value}
+            {!isPlaceholder(contact.email.value) ? (
+              <p className="type-body mt-8 break-words text-silver">
+                <a href={contact.email.href(contact.email.value)}>
+                  {contact.email.value}
                 </a>
               </p>
             ) : null}

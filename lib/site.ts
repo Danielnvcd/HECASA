@@ -68,20 +68,15 @@ export type ContactField = {
   href?: (value: string) => string;
 };
 
+/**
+ * El único canal de contacto publicado es el correo. No hay WhatsApp ni
+ * teléfono a la vista: quien quiera llamar deja su número en el formulario y
+ * se le devuelve la llamada.
+ */
 export const contact = {
-  whatsapp: {
-    label: "WhatsApp",
-    value: "[WHATSAPP]",
-    href: (v: string) => `https://wa.me/${v.replace(/[^0-9]/g, "")}`,
-  },
-  phone: {
-    label: "Teléfono",
-    value: "[TELEFONO]",
-    href: (v: string) => `tel:${v.replace(/[^0-9+]/g, "")}`,
-  },
   email: {
     label: "Correo",
-    value: "[EMAIL]",
+    value: "hecasapuebla@gmail.com",
     href: (v: string) => `mailto:${v}`,
   },
   address: {

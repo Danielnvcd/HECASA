@@ -3,7 +3,7 @@ import { ContactValue } from "@/components/contact-value";
 import { SectionHeader } from "@/components/ui/section-header";
 import { contact } from "@/lib/site";
 
-const items = [contact.whatsapp, contact.phone, contact.email];
+const items = [contact.email];
 
 export function ContactSection({
   as = "h2",

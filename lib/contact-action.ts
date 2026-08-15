@@ -76,7 +76,7 @@ export async function submitContact(
     return {
       status: "error",
       message:
-        "Recibimos varias solicitudes desde esta conexión. Espera un minuto antes de volver a enviar, o escríbenos por WhatsApp.",
+        "Recibimos varias solicitudes desde esta conexión. Espera un minuto antes de volver a enviar, o escríbenos a hecasapuebla@gmail.com.",
       errors: {},
       values: {},
     };
@@ -86,7 +86,7 @@ export async function submitContact(
     return {
       status: "error",
       message:
-        "Ya recibimos varias solicitudes desde esta conexión este mes. Escríbenos por WhatsApp o por teléfono y te atendemos igual.",
+        "Ya recibimos varias solicitudes desde esta conexión este mes. Escríbenos a hecasapuebla@gmail.com y te atendemos igual.",
       errors: {},
       values: {},
     };
@@ -156,7 +156,7 @@ export async function submitContact(
     return {
       status: "error",
       message:
-        "El envío del formulario aún no está disponible. Escríbenos por WhatsApp o por teléfono mientras tanto.",
+        "El envío del formulario aún no está disponible. Escríbenos a hecasapuebla@gmail.com mientras tanto.",
       errors: {},
       values,
     };
@@ -196,7 +196,7 @@ export async function submitContact(
     return {
       status: "error",
       message:
-        "No pudimos enviar la solicitud. Inténtalo de nuevo o escríbenos por WhatsApp.",
+        "No pudimos enviar la solicitud. Inténtalo de nuevo o escríbenos a hecasapuebla@gmail.com.",
       errors: {},
       values,
     };

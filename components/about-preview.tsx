@@ -29,7 +29,13 @@ export function AboutPreview() {
           de principio a fin, del trazo al montaje, y es la forma de sostener el
           nivel de acabado que entregamos.
         </p>
-        <p className="type-body mt-8 max-w-xl text-graphite">[HISTORIA DE HECASA]</p>
+        {/* Versión corta: en la portada basta con el origen y el respaldo.
+            El párrafo completo, con los proyectos, está en /nosotros. */}
+        <p className="type-body mt-8 max-w-xl text-graphite">
+          Lo fundó Quirino Rivera Córdoba, con más de treinta años en el ramo y
+          obra en desarrollos de La Vista y Lomas de Angelópolis y en el centro
+          histórico de Puebla.
+        </p>
 
         <div className="mt-12">
           <ArrowLink href="/nosotros">Conocer el taller</ArrowLink>

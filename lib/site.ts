@@ -8,8 +8,17 @@
  * necesario para activarlos en todo el sitio.
  */
 
+/**
+ * Dominio del sitio. Alimenta canonical, Open Graph, sitemap y robots.
+ *
+ * El valor por defecto es el dominio real, para que una compilación sin
+ * variables de entorno —como la que hace Cloudflare desde el repositorio, donde
+ * no existe el `.env`— salga correcta. `NEXT_PUBLIC_SITE_URL` sigue teniendo
+ * prioridad si se define, y se lee al compilar, no en ejecución.
+ */
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://hecasa.mx";
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
+  "https://hecasapuebla.com";
 
 /**
  * El nombre viene del oficio: HErrería y CArpintería. Los dos trabajos pesan

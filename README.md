@@ -327,7 +327,7 @@ adaptador hornea las variables de entorno del momento de compilar dentro de
 `worker.js`, que es el archivo que se sube: una clave puesta en `.env` acabaría
 incrustada en el bundle desplegado.
 
-Por eso `npm run cf:build` vacía las tres variables antes de compilar. En
+Hay dos vías por las que se filtraba: las variables horneadas en `worker.js` y una copia del propio archivo `.env` dentro de `.open-next/server-functions/`. Por eso `npm run cf:build` vacía las tres variables antes de compilar y borra esa copia al terminar. En
 tiempo de ejecución mandan los secretos de Cloudflare, que se aplican por encima
 de lo horneado, así que el formulario funciona igual y no queda ninguna clave en
 el paquete. El `.env` sigue sirviendo para `npm run dev`.

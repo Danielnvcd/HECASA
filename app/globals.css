@@ -27,13 +27,12 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
+    /* Sin `scroll-behavior: smooth`. El router de Next lleva la página arriba
+       al cambiar de ruta con un salto seco, y el desplazamiento suave lo
+       convertía en una animación que se interrumpía a medias: se entraba a las
+       páginas por donde se había quedado la anterior. El único enlace interno
+       con ancla es «Saltar al contenido», y ahí un salto instantáneo es
+       justamente lo que se espera. */
   }
 
   /* ── Escalado de la raíz ──
@@ -106,6 +105,27 @@
   }
 }
 
+/* ------------------------------ Tacto ------------------------------- */
+
+/* Los llamados a la acción son texto con una línea debajo: miden unos 20 px de
+   alto, y un dedo necesita 44. En lugar de engordarlos —lo que rompería la
+   relación entre la línea y el texto, que es el gesto de la marca— se extiende
+   el área sensible con un pseudoelemento invisible. No mueve un solo píxel de
+   lo que se ve.
+
+   Solo para elementos con aire alrededor: si dos quedaran a menos de 24 px, sus
+   áreas se solaparían y el toque caería en el que no es. Para listas apretadas
+   se usa relleno de verdad, como en el pie. */
+@utility toque {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.875rem -0.5rem;
+  }
+}
+
 /* ---------------------------- Tipografía ---------------------------- */
 
 @utility type-display {
@@ -150,11 +170,19 @@
 }
 
 @utility type-label {
-  font-size: 0.6875rem;
+  /* 12 px en el teléfono y 11 a partir de tableta. Es la única medida del
+     sistema que crece al encoger la pantalla: en mayúsculas y con 0.18em de
+     tracking, 11 px se leen bien a la distancia de un monitor pero no en la
+     mano. El resto de la escala no lo necesita porque no va en versales. */
+  font-size: 0.75rem;
   line-height: 1;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   font-weight: 500;
+
+  @media (width >= 48rem) {
+    font-size: 0.6875rem;
+  }
 }
 
 @utility type-index {

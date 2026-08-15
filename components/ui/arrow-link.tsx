@@ -30,7 +30,7 @@ export function ArrowLink({
   return (
     <Link
       href={href}
-      className={`group inline-flex items-baseline gap-3 border-b pb-2 type-label transition-colors duration-300 ${tones[tone]} ${className}`}
+      className={`group toque inline-flex items-baseline gap-3 border-b pb-2 type-label transition-colors duration-300 ${tones[tone]} ${className}`}
       {...props}
     >
       <span>{children}</span>

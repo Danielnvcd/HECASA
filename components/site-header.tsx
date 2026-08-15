@@ -2,13 +2,25 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import type { MouseEvent } from "react";
 import { Logo } from "@/components/logo";
 import { contact, cta, isPlaceholder, nav } from "@/lib/site";
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+/** Un clic normal: sin modificadores y con el botón principal. */
+function esClicSimple(event: MouseEvent) {
+  return (
+    event.button === 0 &&
+    !event.metaKey &&
+    !event.ctrlKey &&
+    !event.shiftKey &&
+    !event.altKey
+  );
 }
 
 export function SiteHeader() {
@@ -33,12 +45,28 @@ export function SiteHeader() {
     };
   }, [open]);
 
+  /**
+   * Cuando el enlace apunta a la ruta en la que ya estás, el router no navega
+   * y la página se queda donde estaba: el logo y el «Inicio» de la portada
+   * parecían no responder. Se sube a mano en ese caso.
+   */
+  const alNavegar = useCallback(
+    (href: string) => (event: MouseEvent<HTMLAnchorElement>) => {
+      setOpen(false);
+      if (pathname !== href || !esClicSimple(event)) return;
+      event.preventDefault();
+      window.scrollTo({ top: 0 });
+    },
+    [pathname],
+  );
+
   return (
     <header className="sticky top-0 z-50 bg-ink text-paper">
       <div className="wrap flex h-16 items-center justify-between md:h-24">
         <Link
           href="/"
           aria-label="HECASA, inicio"
+          onClick={alNavegar("/")}
           className="shrink-0 py-2 text-paper"
         >
           {/* El enlace ya se anuncia con `aria-label`: la imagen no repite el nombre. */}
@@ -56,6 +84,7 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
+                onClick={alNavegar(item.href)}
                 className={`type-label border-b pb-1 transition-colors duration-300 ${
                   active
                     ? "border-paper text-paper"
@@ -70,6 +99,7 @@ export function SiteHeader() {
 
         <Link
           href={cta.href}
+          onClick={alNavegar(cta.href)}
           className="hidden type-label items-baseline gap-3 border-b border-paper pb-1 text-paper transition-colors duration-300 hover:border-silver hover:text-silver md:inline-flex"
         >
           {cta.label}
@@ -81,7 +111,7 @@ export function SiteHeader() {
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-controls="menu-movil"
-          className="type-label -mr-1 px-1 py-3 text-paper md:hidden"
+          className="type-label -mr-3 px-3 py-4 text-paper md:hidden"
         >
           {open ? "Cerrar" : "Menú"}
         </button>
@@ -98,7 +128,7 @@ export function SiteHeader() {
                 <li key={item.href} className="border-t border-rule-dark">
                   <Link
                     href={item.href}
-                    onClick={() => setOpen(false)}
+                    onClick={alNavegar(item.href)}
                     aria-current={isActive(pathname, item.href) ? "page" : undefined}
                     className={`type-h3 block py-6 ${
                       isActive(pathname, item.href) ? "text-paper" : "text-silver"
@@ -114,7 +144,7 @@ export function SiteHeader() {
           <div className="wrap border-t border-rule-dark py-8">
             <Link
               href={cta.href}
-              onClick={() => setOpen(false)}
+              onClick={alNavegar(cta.href)}
               className="type-label inline-flex items-baseline gap-3 border-b border-paper pb-2 text-paper"
             >
               {cta.label}

@@ -14,7 +14,13 @@ export function DetailBand() {
     >
       <div className="wrap py-16 md:py-24">
         <Reveal>
-          <p className="type-h2 ml-auto max-w-xl text-right">Cada detalle importa.</p>
+          {/* Alinear a la derecha es un gesto que necesita ancho para leerse
+              como tal. En un teléfono no hay hueco: la frase queda pegada al
+              borde y desalineada respecto al resto de la página, que va toda a
+              la izquierda. Por eso solo se desplaza a partir de `md`. */}
+          <p className="type-h2 max-w-xl text-left md:ml-auto md:text-right">
+            Cada detalle importa.
+          </p>
         </Reveal>
       </div>
       <div className="relative min-h-[50svh] w-full flex-1 overflow-hidden bg-bone">

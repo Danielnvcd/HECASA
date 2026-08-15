@@ -16,6 +16,15 @@ import type { NextConfig } from "next";
  * `frame-src` permite el mapa de Google del pie de página, que es el único
  * contenido externo del sitio.
  */
+/**
+ * Turbopack evalúa cadenas para recargar los módulos en caliente, y la CSP se
+ * lo bloquea: la consola de `npm run dev` se llena de avisos de `eval` desde
+ * `react-server-dom-turbopack-*.development.js`. Solo pasa en desarrollo —el
+ * paquete que se despliega no lleva ningún bundle `.development.js`—, así que
+ * el permiso se concede ahí y nunca en lo que se publica.
+ */
+const enDesarrollo = process.env.NODE_ENV !== "production";
+
 const csp = [
   "default-src 'self'",
   "base-uri 'self'",
@@ -23,7 +32,7 @@ const csp = [
   "frame-ancestors 'none'",
   "object-src 'none'",
   "img-src 'self' data: blob:",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline'${enDesarrollo ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
   "connect-src 'self'",

@@ -3,6 +3,10 @@
 # solo se aplican a lo que responde el Worker, así que ambas tienen que decir lo
 # mismo: al cambiar una, cambiar la otra.
 #
+# La única diferencia admitida es `'unsafe-eval'`, que `next.config.ts` añade
+# solo en desarrollo para el recargado en caliente de Turbopack. En producción
+# las dos cabeceras son idénticas.
+#
 # Formato: https://developers.cloudflare.com/workers/static-assets/headers/
 
 /*

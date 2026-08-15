@@ -10,6 +10,12 @@ type SectionHeaderProps = {
   /** Nivel semántico del encabezado. La portada solo tiene un h1. */
   as?: "h1" | "h2";
   id?: string;
+  /**
+   * La línea es un divisor: separa esta sección de la anterior. Cuando el
+   * encabezado abre una página no hay nada que separar, y queda una raya
+   * suelta bajo el header.
+   */
+  rule?: boolean;
 };
 
 /**
@@ -23,13 +29,18 @@ export function SectionHeader({
   tone = "dark",
   as: Heading = "h2",
   id,
+  rule = true,
 }: SectionHeaderProps) {
   const light = tone === "light";
 
   return (
     <header>
-      <Rule tone={tone} />
-      <div className="grid gap-y-8 pt-6 md:grid-cols-12 md:gap-x-8 md:pt-8">
+      {rule ? <Rule tone={tone} /> : null}
+      <div
+        className={`grid gap-y-8 md:grid-cols-12 md:gap-x-8 ${
+          rule ? "pt-6 md:pt-8" : ""
+        }`}
+      >
         <Reveal className="md:col-span-3" delay={120}>
           <p className={`type-label ${light ? "text-silver" : "text-graphite"}`}>
             {label}

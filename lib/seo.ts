@@ -149,11 +149,13 @@ export function localBusinessJsonLd() {
  * decir «esta es la pregunta y esta es la respuesta», y de ahí es de donde los
  * asistentes y los buscadores con IA sacan lo que citan.
  */
-export function faqJsonLd() {
+export function faqJsonLd(
+  items: readonly { question: string; answer: string }[] = faq,
+) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faq.map((item) => ({
+    mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.question,
       acceptedAnswer: { "@type": "Answer", text: item.answer },

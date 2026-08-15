@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/cta-band";
+import { ArrowLink } from "@/components/ui/arrow-link";
 import { FaqList } from "@/components/faq-list";
 import { PageIntro } from "@/components/page-intro";
 import { ProcessSteps } from "@/components/process-steps";
@@ -8,7 +9,7 @@ import { Photo } from "@/components/ui/photo";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
-import { services } from "@/lib/services";
+import { serviceHref, services } from "@/lib/services";
 import { siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -54,6 +55,16 @@ export default function ServiciosPage() {
                   <p className="type-body mt-6 max-w-md text-graphite">
                     {service.body}
                   </p>
+                  {/* Enlace a la página del servicio, si ya la tiene. Es la
+                      ruta que Google sigue para encontrarla y la que reparte
+                      autoridad desde esta página hacia ella. */}
+                  {service.page ? (
+                    <div className="mt-8">
+                      <ArrowLink href={serviceHref(service)}>
+                        Ver {service.title.toLowerCase()}
+                      </ArrowLink>
+                    </div>
+                  ) : null}
                 </div>
 
                 <figure
@@ -118,6 +129,9 @@ export default function ServiciosPage() {
                 serviceType: service.title,
                 provider: { "@id": `${siteUrl}/#hecasa` },
                 areaServed: { "@type": "City", name: "Puebla" },
+                ...(service.page
+                  ? { url: `${siteUrl}${serviceHref(service)}` }
+                  : {}),
               },
             })),
           },

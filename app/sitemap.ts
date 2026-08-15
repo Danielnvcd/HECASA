@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/lib/projects";
+import { services } from "@/lib/services";
 import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -18,11 +19,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
+  // Páginas propias de servicio. Se añaden solas conforme se van escribiendo:
+  // basta con marcar `page: true` en `lib/services.ts`.
+  const servicePages: MetadataRoute.Sitemap = services
+    .filter((service) => service.page)
+    .map((service) => ({
+      url: `${siteUrl}/servicios/${service.slug}`,
+      priority: 0.8,
+      changeFrequency: "monthly" as const,
+    }));
+
   const projectPages: MetadataRoute.Sitemap = projects.map((project) => ({
     url: `${siteUrl}/proyectos/${project.slug}`,
     priority: 0.6,
     changeFrequency: "yearly",
   }));
 
-  return [...pages, ...projectPages].map((page) => ({ ...page, lastModified }));
+  return [...pages, ...servicePages, ...projectPages].map((page) => ({ ...page, lastModified }));
 }

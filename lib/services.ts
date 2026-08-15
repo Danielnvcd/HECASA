@@ -9,7 +9,23 @@ export type Service = {
     src: string;
     alt: string;
   };
+  /**
+   * Marca los servicios que ya tienen página propia en `/servicios/<slug>`.
+   *
+   * Google posiciona páginas, no sitios: una sola página no puede competir a
+   * la vez por «closets», «cocinas integrales» y «portones», porque pierde
+   * contra quien dedica una entera a cada cosa. Los que aún no la tienen
+   * siguen siendo un ancla dentro de `/servicios`, y el enlace se ajusta solo.
+   */
+  page?: true;
 };
+
+/** Adónde apunta un servicio: a su página, o al ancla de la lista. */
+export function serviceHref(service: Service) {
+  return service.page
+    ? `/servicios/${service.slug}`
+    : `/servicios#${service.slug}`;
+}
 
 export const services: Service[] = [
   {
@@ -41,6 +57,7 @@ export const services: Service[] = [
       src: "/images/servicios/closets-y-vestidores.jpg",
       alt: "Vestidor a medida con entrepaños, cajonería y colgado en madera",
     },
+    page: true,
   },
   {
     // «Mobiliario residencial» es como lo llama el gremio; «carpintería

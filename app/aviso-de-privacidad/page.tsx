@@ -31,7 +31,7 @@ const secciones = [
   {
     titulo: "Responsable de los datos",
     parrafos: [
-      `${site.name}, con domicilio en [DIRECCION], Puebla, México, es responsable del tratamiento de los datos personales que nos proporcionas a través de este sitio.`,
+      `${site.name}, con domicilio en ${contact.address.value}, ${site.locality}, ${site.region}, C.P. ${site.postalCode}, México, es responsable del tratamiento de los datos personales que nos proporcionas a través de este sitio.`,
     ],
   },
   {

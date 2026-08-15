@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Reveal } from "@/components/ui/reveal";
-import { services } from "@/lib/services";
+import { serviceHref, services } from "@/lib/services";
 
 /**
  * Listado editorial de servicios. En pantallas grandes, señalar una fila cambia
@@ -38,7 +38,7 @@ export function ServicesList() {
             className="border-t border-rule last:border-b"
           >
             <Link
-              href={`/servicios#${service.slug}`}
+              href={serviceHref(service)}
               className="group grid grid-cols-[3rem_1fr] items-baseline gap-x-4 py-8 md:grid-cols-[5rem_1fr] md:py-10"
               onMouseEnter={() => señalar(index)}
               onFocus={() => señalar(index)}

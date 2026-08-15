@@ -48,16 +48,26 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Sin `priority`: al estar oculta en el teléfono, precargarla sería
-            gastar datos móviles en una imagen que nadie va a ver. Next la carga
-            en diferido, y en escritorio entra igualmente de inmediato porque
-            nace dentro del viewport. */}
+        {/* En escritorio esta fotografía es el elemento más grande de la
+            primera pantalla: es la que decide el LCP. Iba en diferido y sin
+            precargar, así que el navegador no empezaba a pedirla hasta haber
+            leído el HTML entero y comprobado que estaba en pantalla —tarde—.
+            Con `priority` se precarga desde la cabecera.
+
+            El motivo por el que antes no la llevaba sigue siendo válido: en el
+            teléfono la foto está oculta y precargarla sería gastar datos en
+            algo que nadie va a ver. Eso lo resuelve el último tramo de
+            `sizes`. Los anchos son reales de `md` en adelante, pero por debajo
+            se declara un 5vw que no corresponde a nada visible: el navegador
+            evalúa unos 20 px, elige la variante más pequeña del `srcset` y la
+            precarga pesa un kilobyte en vez de sesenta. */}
         <div className="relative hidden w-full overflow-hidden bg-bone md:block md:aspect-[16/10] lg:col-span-7 lg:aspect-auto">
           <Image
             src="/images/hero/taller.jpg"
             alt="Mueble de madera a medida fabricado en el taller de HECASA en Puebla"
             fill
-            sizes="(min-width: 1024px) 58vw, 100vw"
+            priority
+            sizes="(min-width: 1024px) 58vw, (min-width: 768px) 100vw, 5vw"
             className="entra-imagen object-cover"
           />
         </div>

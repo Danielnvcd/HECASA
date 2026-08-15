@@ -43,8 +43,11 @@ export const services: Service[] = [
     },
   },
   {
-    slug: "mobiliario-residencial",
-    title: "Mobiliario residencial",
+    // «Mobiliario residencial» es como lo llama el gremio; «carpintería
+    // residencial» es como lo escribe quien lo busca. El título tiene que ser
+    // lo segundo: nadie teclea la palabra del oficio para encontrar el oficio.
+    slug: "carpinteria-residencial",
+    title: "Carpintería residencial",
     summary: "Carpintería fija para casa: muros, paneles y muebles de baño.",
     body: "Muebles de TV, paneles de muro, lambrines, muebles de lavabo, bancas y todo el trabajo de carpintería que se integra a la obra sin verse añadido.",
     image: {
@@ -53,8 +56,8 @@ export const services: Service[] = [
     },
   },
   {
-    slug: "mobiliario-comercial",
-    title: "Mobiliario comercial",
+    slug: "carpinteria-comercial",
+    title: "Carpintería comercial",
     summary: "Barras, mostradores y exhibidores para operación diaria.",
     body: "Mobiliario para locales, oficinas y cafeterías, con materiales y herrajes elegidos por resistencia al uso intensivo y por facilidad de mantenimiento.",
     image: {

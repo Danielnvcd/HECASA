@@ -63,6 +63,11 @@ const nextConfig: NextConfig = {
     // Todas las fotografías son locales (public/images). En Cloudflare las
     // optimiza el binding IMAGES declarado en wrangler.jsonc.
     formats: ["image/avif", "image/webp"],
+    // Cuánto vale una versión ya optimizada antes de volver a generarla. Por
+    // omisión son horas, y cada caducidad es una invocación más del Worker
+    // para reconstruir exactamente la misma imagen. Una semana, en línea con
+    // el `_headers` de los originales.
+    minimumCacheTTL: 604800,
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

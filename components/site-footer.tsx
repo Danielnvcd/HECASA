@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ContactValue } from "@/components/contact-value";
 import { Logo } from "@/components/logo";
+import { MapEmbed } from "@/components/ui/map-embed";
 import { contact, location, nav, site } from "@/lib/site";
 
 export function SiteFooter() {
@@ -60,20 +61,15 @@ export function SiteFooter() {
           </div>
 
           {/* Ubicación del taller. Es la única petición a un servidor externo
-              del sitio, y carga en diferido. */}
+              del sitio, y no se hace hasta que alguien pide ver el mapa. */}
           <div className="col-span-2 md:col-span-6 lg:col-span-3">
             <h2 id="ubicacion" className="type-label text-silver">
               Ubicación
             </h2>
-            <div className="mt-4 h-[140px] w-full bg-ink-soft md:mt-6 md:h-[160px]">
-              <iframe
-                src={location.embed}
-                title="Ubicación del taller de HECASA en Google Maps"
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-                className="h-full w-full border-0"
-              />
-            </div>
+            <MapEmbed
+              src={location.embed}
+              className="mt-4 h-[140px] w-full md:mt-6 md:h-[160px]"
+            />
             <a
               href={location.directions}
               target="_blank"

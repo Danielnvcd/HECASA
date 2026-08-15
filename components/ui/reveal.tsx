@@ -4,9 +4,34 @@ import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
 /**
- * Observa un elemento y avisa la primera vez que entra en pantalla.
- * Se desconecta enseguida: nada queda escuchando el scroll.
+ * Un solo observador para toda la página.
+ *
+ * Antes cada `Reveal` y cada `Rule` creaba el suyo, y hay una docena larga por
+ * página: doce objetos con sus umbrales haciendo exactamente el mismo cálculo.
+ * Compartirlo cuesta un mapa de avisos y ahorra ese trabajo repetido. Cada
+ * nodo se da de baja en cuanto aparece, así que la lista se vacía sola y nada
+ * queda escuchando el scroll.
  */
+const avisos = new WeakMap<Element, () => void>();
+let observador: IntersectionObserver | null = null;
+
+function obtenerObservador() {
+  observador ??= new IntersectionObserver(
+    (entradas) => {
+      for (const entrada of entradas) {
+        if (!entrada.isIntersecting) continue;
+        const aviso = avisos.get(entrada.target);
+        avisos.delete(entrada.target);
+        observador?.unobserve(entrada.target);
+        aviso?.();
+      }
+    },
+    { rootMargin: "0px 0px -12% 0px", threshold: 0.05 },
+  );
+  return observador;
+}
+
+/** Avisa la primera vez que el elemento entra en pantalla. */
 function useEnPantalla<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   const [visible, setVisible] = useState(false);
@@ -15,18 +40,14 @@ function useEnPantalla<T extends HTMLElement>() {
     const node = ref.current;
     if (!node || visible) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.05 },
-    );
-
+    const observer = obtenerObservador();
+    avisos.set(node, () => setVisible(true));
     observer.observe(node);
-    return () => observer.disconnect();
+
+    return () => {
+      avisos.delete(node);
+      observer.unobserve(node);
+    };
   }, [visible]);
 
   return { ref, visible };

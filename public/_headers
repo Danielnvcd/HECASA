@@ -1,0 +1,18 @@
+# Cabeceras para los archivos que Cloudflare sirve directamente, sin pasar por
+# el Worker (páginas estáticas, imágenes, tipografías). Las de `next.config.ts`
+# solo se aplican a lo que responde el Worker, así que ambas tienen que decir lo
+# mismo: al cambiar una, cambiar la otra.
+#
+# Formato: https://developers.cloudflare.com/workers/static-assets/headers/
+
+/*
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+
+# Los archivos con hash en el nombre no cambian nunca: se cachean para siempre.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

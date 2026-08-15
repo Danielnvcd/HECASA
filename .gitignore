@@ -16,3 +16,9 @@ yarn-error.log*
 next-env.d.ts
 .vercel
 tsconfig.tsbuildinfo
+
+# Cloudflare
+.open-next
+.wrangler
+.dev.vars
+cloudflare-env.d.ts

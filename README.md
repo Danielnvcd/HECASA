@@ -22,6 +22,9 @@ npm start             # servir la compilación
 npm run typecheck     # TypeScript
 npm run lint          # ESLint
 npm run placeholders  # crea las fotografías provisionales que falten
+
+npm run cf:preview    # vista previa en el runtime de Cloudflare Workers
+npm run cf:deploy     # compila y publica en Cloudflare
 ```
 
 ---
@@ -210,6 +213,162 @@ estructura: hay que sustituirlo por trabajo real.
 
 ---
 
+## Despliegue en Cloudflare
+
+El sitio corre en **Cloudflare Workers** con el adaptador
+[@opennextjs/cloudflare](https://opennext.js.org/cloudflare). Las 19 páginas
+están generadas al compilar y se sirven como archivos estáticos; el Worker solo
+entra para dos cosas: el Server Action del formulario y la optimización de
+imágenes de `next/image`.
+
+### Primera vez
+
+```bash
+npx wrangler login
+```
+
+### Probar en local, en el runtime de Workers
+
+```bash
+cp .dev.vars.example .dev.vars   # solo la primera vez
+npm run cf:preview               # http://localhost:8787
+```
+
+No es lo mismo que `npm run dev`: esto corre el código ya adaptado, sobre el
+mismo motor que usa Cloudflare. Es donde conviene comprobar el formulario antes
+de publicar.
+
+### Publicar
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://hecasa.mx npm run cf:deploy
+```
+
+`NEXT_PUBLIC_SITE_URL` se incrusta al compilar: si se pone después como secreto
+no sirve de nada, y el sitio quedará con las URL canónicas mal.
+
+### Secretos del formulario
+
+Se cargan una vez y quedan guardados en Cloudflare, fuera del repositorio:
+
+```bash
+npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put CONTACT_TO_EMAIL
+npx wrangler secret put CONTACT_FROM_EMAIL
+```
+
+Mientras falte alguno, el formulario avisa al visitante de que el envío no está
+disponible; no finge haber recibido la solicitud.
+
+### Dominio propio
+
+Al contratarlo, descomentar `routes` en `wrangler.jsonc` (el dominio tiene que
+estar en la misma cuenta de Cloudflare) o asignarlo desde el panel del Worker.
+Después, volver a desplegar con el `NEXT_PUBLIC_SITE_URL` correcto.
+
+### Imágenes
+
+`wrangler.jsonc` declara el binding `IMAGES`, que es lo que permite que
+`next/image` optimice en el borde. Requiere tener activadas las
+**Transformaciones de Imagen** en el panel de Cloudflare (Images → Transformations).
+
+Si no se activan, las imágenes darían error. La salida es cambiar a servirlas sin
+optimizar, en `next.config.ts`:
+
+```ts
+images: { unoptimized: true }
+```
+
+Funciona, pero descarga la fotografía completa: con fotos de 2400 px conviene
+activar las transformaciones.
+
+### Tamaño
+
+Última medición: **5.29 MB de subida, 1.09 MB comprimido**. El límite del plan
+gratuito son 3 MB comprimidos, así que hay margen de sobra.
+
+Para medirlo sin publicar nada:
+
+```bash
+npx wrangler deploy --dry-run
+```
+
+---
+
+## Seguridad
+
+### Formulario de contacto
+
+Es lo único del sitio que acepta datos de fuera, así que lleva cuatro capas
+antes de enviar nada:
+
+| Capa | Qué hace |
+| --- | --- |
+| Campo trampa | un campo oculto que solo rellenan los bots; si viene lleno, se responde "gracias" y no se envía nada |
+| Límite por IP | **3 envíos cada 60 segundos**, con el limitador nativo de Cloudflare (binding `CONTACTO_POR_IP`). No se guarda ninguna IP: el conteo lo lleva el borde |
+| Validación | formato y longitud máxima de cada campo (nombre 80, teléfono 25, correo 120, mensaje 2000). El tipo de proyecto se contrasta con una lista blanca |
+| Limpieza | se quitan saltos de línea y caracteres de control del asunto del correo, que es el vector clásico de inyección de cabeceras |
+
+Comprobado en el runtime de Workers: los tres primeros envíos pasan y el cuarto
+responde "Recibimos varias solicitudes desde esta conexión".
+
+Si el límite se queda corto, la siguiente capa está fuera del código: una regla
+de **Rate Limiting del WAF** en el panel de Cloudflare, que permite ventanas más
+largas (por hora o por día) y actúa antes de que la petición llegue al Worker.
+
+### Secretos
+
+```bash
+npx wrangler secret put RESEND_API_KEY
+```
+
+**No pongas la clave real en `.env` si vas a desplegar.** Se comprobó que el
+adaptador hornea las variables de entorno del momento de compilar dentro de
+`worker.js`, que es el archivo que se sube: una clave puesta en `.env` acabaría
+incrustada en el bundle desplegado.
+
+Por eso `npm run cf:build` vacía las tres variables antes de compilar. En
+tiempo de ejecución mandan los secretos de Cloudflare, que se aplican por encima
+de lo horneado, así que el formulario funciona igual y no queda ninguna clave en
+el paquete. El `.env` sigue sirviendo para `npm run dev`.
+
+Verificado también que `wrangler deploy` no sube el contenido de `.env`: los
+únicos bindings del Worker son `IMAGES`, `CONTACTO_POR_IP` y `ASSETS`.
+
+### Cabeceras
+
+Se declaran dos veces, y tienen que decir lo mismo: en `next.config.ts` para lo
+que responde el Worker, y en `public/_headers` para los archivos que Cloudflare
+sirve directamente sin pasar por él.
+
+`Content-Security-Policy`, `X-Content-Type-Options`, `X-Frame-Options`,
+`Referrer-Policy`, `Permissions-Policy` y `Strict-Transport-Security`.
+
+Sobre la CSP: `script-src` lleva `'unsafe-inline'` porque Next.js inserta
+scripts en línea para hidratar. Lo correcto sería un nonce por respuesta, pero
+eso exige middleware y volvería dinámicas todas las páginas, que es justo lo que
+hace barato y rápido a este sitio. Como no hay contenido de terceros ni entrada
+de usuario que se imprima en pantalla, la superficie de XSS es casi nula, y la
+CSP sigue haciendo lo importante: bloquear scripts de otros dominios, impedir
+que el sitio se cargue dentro de un iframe ajeno y limitar a dónde puede
+enviarse un formulario. El único externo permitido es el mapa
+(`frame-src https://www.google.com`).
+
+### Otras comprobaciones
+
+- `npm audit`: **0 vulnerabilidades**.
+- Los Server Actions de Next.js ya validan origen contra host, así que el CSRF
+  está cubierto de fábrica.
+- Los errores del envío se registran solo en el servidor; al visitante se le
+  devuelve un mensaje genérico.
+- El sitio no usa cookies propias, ni analítica, ni rastreo.
+- `.env` está en `.gitignore`; `.env.example` y `.dev.vars.example` van sin
+  valores.
+- El binding `global_fetch_strictly_public` hace que las peticiones salientes
+  del Worker no puedan alcanzar servicios internos de Cloudflare.
+
+---
+
 ## Estructura
 
 ```
@@ -238,6 +397,8 @@ lib/
   seo.ts         metadata por página y JSON-LD
 public/images/   fotografías
 scripts/         generador de imágenes provisionales
+wrangler.jsonc   configuración del Worker de Cloudflare
+open-next.config.ts  adaptación del build de Next.js a Workers
 ```
 
 Casi todo son Server Components. Solo hay cuatro islas de cliente: el menú móvil

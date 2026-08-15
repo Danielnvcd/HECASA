@@ -1,0 +1,51 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hecasa",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-01-15",
+  // `nodejs_compat` lo necesita Next.js; `global_fetch_strictly_public` hace que
+  // las peticiones del propio Worker salgan a internet como las de un cliente.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+
+  // Las páginas ya vienen generadas y se sirven como archivos estáticos.
+  // El Worker solo entra para el Server Action del formulario y las imágenes.
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+
+  // Optimización de imágenes de next/image en el borde. Requiere tener
+  // activadas las Transformaciones de Imagen en el panel de Cloudflare.
+  // Si no se activan, ver la nota del README para servirlas sin optimizar.
+  "images": {
+    "binding": "IMAGES"
+  },
+
+  // Límite de envíos del formulario: 3 por IP cada 60 segundos.
+  // El conteo lo lleva Cloudflare en el borde; no se almacena ninguna IP.
+  // `namespace_id` es un identificador libre dentro de este Worker: cambiarlo
+  // reinicia el contador. `period` solo admite 10 o 60.
+  "ratelimits": [
+    {
+      "name": "CONTACTO_POR_IP",
+      "namespace_id": "1001",
+      "simple": { "limit": 3, "period": 60 }
+    }
+  ],
+
+  "observability": {
+    "enabled": true
+  }
+
+  // Dominio propio. Al contratarlo, descomentar y ajustar (el dominio tiene que
+  // estar en la cuenta de Cloudflare), o hacerlo desde el panel del Worker:
+  // "routes": [
+  //   { "pattern": "hecasa.mx", "custom_domain": true },
+  //   { "pattern": "www.hecasa.mx", "custom_domain": true }
+  // ]
+
+  // El sitio no usa ISR ni `revalidate`: todas las páginas se generan al
+  // compilar. Por eso no hace falta caché incremental en R2 ni el binding
+  // WORKER_SELF_REFERENCE. Si algún día se añade `revalidate`, ver
+  // https://opennext.js.org/cloudflare/caching
+}

@@ -75,6 +75,7 @@ export function ContactForm() {
             type="text"
             autoComplete="name"
             placeholder="Nombre y apellido"
+            maxLength={80}
             required
           />
           <FieldError id={`${id}-nombre-error`} message={state.errors?.nombre} />
@@ -93,6 +94,7 @@ export function ContactForm() {
             autoComplete="tel"
             inputMode="tel"
             placeholder="10 dígitos"
+            maxLength={25}
             required
           />
           <FieldError
@@ -116,6 +118,7 @@ export function ContactForm() {
             type="email"
             autoComplete="email"
             placeholder="nombre@correo.com"
+            maxLength={120}
           />
           <FieldError id={`${id}-email-error`} message={state.errors?.email} />
         </div>
@@ -158,6 +161,7 @@ export function ContactForm() {
             {...field("mensaje")}
             rows={5}
             placeholder="Qué necesitas, dónde va y con qué medidas aproximadas."
+            maxLength={2000}
             className={`${fieldClass} resize-y`}
             required
           />

@@ -1,0 +1,11 @@
+# Variables para la vista previa local en el runtime de Workers
+# (`npm run cf:preview`). Copiar a `.dev.vars`, que no se versiona.
+#
+# En producción NO se ponen aquí: se cargan como secretos del Worker.
+#   npx wrangler secret put RESEND_API_KEY
+#   npx wrangler secret put CONTACT_TO_EMAIL
+#   npx wrangler secret put CONTACT_FROM_EMAIL
+
+RESEND_API_KEY=
+CONTACT_TO_EMAIL=
+CONTACT_FROM_EMAIL=

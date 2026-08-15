@@ -11,4 +11,14 @@ import { defineCloudflareConfig } from "@opennextjs/cloudflare";
  * añadir aquí el caché incremental en R2 y sus bindings en `wrangler.jsonc`:
  * https://opennext.js.org/cloudflare/caching
  */
-export default defineCloudflareConfig();
+export default {
+  ...defineCloudflareConfig(),
+
+  /**
+   * Para compilar Next.js, OpenNext lanza `npm run build` por su cuenta. Y
+   * `build` es `cf:build`, porque eso es lo que ejecuta Cloudflare al desplegar
+   * desde el repositorio. Sin esta línea las dos cosas se llaman entre sí y el
+   * build entra en bucle infinito, así que aquí se apunta al Next pelado.
+   */
+  buildCommand: "npm run build:next",
+};

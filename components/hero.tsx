@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { cta } from "@/lib/site";
-import { imageQuality } from "@/lib/images";
+import { foto, imageQuality } from "@/lib/images";
 
 /**
  * Portada. El panel negro continúa el header y la fotografía ocupa el resto
@@ -64,7 +64,7 @@ export function Hero() {
             precarga pesa un kilobyte en vez de sesenta. */}
         <div className="relative hidden w-full overflow-hidden bg-bone md:block md:aspect-[16/10] lg:col-span-7 lg:aspect-auto">
           <Image
-            src="/images/hero/taller.jpg"
+            src={foto("/images/hero/taller.jpg")}
             alt="Librero de nogal con escritorio integrado, fabricado por HECASA en Puebla"
             fill
             priority

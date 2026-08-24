@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { imageQuality } from "@/lib/images";
+import { foto, imageQuality } from "@/lib/images";
 import type { Shape } from "@/lib/projects";
 
 const shapeClass: Record<Shape, string> = {
@@ -40,7 +40,7 @@ export function Photo({
       className={`relative w-full overflow-hidden bg-bone ${shapeClass[shape]} ${className}`}
     >
       <Image
-        src={src}
+        src={foto(src)}
         alt={alt}
         fill
         sizes={sizes}

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Reveal } from "@/components/ui/reveal";
-import { imageQuality } from "@/lib/images";
+import { foto, imageQuality } from "@/lib/images";
 import { serviceHref, services } from "@/lib/services";
 
 /**
@@ -69,7 +69,7 @@ export function ServicesList() {
             pedidas.includes(index) ? (
               <Image
                 key={service.slug}
-                src={service.image.src}
+                src={foto(service.image.src)}
                 alt=""
                 fill
                 // El panel son cinco de doce columnas dentro de un `wrap` que

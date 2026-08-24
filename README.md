@@ -131,8 +131,16 @@ eso todavía no hay ninguna fotografía.
 
 #### Cómo entra una fotografía nueva
 
-**Sobrescribir el archivo de `public/images/` respetando el nombre.** No hay que
-tocar el código: la ruta y la proporción ya están declaradas en `lib/`.
+**Sobrescribir el archivo de `public/images/` respetando el nombre, y subir
+`versionFotos` en `lib/images.ts`.** Son los dos pasos, y el segundo no es
+opcional: sin él la fotografía nueva puede tardar hasta un año en verse.
+
+Las fotografías se cachean durante un año, y eso es lo que evita que cada visita
+obligue al Worker a reoptimizarlas —lo que agota la cuota de CPU del plan y
+devuelve el error 1102 de Cloudflare—. Se puede cachear tanto porque la ruta
+lleva la versión pegada (`?v=N`): subir ese número convierte cada fotografía en
+una dirección nueva, el caché viejo deja de usarse solo y no hay que purgar nada
+en el panel. Vale para todas a la vez, aunque solo se haya cambiado una.
 
 Lo único que hay que respetar es la proporción de la tabla de arriba —o la que
 declare el `shape` del proyecto en `lib/projects.ts`—, porque el contenedor no

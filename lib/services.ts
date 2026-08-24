@@ -35,7 +35,7 @@ export const services: Service[] = [
     body: "Mesas, libreros, escritorios, cabeceras y muebles de apoyo fabricados a partir del levantamiento del espacio. Definimos proporción, materiales y acabado antes de cortar la primera pieza.",
     image: {
       src: "/images/servicios/muebles-a-medida.jpg",
-      alt: "Mesa de madera maciza fabricada a medida en el taller de HECASA",
+      alt: "Librero de muro con nichos abiertos y tableros de listones en una sala",
     },
   },
   {
@@ -45,7 +45,7 @@ export const services: Service[] = [
     body: "Diseñamos la cocina alrededor del uso real: alturas de trabajo, orden interior, ventilación de electrodomésticos y herrajes que soporten el uso diario. Fabricación e instalación completas.",
     image: {
       src: "/images/servicios/cocinas-integrales.jpg",
-      alt: "Cocina integral de madera con gabinetes a piso y alacena superior",
+      alt: "Torre de gabinetes de cocina en madera clara con horno empotrado",
     },
   },
   {
@@ -55,7 +55,7 @@ export const services: Service[] = [
     body: "Distribución interior según lo que se guarda: colgado largo y corto, cajonería, entrepaños, zapateras y accesorios. Puertas corredizas, abatibles o vestidor abierto.",
     image: {
       src: "/images/servicios/closets-y-vestidores.jpg",
-      alt: "Vestidor a medida con entrepaños, cajonería y colgado en madera",
+      alt: "Closet de piso a techo en nogal con puertas abatibles y cajonería central",
     },
     page: true,
   },
@@ -69,7 +69,7 @@ export const services: Service[] = [
     body: "Muebles de TV, paneles de muro, lambrines, muebles de lavabo, bancas y todo el trabajo de carpintería que se integra a la obra sin verse añadido.",
     image: {
       src: "/images/servicios/mobiliario-residencial.jpg",
-      alt: "Panel de muro y mueble bajo de madera en una sala",
+      alt: "Barra de estudio frente a un lambrín de listones, con gabinetes altos y repisas",
     },
   },
   {
@@ -79,7 +79,7 @@ export const services: Service[] = [
     body: "Mobiliario para locales, oficinas y cafeterías, con materiales y herrajes elegidos por resistencia al uso intensivo y por facilidad de mantenimiento.",
     image: {
       src: "/images/servicios/mobiliario-comercial.jpg",
-      alt: "Barra de madera y mostrador fabricados para un local comercial",
+      alt: "Recepción con barra de piedra veteada y lambrín de listones de madera iluminado",
     },
   },
   {
@@ -87,6 +87,8 @@ export const services: Service[] = [
     title: "Herrería y estructuras metálicas",
     summary: "Estructura, escaleras y entrepisos calculados para carga real.",
     body: "Escaleras, entrepisos, marquesinas y estructura metálica a medida. Fabricamos y soldamos en taller, y llevamos la pieza al sitio para montarla con el menor trabajo posible en obra.",
+    // FOTOGRAFÍA PENDIENTE: no hay ninguna de estructura metálica todavía, así
+    // que esta sigue siendo un marcador gris.
     image: {
       src: "/images/servicios/herreria-y-estructuras.jpg",
       alt: "Estructura metálica fabricada y soldada en el taller de HECASA",
@@ -97,6 +99,7 @@ export const services: Service[] = [
     title: "Puertas, portones y barandales",
     summary: "Herrería de acceso y protección, con el herraje resuelto.",
     body: "Portones abatibles y corredizos, puertas, rejas, barandales y protecciones. El diseño parte del claro a cubrir, del peso de la hoja y del acabado que va a resistir la intemperie.",
+    // FOTOGRAFÍA PENDIENTE: tampoco hay ninguna de portones ni barandales.
     image: {
       src: "/images/servicios/puertas-portones-y-barandales.jpg",
       alt: "Portón de herrería con barandal fabricado a medida",
@@ -109,7 +112,21 @@ export const services: Service[] = [
     body: "Escaleras con estructura de metal y huella de madera, celosías, muebles con base metálica, remates y piezas que no existen en catálogo. Trabajar los dos oficios en el mismo taller evita el problema de siempre: que el carpintero y el herrero se echen la culpa del ajuste.",
     image: {
       src: "/images/servicios/proyectos-especiales.jpg",
-      alt: "Pieza que combina madera y metal en proceso de fabricación",
+      alt: "Celosía de varilla de acero con entrepaños de madera en un muro de doble altura",
+    },
+  },
+  {
+    // El único servicio que no se fabrica para un espacio, sino para una mesa.
+    // Va al final porque es el de menor volumen, pero tiene búsqueda propia
+    // —«platos de madera», «tablas de servicio»— que ninguna de las otras
+    // entradas recoge.
+    slug: "objetos-de-madera",
+    title: "Platos, charolas y tablas de madera",
+    summary: "Piezas de mesa labradas en madera maciza, una por una.",
+    body: "Charolas, platos, tablas de servicio, bowls y piezas sueltas trabajadas a partir de un solo bloque de madera. Se hacen por encargo, en la madera y la medida que se pidan, y salen del mismo taller y de las mismas manos que el mobiliario.",
+    image: {
+      src: "/images/servicios/objetos-de-madera.jpg",
+      alt: "Candelero de madera maciza labrado en una sola pieza",
     },
   },
 ];

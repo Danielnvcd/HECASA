@@ -21,8 +21,6 @@ npm run build         # compilación de producción
 npm start             # servir la compilación
 npm run typecheck     # TypeScript
 npm run lint          # ESLint
-npm run placeholders  # crea las fotografías provisionales que falten
-
 npm run cf:preview    # vista previa en el runtime de Cloudflare Workers
 npm run cf:deploy     # compila y publica en Cloudflare
 ```
@@ -117,27 +115,49 @@ La fecha de última actualización es la constante `actualizado` en
 
 ### 5. Fotografías
 
-Todas las imágenes de `public/images/` son provisionales —gris neutro con la
-ruta y el tamaño impresos encima— salvo `logo.png`, que es el archivo real.
-**Para sustituir una fotografía basta con sobrescribir el archivo respetando el
-nombre.** No hay que tocar el código.
+Casi todas las fotografías del sitio son reales. Siguen siendo provisionales
+—gris neutro con la ruta impresa encima— las dos de herrería
+(`servicios/herreria-y-estructuras.jpg` y
+`servicios/puertas-portones-y-barandales.jpg`) y `taller/proceso.jpg`, porque de
+eso todavía no hay ninguna fotografía.
 
 | Carpeta                       | Contenido                        | Proporción     |
 | ----------------------------- | -------------------------------- | -------------- |
 | `public/images/hero/`         | portada                          | horizontal 3:2 |
 | `public/images/servicios/`    | una por servicio                 | vertical 4:5   |
 | `public/images/proyectos/…/`  | portada (`01`) y galería de cada proyecto | según `lib/projects.ts` |
-| `public/images/taller/`       | taller, proceso, herramienta     | 16:9 y 4:5     |
-| `public/images/detalle/`      | detalle macro de madera o metal  | 16:9           |
+| `public/images/taller/`       | pieza en proceso, en la portada  | vertical 4:5   |
 | `public/images/og/`           | imagen para redes sociales       | 1200 × 630     |
 
-Recomendaciones: fotografía real del trabajo (proyectos terminados, taller,
-uniones, acabados), lado largo de 2400 px, sin marcas de agua y sin filtros de
-color. El diseño está pensado para que la fotografía mande.
+#### Cómo entra una fotografía nueva
 
-Si se agregan proyectos y hacen falta más archivos provisionales, agregar las
-rutas al manifiesto de `scripts/generate-placeholders.mjs` y correr
-`npm run placeholders`. El script nunca sobrescribe una imagen existente.
+**Sobrescribir el archivo de `public/images/` respetando el nombre.** No hay que
+tocar el código: la ruta y la proporción ya están declaradas en `lib/`.
+
+Lo único que hay que respetar es la proporción de la tabla de arriba —o la que
+declare el `shape` del proyecto en `lib/projects.ts`—, porque el contenedor no
+se adapta: si la fotografía llega con otra forma, el navegador la recorta por el
+centro y el encuadre lo decide él. Conviene recortarla antes, y guardarla con el
+lado largo alrededor de 3000 px y calidad alta: esos archivos no son lo que
+descarga el visitante, sino el maestro del que `next/image` saca cada variante.
+
+Recomendaciones para lo que se fotografíe de aquí en adelante: proyecto
+terminado y ordenado, buena luz, sin marcas de agua ni filtros de color, y **el
+archivo original**. Una fotografía que pasó por WhatsApp llega a menos de la
+mitad de esa resolución y ya no se puede recuperar: de eso vienen las pocas
+imágenes del sitio que se ven blandas, a las que se les oscureció la orilla para
+disimularlo.
+
+#### Calidad
+
+Los archivos de `public/images/` son el maestro, no lo que descarga el
+visitante: `next/image` saca de ellos cada variante en el borde. Por eso el lado
+largo es mayor que cualquier contenedor —una pantalla de 2x lo necesita— y por
+eso su peso no le cuesta nada a quien visita el sitio.
+
+La calidad del reencode está en `lib/images.ts`, y tiene que seguir declarada en
+`images.qualities` de `next.config.ts`: el optimizador rechaza cualquier calidad
+que no esté en esa lista.
 
 ### 6. Dominio y correo — `.env.local`
 
@@ -279,8 +299,10 @@ optimizar, en `next.config.ts`:
 images: { unoptimized: true }
 ```
 
-Funciona, pero descarga la fotografía completa: con fotos de 2400 px conviene
-activar las transformaciones.
+Funciona, pero descarga el archivo maestro completo, que ronda los 3000 px de
+lado largo y hasta un mega y medio por fotografía. Con este material conviene
+activar las transformaciones; si no se van a activar, hay que volver a guardar
+las fotografías de `public/images` a un lado más corto y con menos calidad.
 
 ### Tamaño
 
@@ -398,7 +420,6 @@ lib/
   contact-action.ts  server action del formulario
   seo.ts         metadata por página y JSON-LD
 public/images/   fotografías
-scripts/         generador de imágenes provisionales
 wrangler.jsonc   configuración del Worker de Cloudflare
 open-next.config.ts  adaptación del build de Next.js a Workers
 ```

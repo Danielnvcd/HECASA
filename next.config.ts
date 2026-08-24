@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { imageQuality } from "./lib/images";
 
 /**
  * Cabeceras de seguridad.
@@ -63,11 +64,23 @@ const nextConfig: NextConfig = {
     // Todas las fotografías son locales (public/images). En Cloudflare las
     // optimiza el binding IMAGES declarado en wrangler.jsonc.
     formats: ["image/avif", "image/webp"],
-    // Cuánto vale una versión ya optimizada antes de volver a generarla. Por
-    // omisión son horas, y cada caducidad es una invocación más del Worker
-    // para reconstruir exactamente la misma imagen. Una semana, en línea con
-    // el `_headers` de los originales.
-    minimumCacheTTL: 604800,
+    // Calidades que el optimizador acepta servir. Cualquier petición con una
+    // calidad fuera de esta lista se rechaza, así que aquí están las dos que
+    // usa el sitio: la de `lib/images.ts`, que es la que piden todas las
+    // fotografías, y 75, la que Next pide por omisión si alguna se queda sin
+    // declararla.
+    qualities: [75, imageQuality],
+    // Cuánto vale una versión ya optimizada antes de volver a generarla.
+    //
+    // En cero mientras las fotografías estén en revisión. Los archivos no
+    // llevan hash en el nombre, así que al sustituir una foto la versión
+    // optimizada anterior seguiría sirviéndose hasta caducar, y en el borde no
+    // hay forma de distinguirlas. Se paga con una invocación del Worker por
+    // petición: es el precio de ver el cambio al momento, y es temporal.
+    //
+    // Con las fotografías definitivas, volver a una semana —`minimumCacheTTL:
+    // 604800`—, en línea con lo que declare el `_headers` de los originales.
+    minimumCacheTTL: 0,
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

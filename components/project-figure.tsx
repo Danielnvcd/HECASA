@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { imageQuality } from "@/lib/images";
 import type { Project, Shape } from "@/lib/projects";
 
 const shapeClass: Record<Shape, string> = {
@@ -38,6 +39,7 @@ export function ProjectFigure({
               fill
               sizes={sizes}
               priority={priority}
+              quality={imageQuality}
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
           </div>

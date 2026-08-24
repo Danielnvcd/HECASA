@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { imageQuality } from "@/lib/images";
 import type { Shape } from "@/lib/projects";
 
 const shapeClass: Record<Shape, string> = {
@@ -16,6 +17,9 @@ type PhotoProps = {
   sizes?: string;
   priority?: boolean;
   className?: string;
+  /** Clases para la imagen, no para su contenedor: la animación de entrada
+      escala un 3.5% y tiene que recortarla el contenedor, no aplicarse a él. */
+  imageClassName?: string;
 };
 
 /**
@@ -29,6 +33,7 @@ export function Photo({
   sizes = "(min-width: 1024px) 50vw, 100vw",
   priority = false,
   className = "",
+  imageClassName = "",
 }: PhotoProps) {
   return (
     <div
@@ -40,7 +45,8 @@ export function Photo({
         fill
         sizes={sizes}
         priority={priority}
-        className="object-cover"
+        quality={imageQuality}
+        className={`object-cover ${imageClassName}`}
       />
     </div>
   );

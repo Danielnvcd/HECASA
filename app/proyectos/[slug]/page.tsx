@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/cta-band";
@@ -37,6 +36,8 @@ export default async function ProyectoPage({ params }: Params) {
   if (!project) notFound();
 
   const next = getAdjacentProject(project.slug);
+  const vertical =
+    project.cover.shape === "portrait" || project.cover.shape === "square";
 
   return (
     <>
@@ -47,14 +48,29 @@ export default async function ProyectoPage({ params }: Params) {
           <p className="type-lead mt-6 text-graphite">{project.location}</p>
         </header>
 
-        <div className="relative aspect-[4/5] w-full overflow-hidden bg-bone md:aspect-[16/9]">
-          <Image
+        {/* La portada va contenida y en la proporción de la propia fotografía,
+            no recortada a la del contenedor: así se ve completa, sin franjas
+            de la parte media ni costados cortados.
+
+            El ancho sale de la retícula de doce columnas, como en la galería:
+            siete para una horizontal, cuatro para una vertical. Las dos caen
+            entonces en una altura parecida —una horizontal ancha y una
+            vertical estrecha ocupan pantalla similar—, y ninguna se come la
+            primera vista de la página. A todo lo ancho, esta fotografía era lo
+            único que se veía al entrar. */}
+        <div className="wrap">
+          <Photo
             src={project.cover.src}
             alt={project.cover.alt}
-            fill
+            shape={project.cover.shape}
             priority
-            sizes="100vw"
-            className="entra-imagen object-cover"
+            sizes={
+              vertical
+                ? "(min-width: 1536px) 27rem, (min-width: 768px) 33vw, 100vw"
+                : "(min-width: 1536px) 48rem, (min-width: 768px) 58vw, 100vw"
+            }
+            className={vertical ? "md:w-4/12" : "md:w-7/12"}
+            imageClassName="entra-imagen"
           />
         </div>
 
@@ -84,28 +100,31 @@ export default async function ProyectoPage({ params }: Params) {
         </div>
 
         <div className="wrap grid gap-x-8 gap-y-16 pb-24 md:grid-cols-12 md:pb-32">
-          {project.gallery.map((photo) => (
-            <Reveal
-              as="figure"
-              key={photo.src}
-              className={
-                photo.shape === "portrait" || photo.shape === "square"
-                  ? "md:col-span-6"
-                  : "md:col-span-12"
-              }
-            >
-              <Photo
-                src={photo.src}
-                alt={photo.alt}
-                shape={photo.shape}
-                sizes={
-                  photo.shape === "portrait" || photo.shape === "square"
-                    ? "(min-width: 768px) 46vw, 100vw"
-                    : "100vw"
-                }
-              />
-            </Reveal>
-          ))}
+          {/* Los mismos anchos que la portada. Las horizontales iban a las doce
+              columnas, y con la portada ya contenida quedaban más grandes que
+              ella: la primera fotografía de la página no puede ser la más
+              chica. Las verticales van a cinco y se emparejan de dos en dos. */}
+          {project.gallery.map((photo) => {
+            const alto = photo.shape === "portrait" || photo.shape === "square";
+            return (
+              <Reveal
+                as="figure"
+                key={photo.src}
+                className={alto ? "md:col-span-5" : "md:col-span-7"}
+              >
+                <Photo
+                  src={photo.src}
+                  alt={photo.alt}
+                  shape={photo.shape}
+                  sizes={
+                    alto
+                      ? "(min-width: 1536px) 34rem, (min-width: 768px) 42vw, 100vw"
+                      : "(min-width: 1536px) 48rem, (min-width: 768px) 58vw, 100vw"
+                  }
+                />
+              </Reveal>
+            );
+          })}
         </div>
       </article>
 

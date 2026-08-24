@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { CtaBand } from "@/components/cta-band";
 import { PageIntro } from "@/components/page-intro";
 import { JsonLd } from "@/components/ui/json-ld";
-import { Photo } from "@/components/ui/photo";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -18,6 +16,12 @@ export const metadata: Metadata = pageMetadata({
 /**
  * Los datos que HECASA aún no ha confirmado quedan como marcadores entre
  * corchetes. No se inventan años de experiencia, clientes ni reconocimientos.
+ *
+ * La página va sin fotografía a propósito. Las tres que llevaba —interior del
+ * taller, una pieza en proceso y herramienta sobre el banco— eran marcadores
+ * grises, y una página que habla del oficio ilustrada con rectángulos vacíos
+ * dice menos que el texto solo. Cuando haya fotografías del taller, vuelven:
+ * una a todo lo ancho bajo la entrada, y dos al cierre, antes de la llamada.
  */
 const principios = [
   {
@@ -45,17 +49,6 @@ export default function NosotrosPage() {
         title="Un taller de herrería y carpintería en Puebla"
         lead="Fabricamos por encargo. Cada proyecto se mide, se dibuja y se construye para un espacio concreto."
       />
-
-      <div className="relative aspect-[4/5] w-full bg-bone md:aspect-[16/9]">
-        <Image
-          src="/images/taller/interior.jpg"
-          alt="Interior del taller de herrería y carpintería de HECASA en Puebla"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-      </div>
 
       <section className="wrap py-24 md:py-32">
         <div className="grid gap-x-8 gap-y-10 md:grid-cols-12">
@@ -121,27 +114,6 @@ export default function NosotrosPage() {
             </Reveal>
           ))}
         </ol>
-      </section>
-
-      <section className="wrap pb-24 md:pb-32">
-        <div className="grid gap-x-8 gap-y-12 md:grid-cols-12">
-          <Reveal as="figure" className="md:col-span-7">
-            <Photo
-              src="/images/taller/proceso.jpg"
-              alt="Carpintero de HECASA ajustando una pieza de madera en el taller"
-              shape="landscape"
-              sizes="(min-width: 768px) 58vw, 100vw"
-            />
-          </Reveal>
-          <Reveal as="figure" className="md:col-span-4 md:col-start-9 md:mt-24">
-            <Photo
-              src="/images/taller/herramienta.jpg"
-              alt="Herramienta de taller sobre el banco de trabajo"
-              shape="portrait"
-              sizes="(min-width: 768px) 33vw, 100vw"
-            />
-          </Reveal>
-        </div>
       </section>
 
       <CtaBand title="Cuéntanos qué necesitas." />

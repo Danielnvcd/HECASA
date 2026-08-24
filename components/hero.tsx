@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { cta } from "@/lib/site";
+import { imageQuality } from "@/lib/images";
 
 /**
  * Portada. El panel negro continúa el header y la fotografía ocupa el resto
@@ -64,10 +65,11 @@ export function Hero() {
         <div className="relative hidden w-full overflow-hidden bg-bone md:block md:aspect-[16/10] lg:col-span-7 lg:aspect-auto">
           <Image
             src="/images/hero/taller.jpg"
-            alt="Mueble de madera a medida fabricado en el taller de HECASA en Puebla"
+            alt="Librero de nogal con escritorio integrado, fabricado por HECASA en Puebla"
             fill
             priority
             sizes="(min-width: 1024px) 58vw, (min-width: 768px) 100vw, 5vw"
+            quality={imageQuality}
             className="entra-imagen object-cover"
           />
         </div>

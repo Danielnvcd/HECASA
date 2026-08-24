@@ -15,7 +15,7 @@ import { siteUrl } from "@/lib/site";
 /**
  * Primera página dedicada a un servicio.
  *
- * Existe porque `/servicios` no puede posicionar para ocho búsquedas a la vez:
+ * Existe porque `/servicios` no puede posicionar para nueve búsquedas a la vez:
  * cada consulta necesita una página con su título, su URL y su contenido. Esta
  * persigue «closets a medida en Puebla» y sus variantes.
  *
@@ -30,7 +30,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Fabricamos closets y vestidores a medida en Puebla: colgado, cajonería, entrepaños y zapateras según lo que guardas. Puertas corredizas o abatibles. Medimos, fabricamos e instalamos.",
   path: "/servicios/closets-y-vestidores",
-  image: "/images/servicios/closets-y-vestidores.jpg",
+  image: "/images/servicios/closets-y-vestidores-ancha.jpg",
 });
 
 /** Preguntas propias de este servicio. Solo las que se pueden responder. */
@@ -62,7 +62,7 @@ const preguntas = [
   },
 ];
 
-const relacionados = ["closet-de-piso-a-techo", "vestidor-a-medida"];
+const relacionados = ["vestidor-iluminado", "closet-y-mueble-de-sala-en-nogal"];
 
 export default function ClosetsPage() {
   const ejemplos = projects.filter((p) => relacionados.includes(p.slug));
@@ -76,9 +76,11 @@ export default function ClosetsPage() {
       />
 
       <div className="wrap pb-24 md:pb-32">
+        {/* Recorte horizontal de la misma fotografía del servicio: a todo lo
+            ancho, la vertical se quedaría en una franja de su parte media. */}
         <Photo
-          src="/images/servicios/closets-y-vestidores.jpg"
-          alt="Vestidor a medida con entrepaños, cajonería y colgado en madera"
+          src="/images/servicios/closets-y-vestidores-ancha.jpg"
+          alt="Closet de piso a techo en nogal con puertas abatibles y cajonería central"
           shape="wide"
           sizes="100vw"
         />
@@ -133,10 +135,13 @@ export default function ClosetsPage() {
             {ejemplos.map((project, index) => (
               <Reveal key={project.slug} as="figure" delay={index * 80}>
                 <Link href={`/proyectos/${project.slug}`} className="group block">
+                  {/* Cada portada en su propia proporción: uno de los dos
+                      trabajos es vertical y el otro horizontal, y forzarlos a
+                      la misma altura recortaba al vertical por el medio. */}
                   <Photo
                     src={project.cover.src}
                     alt={project.cover.alt}
-                    shape="landscape"
+                    shape={project.cover.shape}
                     sizes="(min-width: 768px) 46vw, 100vw"
                   />
                   <figcaption className="mt-6">

@@ -23,3 +23,6 @@ tsconfig.tsbuildinfo
 .dev.vars
 cloudflare-env.d.ts
 .claude/
+# Fotografías tal como salen de la cámara. Pesan decenas de MB y no se
+# publican: de aquí salieron, recortadas, las de `public/images`.
+fotos-originales/

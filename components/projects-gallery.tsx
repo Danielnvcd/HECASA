@@ -6,6 +6,12 @@ import type { Project, Shape } from "@/lib/projects";
  * Ritmo de la galería: cada posición tiene ancho, proporción y desfase propios.
  * El patrón se repite cada seis proyectos, así que la composición sigue
  * funcionando al agregar trabajo nuevo.
+ *
+ * Dos de cada seis posiciones son verticales, que es la proporción en la que
+ * llegan las fotografías del taller: casi todas son horizontales, y forzar una
+ * horizontal dentro de un contenedor vertical recorta el mueble por los
+ * costados justo donde termina. `lib/projects.ts` está ordenado para que los
+ * trabajos con fotografía vertical caigan en estas dos posiciones.
  */
 const rhythm: { className: string; shape: Shape; sizes: string }[] = [
   {
@@ -20,7 +26,7 @@ const rhythm: { className: string; shape: Shape; sizes: string }[] = [
   },
   {
     className: "lg:col-span-5 lg:col-start-2",
-    shape: "portrait",
+    shape: "landscape",
     sizes: "(min-width: 1024px) 42vw, 100vw",
   },
   {
@@ -29,14 +35,14 @@ const rhythm: { className: string; shape: Shape; sizes: string }[] = [
     sizes: "(min-width: 1024px) 50vw, 100vw",
   },
   {
-    className: "lg:col-span-5",
-    shape: "landscape",
-    sizes: "(min-width: 1024px) 42vw, 100vw",
-  },
-  {
-    className: "lg:col-span-4 lg:col-start-8 lg:mt-24",
+    className: "lg:col-span-4",
     shape: "portrait",
     sizes: "(min-width: 1024px) 33vw, 100vw",
+  },
+  {
+    className: "lg:col-span-6 lg:col-start-7 lg:mt-24",
+    shape: "landscape",
+    sizes: "(min-width: 1024px) 50vw, 100vw",
   },
 ];
 

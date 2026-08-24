@@ -47,7 +47,7 @@ function construir() {
     "## Páginas",
     "",
     `- [Inicio](${siteUrl}/): presentación del taller.`,
-    `- [Servicios](${siteUrl}/servicios): los ocho tipos de trabajo, el proceso y las preguntas frecuentes.`,
+    `- [Servicios](${siteUrl}/servicios): los nueve tipos de trabajo, el proceso y las preguntas frecuentes.`,
     `- [Proyectos](${siteUrl}/proyectos): trabajos realizados, con fotografías.`,
     `- [Nosotros](${siteUrl}/nosotros): historia del taller y forma de trabajar.`,
     `- [Contacto](${siteUrl}/contacto): formulario de cotización y datos de contacto.`,

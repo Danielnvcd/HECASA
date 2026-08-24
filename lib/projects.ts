@@ -1,13 +1,22 @@
 /**
- * CONTENIDO DE MUESTRA.
+ * Trabajos publicados.
  *
- * Estos seis proyectos existen para definir la estructura y la composición de la
- * galería. Sustituir cada entrada por trabajo real de HECASA: título, ubicación,
- * descripción y fotografías. Los campos de la ficha técnica están como
- * marcadores porque dependen de cada proyecto.
+ * Cada entrada corresponde a un trabajo real, con sus fotografías. Lo que
+ * describe cada texto es lo que se ve en la fotografía; los datos que no se ven
+ * —maderas, herrajes, acabados— quedan como marcadores entre corchetes hasta
+ * que HECASA los confirme, igual que en el resto del sitio. El año sale de la
+ * fecha de la fotografía, así que puede ser el de la entrega o el de poco
+ * después: conviene revisarlo uno por uno.
  *
- * Para publicar un proyecto nuevo basta con agregar un objeto a este arreglo:
- * la página `/proyectos/[slug]`, el sitemap y los enlaces internos se generan solos.
+ * El orden importa. `ProjectsGallery` reparte proporciones por posición —ver el
+ * arreglo `rhythm`—, así que la lista está ordenada para que los trabajos con
+ * fotografía vertical caigan en las posiciones verticales. Al insertar uno
+ * nuevo en medio, revisar que la cadena siga cuadrando.
+ *
+ * Para publicar un proyecto basta con agregar un objeto a este arreglo: la
+ * página `/proyectos/[slug]`, el sitemap y los enlaces internos se generan
+ * solos. Las fotografías van en `public/images/proyectos/<slug>/`, recortadas
+ * a la proporción que declare cada `shape`.
  */
 
 /** Proporción del contenedor de cada fotografía. */
@@ -34,308 +43,403 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "cocina-residencial",
-    title: "Cocina residencial",
+    slug: "cocina-integral-en-blanco",
+    title: "Cocina integral en blanco",
     location: "Puebla, México",
     category: "Cocinas integrales",
-    excerpt: "Cocina integral con alacena de piso a techo y cubierta continua.",
+    excerpt: "Cocina en escuadra con península y cubierta de piedra continua.",
     description: [
-      "La cocina se resolvió como un solo volumen continuo: alacena de piso a techo en el muro largo y una isla de trabajo alineada al eje de la ventana.",
-      "El orden interior se definió antes que el frente. Cajonería profunda para ollas, entrepaños graduables para despensa y ventilación resuelta dentro del gabinete para no interrumpir la línea de las puertas.",
+      "La cocina ocupa dos muros en escuadra y cierra con una península que separa el área de trabajo del comedor sin levantar un muro.",
+      "El fregadero se colocó bajo la ventana, en el tramo con más luz, y la campana quedó empotrada en el gabinete alto para que la línea superior no se interrumpa. La cubierta de piedra oscura corre continua por los tres tramos, península incluida.",
     ],
     details: [
       { label: "Materiales", value: "[MATERIALES]" },
-      { label: "Acabado", value: "[ACABADO]" },
+      { label: "Cubierta", value: "[CUBIERTA]" },
       { label: "Herrajes", value: "[HERRAJES]" },
-      { label: "Tiempo de fabricación", value: "[TIEMPO]" },
+      { label: "Año", value: "2018" },
     ],
     cover: {
-      src: "/images/proyectos/cocina-residencial/01.jpg",
-      alt: "Cocina integral de madera con alacena de piso a techo",
+      src: "/images/proyectos/cocina-integral-en-blanco/01.jpg",
+      alt: "Cocina integral blanca en escuadra con península y cubierta de piedra oscura",
       shape: "landscape",
     },
-    gallery: [
-      {
-        src: "/images/proyectos/cocina-residencial/02.jpg",
-        alt: "Vista general de la cocina con isla central de trabajo",
-        shape: "wide",
-      },
-      {
-        src: "/images/proyectos/cocina-residencial/03.jpg",
-        alt: "Detalle de la cajonería inferior y los tiradores embutidos",
-        shape: "portrait",
-      },
-      {
-        src: "/images/proyectos/cocina-residencial/04.jpg",
-        alt: "Encuentro entre la cubierta y el frente de los gabinetes",
-        shape: "portrait",
-      },
-      {
-        src: "/images/proyectos/cocina-residencial/05.jpg",
-        alt: "Alacena abierta mostrando la distribución interior",
-        shape: "wide",
-      },
-    ],
+    gallery: [],
   },
   {
-    slug: "vestidor-a-medida",
-    title: "Vestidor a medida",
+    slug: "vestidor-iluminado",
+    title: "Vestidor con iluminación integrada",
     location: "Puebla, México",
     category: "Closets y vestidores",
-    excerpt: "Vestidor abierto con módulos de colgado, cajonería y zapatera.",
+    excerpt: "Vestidor abierto con módulos de piso a techo y luz en los montantes.",
     description: [
-      "El vestidor ocupa una habitación completa. Se trazó a partir del inventario de prendas: colgado largo en el muro corto, doble colgado en el largo y cajonería central a la altura de la mano.",
-      "Los módulos se fabricaron en taller y se montaron en sitio sobre una base nivelada, de manera que el conjunto lee como carpintería fija y no como muebles sueltos.",
+      "El vestidor ocupa una habitación completa y se resolvió sin puertas: módulos abiertos en los muros largos, con los entrepaños a la vista y la ropa como único frente.",
+      "La luz va integrada en los montantes, en tira vertical continua, para que ilumine el interior de cada módulo y no solamente el pasillo. Al fondo, el guardado de calzado se resolvió con entrepaños seguidos de poca altura.",
     ],
     details: [
       { label: "Materiales", value: "[MATERIALES]" },
       { label: "Acabado", value: "[ACABADO]" },
-      { label: "Herrajes", value: "[HERRAJES]" },
-      { label: "Tiempo de fabricación", value: "[TIEMPO]" },
+      { label: "Iluminación", value: "[TIPO DE TIRA LED]" },
+      { label: "Año", value: "2020" },
     ],
     cover: {
-      src: "/images/proyectos/vestidor-a-medida/01.jpg",
-      alt: "Vestidor a medida con módulos de colgado y cajonería central",
+      src: "/images/proyectos/vestidor-iluminado/01.jpg",
+      alt: "Vestidor de madera con módulos abiertos y tiras de luz en los montantes",
       shape: "portrait",
     },
-    gallery: [
-      {
-        src: "/images/proyectos/vestidor-a-medida/02.jpg",
-        alt: "Módulo de colgado doble con entrepaños superiores",
-        shape: "wide",
-      },
-      {
-        src: "/images/proyectos/vestidor-a-medida/03.jpg",
-        alt: "Cajonería central con divisiones interiores",
-        shape: "portrait",
-      },
-      {
-        src: "/images/proyectos/vestidor-a-medida/04.jpg",
-        alt: "Detalle del canto y el herraje de los cajones",
-        shape: "portrait",
-      },
-    ],
+    gallery: [],
   },
   {
-    slug: "closet-de-piso-a-techo",
-    title: "Closet de piso a techo",
+    slug: "librero-y-escritorio",
+    title: "Librero y escritorio en nogal",
     location: "Puebla, México",
-    category: "Closets y vestidores",
-    excerpt: "Closet con puertas corredizas y aprovechamiento total de altura.",
+    category: "Muebles a medida",
+    excerpt: "Librero de muro completo con escritorio integrado al mismo cuerpo.",
     description: [
-      "Una recámara con altura libre generosa permitió llevar el closet hasta la losa y ganar un nivel completo de guardado estacional.",
-      "Las puertas corredizas evitan invadir la circulación de la recámara. El riel superior queda oculto tras un remate de madera alineado con el plafón.",
+      "El librero cubre el muro del estudio de un extremo a otro y de piso a plafón. Los claros entre montantes se mantuvieron cortos para que los entrepaños no flexionen con carga completa de libros.",
+      "El escritorio nace del mismo cuerpo del librero y se apoya en el otro extremo sobre una base metálica, de manera que las dos piezas trabajan como una sola. El canto oscuro de los entrepaños marca la horizontal contra la madera.",
     ],
     details: [
       { label: "Materiales", value: "[MATERIALES]" },
       { label: "Acabado", value: "[ACABADO]" },
-      { label: "Herrajes", value: "[HERRAJES]" },
-      { label: "Tiempo de fabricación", value: "[TIEMPO]" },
+      { label: "Medidas", value: "[MEDIDAS]" },
+      { label: "Año", value: "2021" },
     ],
     cover: {
-      src: "/images/proyectos/closet-de-piso-a-techo/01.jpg",
-      alt: "Closet de piso a techo con puertas corredizas de madera",
+      src: "/images/proyectos/librero-y-escritorio/01.jpg",
+      alt: "Librero de nogal de muro completo con escritorio integrado y base metálica",
       shape: "landscape",
     },
-    gallery: [
-      {
-        src: "/images/proyectos/closet-de-piso-a-techo/02.jpg",
-        alt: "Interior del closet con entrepaños y colgado",
-        shape: "portrait",
-      },
-      {
-        src: "/images/proyectos/closet-de-piso-a-techo/03.jpg",
-        alt: "Detalle del riel superior oculto tras el remate de madera",
-        shape: "portrait",
-      },
-      {
-        src: "/images/proyectos/closet-de-piso-a-techo/04.jpg",
-        alt: "Vista del closet cerrado dentro de la recámara",
-        shape: "wide",
-      },
-    ],
+    gallery: [],
   },
   {
-    slug: "mueble-de-tv-en-madera",
-    title: "Mueble de TV en madera",
+    slug: "muro-de-tv-y-lambrin",
+    title: "Muro de TV y lambrín de listones",
     location: "Puebla, México",
-    category: "Mobiliario residencial",
-    excerpt: "Mueble bajo y panel de muro resueltos como una sola pieza.",
+    category: "Carpintería residencial",
+    excerpt: "Dos muros de la misma casa en lambrín de listones y volúmenes lacados.",
     description: [
-      "El mueble se colgó del muro para dejar el piso libre y aligerar la sala. El panel superior oculta la instalación eléctrica y de datos.",
-      "Las puertas abren por presión, sin tiradores, para mantener un frente continuo interrumpido únicamente por la línea de la ranura de ventilación.",
+      "Dos espacios de la misma casa resueltos con el mismo lenguaje: lambrín de listones de madera y volúmenes lacados en gris, para que la sala y el estudio se lean como un solo trabajo.",
+      "En la sala, el mueble bajo va colgado y se prolonga en un tramo abierto de madera; el tablero de piedra sube hasta la altura del lambrín y da fondo a la pantalla. En el estudio, la barra corre a lo largo del muro de listones, con cajonería en un extremo, repisas abiertas y gabinetes altos encima.",
     ],
     details: [
       { label: "Materiales", value: "[MATERIALES]" },
       { label: "Acabado", value: "[ACABADO]" },
       { label: "Herrajes", value: "[HERRAJES]" },
-      { label: "Tiempo de fabricación", value: "[TIEMPO]" },
+      { label: "Año", value: "2022" },
     ],
     cover: {
-      src: "/images/proyectos/mueble-de-tv-en-madera/01.jpg",
-      alt: "Mueble de TV colgado con panel de muro de madera",
+      src: "/images/proyectos/muro-de-tv-y-lambrin/01.jpg",
+      alt: "Muro de TV con lambrín de listones de madera, tablero de piedra y mueble bajo colgado",
       shape: "wide",
     },
     gallery: [
       {
-        src: "/images/proyectos/mueble-de-tv-en-madera/02.jpg",
-        alt: "Detalle de la ranura de ventilación del mueble",
-        shape: "portrait",
-      },
-      {
-        src: "/images/proyectos/mueble-de-tv-en-madera/03.jpg",
-        alt: "Encuentro entre el panel de muro y el mueble bajo",
-        shape: "portrait",
+        src: "/images/proyectos/muro-de-tv-y-lambrin/02.jpg",
+        alt: "Barra de estudio frente a un lambrín de listones, con gabinetes altos y repisas",
+        shape: "wide",
       },
     ],
   },
   {
-    slug: "barra-para-cafeteria",
-    title: "Barra para cafetería",
+    slug: "cocina-en-tono-cobre",
+    title: "Cocina con frentes en tono cobre",
     location: "Puebla, México",
-    category: "Mobiliario comercial",
-    excerpt: "Barra de atención, trasbarra y repisas para uso intensivo.",
+    category: "Cocinas integrales",
+    excerpt: "Frentes brillantes en tono cobre e isla con tarja doble.",
     description: [
-      "La barra se diseñó desde el lado del operador: alturas de trabajo, paso libre entre barra y trasbarra, y registros para mantenimiento sin desmontar el frente.",
-      "Los materiales se eligieron por resistencia a la humedad y a la limpieza constante, con cantos reforzados en las esquinas de mayor contacto.",
+      "Los frentes van en acabado brillante en tono cobre, sin tirador a la vista, de modo que el muro de gabinetes se lee como un plano continuo interrumpido solo por el horno.",
+      "La isla concentra la zona húmeda y la de cocción —tarja doble y parrilla—, con la campana colgada encima. La cubierta de piedra oscura hace de contrapeso al brillo de los frentes.",
+    ],
+    details: [
+      { label: "Materiales", value: "[MATERIALES]" },
+      { label: "Cubierta", value: "[CUBIERTA]" },
+      { label: "Herrajes", value: "[HERRAJES]" },
+      { label: "Año", value: "2019" },
+    ],
+    cover: {
+      src: "/images/proyectos/cocina-en-tono-cobre/01.jpg",
+      alt: "Cocina con frentes brillantes en tono cobre e isla con tarja doble",
+      shape: "portrait",
+    },
+    gallery: [],
+  },
+  {
+    slug: "closet-y-mueble-de-sala-en-nogal",
+    title: "Closet y mueble de sala en nogal",
+    location: "Puebla, México",
+    category: "Carpintería residencial",
+    excerpt: "Closet de piso a techo y mueble de muro para la sala, en la misma casa.",
+    description: [
+      "En la recámara, un closet de piso a techo con puertas abatibles y cajonería central a la altura de la mano. Los tiradores son perforaciones en la propia puerta: no hay herraje a la vista y el frente queda limpio.",
+      "En la sala, un mueble de muro que combina nichos abiertos, tableros de listones y un panel central de madera para la pantalla. El conjunto llega hasta el plafón inclinado y se ajusta a su pendiente.",
     ],
     details: [
       { label: "Materiales", value: "[MATERIALES]" },
       { label: "Acabado", value: "[ACABADO]" },
       { label: "Herrajes", value: "[HERRAJES]" },
-      { label: "Tiempo de fabricación", value: "[TIEMPO]" },
+      { label: "Año", value: "2018" },
     ],
     cover: {
-      src: "/images/proyectos/barra-para-cafeteria/01.jpg",
-      alt: "Barra de atención de madera en una cafetería",
+      src: "/images/proyectos/closet-y-mueble-de-sala-en-nogal/01.jpg",
+      alt: "Closet de piso a techo en nogal con puertas abatibles y cajonería central",
       shape: "landscape",
     },
     gallery: [
       {
-        src: "/images/proyectos/barra-para-cafeteria/02.jpg",
-        alt: "Trasbarra con repisas y espacio de trabajo",
-        shape: "wide",
-      },
-      {
-        src: "/images/proyectos/barra-para-cafeteria/03.jpg",
-        alt: "Detalle del canto reforzado de la barra",
-        shape: "portrait",
-      },
-      {
-        src: "/images/proyectos/barra-para-cafeteria/04.jpg",
-        alt: "Vista lateral de la barra y el paso de servicio",
-        shape: "portrait",
+        src: "/images/proyectos/closet-y-mueble-de-sala-en-nogal/02.jpg",
+        alt: "Mueble de muro para la sala con nichos abiertos, listones y panel para la pantalla",
+        shape: "landscape",
       },
     ],
   },
   {
-    slug: "escalera-metal-y-madera",
-    title: "Escalera de metal y madera",
+    slug: "cocina-lacada-en-rojo",
+    title: "Cocina lacada en rojo",
     location: "Puebla, México",
-    category: "Herrería y estructuras metálicas",
-    excerpt: "Estructura de acero con huella de madera y barandal a medida.",
+    category: "Cocinas integrales",
+    excerpt: "Cocina de un muro con torre de electrodomésticos y frentes lacados.",
     description: [
-      "La escalera se resolvió con los dos oficios del taller: estructura y barandal en acero, huella y pasamanos en madera.",
-      "La estructura se fabricó por tramos para poder meterla por el vano existente, y se soldó en sitio. Las huellas se montaron después, ya con la estructura aplomada, para que ninguna quedara forzada.",
+      "Cocina de un solo muro, con la torre de electrodomésticos en el extremo: horno y microondas empotrados a la altura de la vista, sin agacharse para usarlos.",
+      "Los frentes van lacados en rojo brillante y abren por el canto, sin tirador. La fotografía es del montaje, antes de colocar la cubierta.",
     ],
     details: [
       { label: "Materiales", value: "[MATERIALES]" },
       { label: "Acabado", value: "[ACABADO]" },
       { label: "Herrajes", value: "[HERRAJES]" },
-      { label: "Tiempo de fabricación", value: "[TIEMPO]" },
+      { label: "Año", value: "2017" },
     ],
     cover: {
-      src: "/images/proyectos/escalera-metal-y-madera/01.jpg",
-      alt: "Escalera con estructura de acero y huellas de madera",
-      shape: "portrait",
-    },
-    gallery: [
-      {
-        src: "/images/proyectos/escalera-metal-y-madera/02.jpg",
-        alt: "Detalle del encuentro entre la huella de madera y la estructura metálica",
-        shape: "portrait",
-      },
-      {
-        src: "/images/proyectos/escalera-metal-y-madera/03.jpg",
-        alt: "Barandal de acero visto desde el descanso",
-        shape: "portrait",
-      },
-      {
-        src: "/images/proyectos/escalera-metal-y-madera/04.jpg",
-        alt: "Vista completa de la escalera dentro del espacio",
-        shape: "wide",
-      },
-    ],
-  },
-  {
-    slug: "porton-y-barandal",
-    title: "Portón y barandal",
-    location: "Puebla, México",
-    category: "Puertas, portones y barandales",
-    excerpt: "Portón corredizo y barandal de fachada, resueltos como un conjunto.",
-    description: [
-      "El portón y el barandal se diseñaron con el mismo ritmo de perfiles, para que la fachada se lea como una sola pieza y no como dos trabajos distintos.",
-      "El peso de la hoja definió el herraje: riel inferior, guías superiores y refuerzo en el bastidor. El acabado se eligió pensando en la intemperie y en poder repararlo sin desmontar nada.",
-    ],
-    details: [
-      { label: "Materiales", value: "[MATERIALES]" },
-      { label: "Acabado", value: "[ACABADO]" },
-      { label: "Herrajes", value: "[HERRAJES]" },
-      { label: "Tiempo de fabricación", value: "[TIEMPO]" },
-    ],
-    cover: {
-      src: "/images/proyectos/porton-y-barandal/01.jpg",
-      alt: "Portón corredizo de herrería en la fachada de una casa",
+      src: "/images/proyectos/cocina-lacada-en-rojo/01.jpg",
+      alt: "Cocina integral con frentes lacados en rojo brillante y torre de horno y microondas",
       shape: "landscape",
     },
+    gallery: [],
+  },
+  {
+    slug: "recamara-juvenil",
+    title: "Recámara juvenil",
+    location: "Puebla, México",
+    category: "Closets y vestidores",
+    excerpt: "Closet, gabinetes altos, cabecera y tocador en una recámara estrecha.",
+    description: [
+      "La recámara es estrecha, así que el guardado se repartió por todos los planos disponibles: closet de piso a techo con cajonería en el muro corto y gabinetes altos corridos sobre la cama.",
+      "La cabecera tapizada, el tocador con espejo iluminado y el banco se fabricaron junto con el resto para que el cuarto quede resuelto como un conjunto y no como muebles sueltos.",
+    ],
+    details: [
+      { label: "Materiales", value: "[MATERIALES]" },
+      { label: "Acabado", value: "[ACABADO]" },
+      { label: "Tapicería", value: "[TAPICERÍA]" },
+      { label: "Año", value: "2022" },
+    ],
+    cover: {
+      src: "/images/proyectos/recamara-juvenil/01.jpg",
+      alt: "Recámara juvenil con closet blanco de piso a techo, gabinetes altos y tocador con espejo iluminado",
+      shape: "portrait",
+    },
+    gallery: [],
+  },
+  {
+    slug: "recepcion-con-barra",
+    title: "Recepción con barra de piedra",
+    location: "Puebla, México",
+    category: "Carpintería comercial",
+    excerpt: "Lambrín de listones iluminado y barra de atención en piedra veteada.",
+    description: [
+      "La recepción se resolvió con un lambrín de listones de madera en todo el muro de fondo. La luz baja rasante desde el plafón y subraya la vertical de los listones, que es lo que se ve al entrar.",
+      "La barra de atención se armó en dos cuerpos —el frente al público y el plano de trabajo del otro lado— y se recubrió con piedra veteada, apoyada sobre una base retirada del piso para que el volumen parezca flotar.",
+    ],
+    details: [
+      { label: "Materiales", value: "[MATERIALES]" },
+      { label: "Recubrimiento", value: "[PIEDRA]" },
+      { label: "Iluminación", value: "[ILUMINACIÓN]" },
+      { label: "Año", value: "2019" },
+    ],
+    cover: {
+      src: "/images/proyectos/recepcion-con-barra/01.jpg",
+      alt: "Recepción con barra de piedra veteada y lambrín de listones de madera iluminado",
+      shape: "landscape",
+    },
+    gallery: [],
+  },
+  {
+    slug: "cocina-y-sala-en-departamento",
+    title: "Cocina y sala en departamento",
+    location: "Puebla, México",
+    category: "Cocinas integrales",
+    excerpt: "Guardado en un frente continuo de piso a techo, y el muro de la sala.",
+    description: [
+      "En un departamento el metro cuadrado se paga caro, así que el programa completo de la cocina se concentró en un solo volumen de piso a techo: alacena, torre de horno y despensa en un frente continuo de madera clara, sin más interrupciones que la puerta del horno.",
+      "Frente a él, la isla resuelve la zona de trabajo con tarja y parrilla, y la campana cuelga del plafón para no cerrar la vista hacia el ventanal. En la sala, el mueble de la pantalla repite la operación en horizontal: un volumen bajo y colgado que corre a lo largo del muro, con un tablero de listones de piso a plafón que remata el extremo.",
+    ],
+    details: [
+      { label: "Materiales", value: "[MATERIALES]" },
+      { label: "Cubierta", value: "[CUBIERTA]" },
+      { label: "Herrajes", value: "[HERRAJES]" },
+      { label: "Año", value: "2023" },
+    ],
+    cover: {
+      src: "/images/proyectos/cocina-y-sala-en-departamento/01.jpg",
+      alt: "Cocina de departamento con frente continuo de madera clara de piso a techo e isla",
+      shape: "wide",
+    },
     gallery: [
       {
-        src: "/images/proyectos/porton-y-barandal/02.jpg",
-        alt: "Barandal de fachada con el mismo ritmo de perfiles del portón",
+        src: "/images/proyectos/cocina-y-sala-en-departamento/02.jpg",
+        alt: "Mueble bajo colgado en la sala, con tablero de listones de madera hasta el plafón",
         shape: "wide",
-      },
-      {
-        src: "/images/proyectos/porton-y-barandal/03.jpg",
-        alt: "Detalle de la soldadura y el acabado del bastidor",
-        shape: "portrait",
-      },
-      {
-        src: "/images/proyectos/porton-y-barandal/04.jpg",
-        alt: "Guía superior y riel del portón corredizo",
-        shape: "portrait",
       },
     ],
   },
   {
-    slug: "librero-a-medida",
-    title: "Librero a medida",
+    slug: "muebles-de-lavabo",
+    title: "Muebles de lavabo",
     location: "Puebla, México",
-    category: "Muebles a medida",
-    excerpt: "Librero de muro completo con entrepaños de claro corto.",
+    category: "Carpintería residencial",
+    excerpt: "Tres muebles de baño colgados, con cubierta de madera y cajonería lacada.",
     description: [
-      "El librero cubre el muro de un extremo a otro. Los claros entre montantes se calcularon para que los entrepaños no flexionen con carga completa de libros.",
-      "El módulo inferior es cerrado y sirve de base visual; a partir de ahí la estructura queda abierta.",
+      "Tres muebles de lavabo resueltos con el mismo criterio: volumen colgado del muro, cajonería sin tirador y cubierta que sobresale del cuerpo, de modo que el mueble no toca el piso y se puede limpiar por debajo.",
+      "Uno lleva marco de madera alrededor de un cuerpo lacado; los otros dos invierten la relación —cubierta de madera sobre cajones lacados— y suman un entrepaño abierto para las toallas. En baño la madera trabaja con humedad constante, y de ahí que el canto y el sellado sean lo que decide cuánto dura la pieza.",
     ],
     details: [
       { label: "Materiales", value: "[MATERIALES]" },
       { label: "Acabado", value: "[ACABADO]" },
       { label: "Herrajes", value: "[HERRAJES]" },
-      { label: "Tiempo de fabricación", value: "[TIEMPO]" },
+      { label: "Año", value: "2019–2020" },
     ],
     cover: {
-      src: "/images/proyectos/librero-a-medida/01.jpg",
-      alt: "Librero de madera a medida que cubre un muro completo",
+      src: "/images/proyectos/muebles-de-lavabo/01.jpg",
+      alt: "Mueble de lavabo colgado con marco de madera y cajonería lacada en gris",
       shape: "portrait",
     },
     gallery: [
       {
-        src: "/images/proyectos/librero-a-medida/02.jpg",
-        alt: "Detalle del encuentro entre montante y entrepaño",
-        shape: "portrait",
+        src: "/images/proyectos/muebles-de-lavabo/02.jpg",
+        alt: "Mueble de lavabo doble con cubierta de madera y entrepaño abierto",
+        shape: "landscape",
       },
       {
-        src: "/images/proyectos/librero-a-medida/03.jpg",
-        alt: "Módulo inferior cerrado del librero",
+        src: "/images/proyectos/muebles-de-lavabo/03.jpg",
+        alt: "Mueble de lavabo sencillo con cubierta de madera sobre cajones lacados",
+        shape: "landscape",
+      },
+    ],
+  },
+  {
+    slug: "celosia-de-varilla-y-madera",
+    title: "Celosía de varilla y entrepaños de madera",
+    location: "Puebla, México",
+    category: "Proyectos especiales",
+    excerpt: "Muro de doble altura resuelto con varilla de acero y repisas de madera.",
+    description: [
+      "El muro es de doble altura y pedía algo que lo ocupara completo sin cerrarle el paso a la luz de los ventanales. Se resolvió con una retícula de varilla de acero tendida de piso a plafón y entrepaños de madera colgados a distintas alturas.",
+      "Es el tipo de pieza que justifica tener los dos oficios en el mismo taller: la estructura se fabricó y se aplomó primero, y los entrepaños se montaron después, ya con la retícula en su sitio, para que ninguno quedara forzado.",
+    ],
+    details: [
+      { label: "Estructura", value: "[MEDIDA DE VARILLA]" },
+      { label: "Entrepaños", value: "[MADERA]" },
+      { label: "Acabado", value: "[ACABADO]" },
+      { label: "Año", value: "2020" },
+    ],
+    cover: {
+      src: "/images/proyectos/celosia-de-varilla-y-madera/01.jpg",
+      alt: "Celosía de varilla de acero de doble altura con entrepaños de madera",
+      shape: "landscape",
+    },
+    gallery: [],
+  },
+  {
+    slug: "mueble-de-tv-en-departamento",
+    title: "Mueble de TV en negro y madera",
+    location: "Puebla, México",
+    category: "Carpintería residencial",
+    excerpt: "Base corrida de madera y volúmenes lacados en negro hasta el plafón.",
+    description: [
+      "El mueble se armó con dos materiales y dos alturas: una base corrida de madera, apoyada en el piso y con cajonería a todo lo largo, y sobre ella los volúmenes lacados en negro.",
+      "El cuerpo vertical de nichos sube hasta el plafón y separa la zona de la pantalla del ventanal; los gabinetes altos van colgados del muro, con aire por debajo, para que el conjunto no se sienta macizo en una sala de departamento.",
+    ],
+    details: [
+      { label: "Materiales", value: "[MATERIALES]" },
+      { label: "Acabado", value: "[ACABADO]" },
+      { label: "Herrajes", value: "[HERRAJES]" },
+      { label: "Año", value: "2021" },
+    ],
+    cover: {
+      src: "/images/proyectos/mueble-de-tv-en-departamento/01.jpg",
+      alt: "Mueble de TV con base de madera y módulos lacados en negro hasta el plafón",
+      shape: "landscape",
+    },
+    gallery: [],
+  },
+  {
+    slug: "platos-y-charolas-de-madera",
+    title: "Platos y charolas de madera",
+    location: "Piezas de taller",
+    category: "Objetos de madera",
+    excerpt: "Piezas de mesa labradas una por una, cada una de un solo bloque de madera.",
+    description: [
+      "Además del mobiliario, en el taller se trabajan piezas de mesa: charolas, platos, tablas de servicio, bowls y objetos sueltos como un candelero o un florero de tubo de ensayo. Cada una sale de un solo bloque de madera maciza, vaciado y labrado hasta la forma final.",
+      "El dibujo de la veta es distinto en cada pieza, así que no hay dos iguales aunque compartan la forma. Unas se dejan con el acabado natural de la madera y otras llevan el interior en negro brillante, con la nervadura de la hoja dibujada a la vista.",
+    ],
+    details: [
+      { label: "Maderas", value: "[MADERAS]" },
+      { label: "Acabado", value: "[ACABADO, APTO PARA ALIMENTOS]" },
+      { label: "Medidas", value: "[MEDIDAS]" },
+      { label: "Año", value: "2021" },
+    ],
+    cover: {
+      src: "/images/proyectos/platos-y-charolas-de-madera/01.jpg",
+      alt: "Charola alargada de madera maciza labrada en una sola pieza",
+      shape: "portrait",
+    },
+    gallery: [
+      {
+        src: "/images/proyectos/platos-y-charolas-de-madera/02.jpg",
+        alt: "Charola con forma de hoja en madera clara",
+        shape: "wide",
+      },
+      {
+        src: "/images/proyectos/platos-y-charolas-de-madera/03.jpg",
+        alt: "Plato ovalado de madera visto desde arriba",
+        shape: "square",
+      },
+      {
+        src: "/images/proyectos/platos-y-charolas-de-madera/04.jpg",
+        alt: "Plato de madera con la veta marcada, visto desde arriba",
+        shape: "square",
+      },
+      {
+        src: "/images/proyectos/platos-y-charolas-de-madera/05.jpg",
+        alt: "Tabla de servicio de madera oscura con asa calada",
+        shape: "wide",
+      },
+      {
+        src: "/images/proyectos/platos-y-charolas-de-madera/06.jpg",
+        alt: "Bowl hexagonal de madera con las caras facetadas",
+        shape: "square",
+      },
+      {
+        src: "/images/proyectos/platos-y-charolas-de-madera/07.jpg",
+        alt: "Plato hondo cuadrado de madera clara",
+        shape: "square",
+      },
+      {
+        src: "/images/proyectos/platos-y-charolas-de-madera/08.jpg",
+        alt: "Charola con forma de hoja con el interior en negro y la nervadura a la vista",
+        shape: "wide",
+      },
+      {
+        src: "/images/proyectos/platos-y-charolas-de-madera/09.jpg",
+        alt: "Florero de madera con tubo de ensayo",
+        shape: "square",
+      },
+      {
+        src: "/images/proyectos/platos-y-charolas-de-madera/10.jpg",
+        alt: "Candelero de madera labrado en una sola pieza",
+        shape: "square",
+      },
+      {
+        src: "/images/proyectos/platos-y-charolas-de-madera/11.jpg",
+        alt: "Charola ovalada de madera con el interior en negro brillante",
         shape: "wide",
       },
     ],

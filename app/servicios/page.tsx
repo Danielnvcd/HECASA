@@ -44,7 +44,7 @@ export default function ServiciosPage() {
                 <div
                   className={`md:row-start-1 ${
                     imageLeft
-                      ? "md:col-span-5 md:col-start-8"
+                      ? "md:col-span-6 md:col-start-7"
                       : "md:col-span-6 md:col-start-1"
                   }`}
                 >
@@ -67,17 +67,23 @@ export default function ServiciosPage() {
                   ) : null}
                 </div>
 
+                {/* Todas las fotografías de servicio son verticales, así que
+                    el contenedor también lo es en las dos orillas. Alternar
+                    horizontal y vertical según el lado obligaba a la mitad de
+                    ellas a caber en un 3:2, y de un mueble vertical recortado
+                    a 3:2 se ve una franja de la parte media. Lo que alterna es
+                    el lado, no la proporción. */}
                 <figure
                   className={`md:row-start-1 ${
                     imageLeft
-                      ? "md:col-span-6 md:col-start-1"
+                      ? "md:col-span-5 md:col-start-1"
                       : "md:col-span-5 md:col-start-8"
                   }`}
                 >
                   <Photo
                     src={service.image.src}
                     alt={service.image.alt}
-                    shape={imageLeft ? "landscape" : "portrait"}
+                    shape="portrait"
                     sizes="(min-width: 768px) 42vw, 100vw"
                   />
                 </figure>

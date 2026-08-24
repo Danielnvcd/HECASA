@@ -9,7 +9,6 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "placeholders": "node scripts/generate-placeholders.mjs",
     "cf:build": "RESEND_API_KEY= CONTACT_TO_EMAIL= CONTACT_FROM_EMAIL= opennextjs-cloudflare build && rm -f .open-next/server-functions/default/.env .open-next/server-functions/default/.env.*",
     "cf:preview": "npm run cf:build && wrangler dev",
     "cf:deploy": "npm run cf:build && wrangler deploy",

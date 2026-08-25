@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { imageQuality, versionFotos } from "./lib/images";
+import { ANCHOS } from "./lib/image-widths.mjs";
 
 /**
  * Cabeceras de seguridad.
@@ -61,60 +61,37 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   images: {
-    // Todas las fotografías son locales (public/images). En Cloudflare las
-    // optimiza el binding IMAGES declarado en wrangler.jsonc.
-    formats: ["image/avif", "image/webp"],
-    // Calidades que el optimizador acepta servir. Cualquier petición con una
-    // calidad fuera de esta lista se rechaza, así que aquí están las dos que
-    // usa el sitio: la de `lib/images.ts`, que es la que piden todas las
-    // fotografías, y 75, la que Next pide por omisión si alguna se queda sin
-    // declararla.
-    qualities: [75, imageQuality],
     /**
-     * Rutas locales que el optimizador acepta, y con qué consulta.
+     * Las fotografías no se optimizan en el borde: ya vienen optimizadas.
      *
-     * Hay que declararlo porque las fotografías llevan `?v=N` y, por omisión,
-     * Next solo admite rutas sin consulta. Y conviene que sea exactamente la
-     * versión vigente y no un comodín: si se aceptara cualquier `?v=`,
-     * cualquiera podría pedir mil versiones inventadas de la misma fotografía y
-     * obligar al Worker a generarlas todas. Sale de la misma constante que las
-     * escribe, así que subir la versión ajusta las dos cosas a la vez.
+     * `scripts/imagenes.mjs` genera, al compilar, un WebP por cada ancho de
+     * `lib/image-widths.mjs`, y `lib/image-loader.ts` hace que cada `<img>`
+     * apunte a esos archivos. Cloudflare los sirve como recursos estáticos,
+     * sin pasar por el Worker.
+     *
+     * Antes lo hacía `/_next/image`, es decir el Worker, recortando y
+     * reencodando dentro de la petición. Con una docena de fotografías por
+     * página eso agotaba la cuota de CPU del plan y devolvía el error 1102 de
+     * Cloudflare. Ese camino ya no existe, así que tampoco puede volver el
+     * error; y de paso el sitio deja de depender de que estén activadas las
+     * Transformaciones de Imagen en el panel.
+     *
+     * Con `loader: "custom"` sobran los ajustes del optimizador que había aquí
+     * —`formats`, `qualities`, `localPatterns`, `minimumCacheTTL`—: ninguno se
+     * aplica a un archivo estático. El formato y la calidad los decide el
+     * script; la caché, `public/_headers`.
      */
-    localPatterns: [
-      { pathname: "/images/**", search: `?v=${versionFotos}` },
-      // El logotipo entra por import estático y va sin consulta, con el hash
-      // de contenido ya en el nombre del archivo.
-      { pathname: "/**", search: "" },
-    ],
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
+
     /**
-     * Anchos que el optimizador puede generar.
-     *
-     * Cada ancho distinto es una variante más que hay que producir y guardar, y
-     * producir una variante es una invocación del Worker. Next trae ocho anchos
-     * de pantalla y ocho de elemento, dieciséis por fotografía: dos pantallas
-     * parecidas piden variantes distintas, ninguna aprovecha el caché de la
-     * otra, y con una docena de fotos por página eso es lo que agota la cuota
-     * de CPU del plan (el error 1102).
-     *
-     * Con estos cinco anchos se cubre de un teléfono a un monitor grande sin
-     * escalones visibles —entre uno y otro hay menos de un 60%, que en una
-     * fotografía no se nota—, y cada variante la reaprovechan muchos más
-     * visitantes.
+     * Anchos del `srcset`. Next los saca de `deviceSizes ∪ imageSizes`, así
+     * que se reparte `ANCHOS` entre las dos listas y el conjunto queda
+     * exactamente igual al que el script escribió en disco. Si aquí apareciera
+     * un ancho que el script no genera, esa variante daría 404.
      */
-    deviceSizes: [640, 828, 1200, 1920, 2560],
-    // Para las fotografías que nunca ocupan el ancho de la pantalla: en este
-    // sitio, ninguna baja de ahí.
-    imageSizes: [384],
-    /**
-     * Cuánto vale una versión ya optimizada antes de volver a generarla.
-     *
-     * Un año. Puede ser tan largo porque las rutas van versionadas: `foto()`,
-     * en `lib/images.ts`, le pega `?v=N` a cada una, así que sustituir una
-     * fotografía y subir ese número basta para que todo el mundo pida una
-     * dirección nueva. Lo que se cachea es una dirección que ya no cambia de
-     * contenido, y no hay forma de quedarse con la imagen vieja.
-     */
-    minimumCacheTTL: 31536000,
+    deviceSizes: ANCHOS.filter((ancho) => ancho >= 640),
+    imageSizes: ANCHOS.filter((ancho) => ancho < 640),
   },
 
   async headers() {

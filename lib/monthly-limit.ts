@@ -1,5 +1,5 @@
 /**
- * Límite de fondo del formulario: 3 envíos por IP cada 30 días.
+ * Límite de fondo del formulario: 20 envíos por IP cada 30 días.
  *
  * El limitador nativo de Cloudflare (`CONTACTO_POR_IP`) solo admite ventanas de
  * 10 o 60 segundos, así que sirve para frenar ráfagas pero no para un mes. Un
@@ -20,8 +20,22 @@
  * caída de KV.
  */
 
-/** Envíos permitidos por IP dentro de la ventana. */
-const LIMITE = 3;
+/**
+ * Envíos permitidos por IP dentro de la ventana.
+ *
+ * Veinte al mes, no tres. Tres se quedaba corto para el caso normal y no para
+ * el que preocupa: una obra en curso son varios mensajes —medidas que cambian,
+ * una foto de referencia, una duda del acabado—, y una oficina, un taller o un
+ * edificio salen todos a internet por la misma IP, así que tres personas
+ * distintas podían agotarlo entre las tres. Un solicitante legítimo se quedaba
+ * un mes fuera; el que envía correo basura no llega por aquí, lo para antes el
+ * freno de ráfaga de `lib/rate-limit.ts` y las comprobaciones del formulario.
+ *
+ * Lo que este límite tiene que evitar no es el envío número cuatro, sino que
+ * alguien deje una máquina goteando mensajes durante semanas. Veinte sigue
+ * haciéndolo.
+ */
+const LIMITE = 20;
 
 /** Duración de la ventana. 30 días, en segundos y en milisegundos. */
 const VENTANA_S = 30 * 24 * 60 * 60;

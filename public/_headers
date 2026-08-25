@@ -21,13 +21,15 @@
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Las fotografías no llevan hash en el nombre, pero sus rutas van versionadas:
-# `foto()`, en `lib/images.ts`, le pega `?v=N` a cada una. Eso convierte cada
-# versión en una dirección distinta, así que se pueden cachear como si fueran
-# inmutables —que para esa dirección lo son— y aun así verse al momento cuando
-# se sustituye una: basta con subir el número, sin purgar nada en Cloudflare.
+# Las fotografías —los WebP que genera `scripts/imagenes.mjs` al compilar— no
+# llevan hash en el nombre, pero sus rutas van versionadas: `foto()`, en
+# `lib/images.ts`, le pega `?v=N` a cada una. Eso convierte cada versión en una
+# dirección distinta, así que se pueden cachear como si fueran inmutables —que
+# para esa dirección lo son— y aun así verse al momento cuando se sustituye
+# una: basta con subir el número, sin purgar nada en Cloudflare.
 #
-# Sin esto, cada visita vuelve a pedir cada fotografía y el Worker la reoptimiza
-# otra vez, que es lo que agota la cuota de CPU del plan (error 1102).
+# Ya no hay nada que reoptimizar en el borde, así que esto no es lo que separa
+# al sitio del error 1102; es sencillamente que una fotografía que el navegador
+# ya tiene no vuelva a pedirse ni a viajar.
 /images/*
   Cache-Control: public, max-age=31536000, immutable

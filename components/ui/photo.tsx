@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { foto, imageQuality } from "@/lib/images";
+import { foto } from "@/lib/images";
 import type { Shape } from "@/lib/projects";
 
 const shapeClass: Record<Shape, string> = {
@@ -45,7 +45,6 @@ export function Photo({
         fill
         sizes={sizes}
         priority={priority}
-        quality={imageQuality}
         className={`object-cover ${imageClassName}`}
       />
     </div>

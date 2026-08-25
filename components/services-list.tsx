@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Reveal } from "@/components/ui/reveal";
-import { foto, imageQuality } from "@/lib/images";
+import { foto } from "@/lib/images";
 import { serviceHref, services } from "@/lib/services";
 
 /**
@@ -75,7 +75,6 @@ export function ServicesList() {
                 // El panel son cinco de doce columnas dentro de un `wrap` que
                 // no pasa de 96rem: unos 600 px de tope, no el 40vw de antes.
                 sizes="(min-width: 1536px) 600px, 40vw"
-                quality={imageQuality}
                 className={`object-cover transition-opacity duration-500 ease-out ${
                   index === active ? "opacity-100" : "opacity-0"
                 }`}

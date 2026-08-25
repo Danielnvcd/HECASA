@@ -5,6 +5,7 @@ import { CtaBand } from "@/components/cta-band";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Photo } from "@/components/ui/photo";
 import { Reveal } from "@/components/ui/reveal";
+import { fotoParaCompartir } from "@/lib/images";
 import { getAdjacentProject, getProject, projects } from "@/lib/projects";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: `${project.title} · ${project.location}`,
     description: project.excerpt,
     path: `/proyectos/${project.slug}`,
-    image: project.cover.src,
+    image: fotoParaCompartir(project.cover.src),
   });
 }
 
@@ -157,7 +158,7 @@ export default async function ProyectoPage({ params }: Params) {
             name: project.title,
             description: project.excerpt,
             url: `${siteUrl}/proyectos/${project.slug}`,
-            image: `${siteUrl}${project.cover.src}`,
+            image: `${siteUrl}${fotoParaCompartir(project.cover.src)}`,
             about: project.category,
             creator: { "@id": `${siteUrl}/#hecasa` },
             locationCreated: { "@type": "Place", name: project.location },

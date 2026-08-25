@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { Photo } from "@/components/ui/photo";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
+import { fotoParaCompartir } from "@/lib/images";
 import { projects } from "@/lib/projects";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
@@ -30,7 +31,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Fabricamos closets y vestidores a medida en Puebla: colgado, cajonería, entrepaños y zapateras según lo que guardas. Puertas corredizas o abatibles. Medimos, fabricamos e instalamos.",
   path: "/servicios/closets-y-vestidores",
-  image: "/images/servicios/closets-y-vestidores-ancha.jpg",
+  image: fotoParaCompartir("/images/servicios/closets-y-vestidores-ancha"),
 });
 
 /** Preguntas propias de este servicio. Solo las que se pueden responder. */
@@ -79,7 +80,7 @@ export default function ClosetsPage() {
         {/* Recorte horizontal de la misma fotografía del servicio: a todo lo
             ancho, la vertical se quedaría en una franja de su parte media. */}
         <Photo
-          src="/images/servicios/closets-y-vestidores-ancha.jpg"
+          src="/images/servicios/closets-y-vestidores-ancha"
           alt="Closet de piso a techo en nogal con puertas abatibles y cajonería central"
           shape="wide"
           sizes="100vw"

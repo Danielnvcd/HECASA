@@ -36,8 +36,8 @@ function unaLinea(value: string): string {
  *
  * Capas antes de enviar nada:
  *   1. campo trampa (honeypot) para software automatizado;
- *   2. límite de 3 envíos por IP cada 60 segundos (Cloudflare);
- *   3. límite de 3 envíos por IP cada 30 días (KV, ver `lib/monthly-limit.ts`);
+ *   2. límite de 10 envíos por IP cada 60 segundos (Cloudflare);
+ *   3. límite de 20 envíos por IP cada 30 días (KV, ver `lib/monthly-limit.ts`);
  *   4. validación de formato y de longitud, con lista blanca para el tipo;
  *   5. limpieza del asunto.
  *

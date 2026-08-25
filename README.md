@@ -71,22 +71,25 @@ premios ni empresas clientes.
 
 | Archivo                  | Qué es                                                |
 | ------------------------ | ----------------------------------------------------- |
-| `public/images/logo.png` | el logotipo (1442 × 551, blanco sobre transparencia). **Es el que se usa.** Para cambiarlo, sustituir este archivo. |
+| `marca/logo.png`         | el logotipo (480 × 183, blanco sobre transparencia). **Es el que se usa.** Para cambiarlo, sustituir este archivo. Está fuera de `public/` porque entra por import estático: lo empaqueta Next con su hash, y la copia que había en `public/` se subía a Cloudflare sin que nadie la pidiera. |
 | `app/icon.png`          | favicon: la "H" del logotipo, recortada del mismo archivo, blanca sobre negro |
 
 Tamaños en pantalla (`components/logo.tsx`, constante `sizes`, lo único que hay
 que tocar para ajustar su presencia):
 
-- **Header**: 28 px de alto en móvil, 36 px en escritorio.
+- **Header**: 32 px de alto en móvil, 44 px en escritorio.
 - **Pie de página**: 48 px en móvil, 56 px en escritorio.
 
 Solo cambia de altura: `w-auto` conserva la proporción exacta (2.617:1) y no
 lleva sombras, filtros ni cambios de color. El espacio libre alrededor lo da el
 padding del contenedor.
 
-Si se sustituye el archivo por uno con otra proporción, ajustar también la
-constante `widths` del mismo componente: es el `sizes` de `next/image`, y sin
-él el navegador descarga la imagen completa para dibujarla a 94 px.
+Si se sustituye el archivo por uno con otra proporción, ajustar las alturas: al
+ser `w-auto`, el ancho lo decide la proporción del archivo.
+
+El logotipo va `unoptimized`: son 13 KB dibujados a menos de 150 px, así que no
+hay nada que recortar y se sirve tal como lo empaqueta Next, con el hash de
+contenido en el nombre. Si se sustituye por uno mucho más pesado, replantearlo.
 
 Si algún día hay una versión en SVG del logotipo, conviene usarla: se mantiene
 nítida a cualquier tamaño y pesa menos. Solo habría que cambiar el `import`.
@@ -117,37 +120,78 @@ La fecha de última actualización es la constante `actualizado` en
 
 Casi todas las fotografías del sitio son reales. Siguen siendo provisionales
 —gris neutro con la ruta impresa encima— las dos de herrería
-(`servicios/herreria-y-estructuras.jpg` y
-`servicios/puertas-portones-y-barandales.jpg`) y `taller/proceso.jpg`, porque de
-eso todavía no hay ninguna fotografía.
+(`servicios/herreria-y-estructuras.webp` y
+`servicios/puertas-portones-y-barandales.webp`) y `taller/proceso.webp`, porque
+de eso todavía no hay ninguna fotografía.
 
-| Carpeta                       | Contenido                        | Proporción     |
-| ----------------------------- | -------------------------------- | -------------- |
-| `public/images/hero/`         | portada                          | horizontal 3:2 |
-| `public/images/servicios/`    | una por servicio                 | vertical 4:5   |
-| `public/images/proyectos/…/`  | portada (`01`) y galería de cada proyecto | según `lib/projects.ts` |
-| `public/images/taller/`       | pieza en proceso, en la portada  | vertical 4:5   |
-| `public/images/og/`           | imagen para redes sociales       | 1200 × 630     |
+Las fotografías viven en **`fotos-maestras/`**, no en `public/`. Son el maestro
+del que sale todo, y no se publica ninguna: lo que descarga el visitante lo
+genera `scripts/imagenes.mjs` al compilar y aparece en `public/images/`.
+
+**Esa carpeta no va en el repositorio** (`.gitignore`). Son 10 MB de fotografías
+que no tienen por qué viajar en cada clon. Lo que eso implica, y no es menor:
+
+- **Un clon del repositorio no puede compilar el sitio.** Le faltan las
+  fotografías y el script se detiene diciéndolo. Compilar y publicar solo
+  funciona en una máquina que tenga la carpeta.
+- **Las fotografías viven solo ahí.** Conviene tener copia fuera de esa máquina,
+  y cuidado con `git clean -fdx`: borra justamente lo que está en `.gitignore`,
+  y ahí están las dos carpetas de fotos. Los JPEG de los que salieron los
+  maestros siguen en el historial de git, en los commits anteriores a la
+  conversión a WebP, así que de ahí se recuperan:
+  `git show <commit>:public/images/hero/taller.jpg > taller.jpg`.
+
+| Carpeta                        | Contenido                        | Proporción     |
+| ------------------------------ | -------------------------------- | -------------- |
+| `fotos-maestras/servicios/`    | una por servicio                 | vertical 4:5   |
+| `fotos-maestras/proyectos/…/`  | portada (`01`) y galería de cada proyecto | según `lib/projects.ts` |
+| `fotos-maestras/taller/`       | pieza en proceso, en la portada  | vertical 4:5   |
+| `public/images/og/`            | imagen general para redes sociales | 1200 × 630   |
+
+No hay carpeta `hero/`: la fotografía de la portada es la misma que encabeza el
+proyecto «Librero y escritorio en nogal», y estaba duplicada byte a byte. La
+portada la toma de ahí (`components/hero.tsx`). Si algún día tiene que cambiar
+por su cuenta, se le pone maestro propio y se cambia esa ruta.
+
+Y las tres carpetas de fotos, que es fácil confundirlas:
+
+| Carpeta            | Qué es                                      | ¿En git? | ¿Se publica? |
+| ------------------ | ------------------------------------------- | -------- | ------------ |
+| `fotos-originales/`| lo que salió de la cámara, sin recortar     | no       | no           |
+| `fotos-maestras/`  | recortadas y en WebP; la fuente de todo     | no       | no           |
+| `public/images/`   | lo generado, más `og/hecasa.jpg`            | no (salvo esa) | sí |
 
 #### Cómo entra una fotografía nueva
 
-**Sobrescribir el archivo de `public/images/` respetando el nombre, y subir
-`versionFotos` en `lib/images.ts`.** Son los dos pasos, y el segundo no es
-opcional: sin él la fotografía nueva puede tardar hasta un año en verse.
+**Sobrescribir el archivo de `fotos-maestras/` respetando el nombre, subir
+`versionFotos` en `lib/images.ts` y volver a compilar.** Son los tres pasos, y
+ninguno sobra: sin el segundo la fotografía nueva puede tardar hasta un año en
+verse, y sin el tercero no llega a existir el archivo que se descarga.
 
-Las fotografías se cachean durante un año, y eso es lo que evita que cada visita
-obligue al Worker a reoptimizarlas —lo que agota la cuota de CPU del plan y
-devuelve el error 1102 de Cloudflare—. Se puede cachear tanto porque la ruta
-lleva la versión pegada (`?v=N`): subir ese número convierte cada fotografía en
-una dirección nueva, el caché viejo deja de usarse solo y no hay que purgar nada
-en el panel. Vale para todas a la vez, aunque solo se haya cambiado una.
+Ese tercer paso es el que hace el trabajo. `scripts/imagenes.mjs` va enganchado
+a `npm run dev` y a `npm run build`, y es incremental: reconoce por fecha y
+tamaño qué maestros cambiaron y solo rehace los suyos. Para lanzarlo a mano,
+`npm run imagenes`.
+
+Lo de subir `versionFotos` sigue haciendo lo mismo: las fotografías se cachean
+un año, y se puede cachear tanto porque la ruta lleva la versión pegada
+(`?v=N`). Subir ese número convierte cada fotografía en una dirección nueva, el
+caché viejo deja de usarse solo y no hay que purgar nada en el panel. Vale para
+todas a la vez, aunque solo se haya cambiado una.
+
+El nombre del archivo importa, pero su extensión no: en `lib/projects.ts` y
+`lib/services.ts` las fotografías se nombran **sin extensión**
+(`/images/proyectos/cocina-en-tono-cobre/01`), porque esa cadena no señala un
+archivo sino una fotografía, y archivos hay siete por cada una. Los maestros
+están todos en WebP; el script también acepta JPEG y PNG, así que dejar caer una
+fotografía recién exportada funciona sin convertirla antes.
 
 Lo único que hay que respetar es la proporción de la tabla de arriba —o la que
 declare el `shape` del proyecto en `lib/projects.ts`—, porque el contenedor no
 se adapta: si la fotografía llega con otra forma, el navegador la recorta por el
 centro y el encuadre lo decide él. Conviene recortarla antes, y guardarla con el
-lado largo alrededor de 3000 px y calidad alta: esos archivos no son lo que
-descarga el visitante, sino el maestro del que `next/image` saca cada variante.
+lado largo alrededor de 3000 px y calidad alta: ese archivo no es lo que
+descarga el visitante, sino el maestro del que salen todas las variantes.
 
 Recomendaciones para lo que se fotografíe de aquí en adelante: proyecto
 terminado y ordenado, buena luz, sin marcas de agua ni filtros de color, y **el
@@ -156,16 +200,86 @@ mitad de esa resolución y ya no se puede recuperar: de eso vienen las pocas
 imágenes del sitio que se ven blandas, a las que se les oscureció la orilla para
 disimularlo.
 
-#### Calidad
+#### Cómo se sirven
 
-Los archivos de `public/images/` son el maestro, no lo que descarga el
-visitante: `next/image` saca de ellos cada variante en el borde. Por eso el lado
-largo es mayor que cualquier contenedor —una pantalla de 2x lo necesita— y por
-eso su peso no le cuesta nada a quien visita el sitio.
+De cada maestro salen hasta seis WebP, uno por cada ancho de
+`lib/image-widths.mjs` (384 a 2560 px), y de las que encabezan una página, un
+JPEG de 1200 × 630 para compartir.
 
-La calidad del reencode está en `lib/images.ts`, y tiene que seguir declarada en
-`images.qualities` de `next.config.ts`: el optimizador rechaza cualquier calidad
-que no esté en esa lista.
+```
+fotos-maestras/proyectos/vestidor-iluminado/01.webp   ← maestro (960 px de ancho):
+                                                        ni se publica ni va en git
+public/images/proyectos/vestidor-iluminado/01-384.webp  ← lo que descarga el visitante
+public/images/proyectos/vestidor-iluminado/01-640.webp
+public/images/proyectos/vestidor-iluminado/01-828.webp
+public/images/proyectos/vestidor-iluminado/01-960.webp  ← el maestro no da para más
+public/images/proyectos/vestidor-iluminado/01-og.jpg    ← al pegar el enlace
+```
+
+**Hasta** seis, no siempre seis: la escalera se corta donde se acaba el maestro.
+Ampliar una fotografía no añade detalle, así que un maestro de 960 px no genera
+un archivo de 2560 —sería el mismo de 960 con otro nombre—. Dónde se cortó cada
+una queda anotado en `lib/image-caps.json`, que escribe el script y lee
+`lib/image-loader.ts` para pedir siempre el mayor que existe.
+
+Y solo llevan `-og.jpg` las fotografías que encabezan una página: la portada de
+cada proyecto y las de servicios. Las de galería se ven dentro de la página,
+nunca la representan, así que su URL no aparece en ningún `og:image`.
+
+`lib/image-loader.ts` es quien hace que cada `<img>` apunte al ancho que toca, y
+el navegador elige con el `srcset`. Nada de esto se versiona en git —salvo
+`image-caps.json`, que es texto y hace falta para compilar—: se genera solo cada
+vez que se compila.
+
+El maestro se queda fuera de `public/` a propósito. Todo lo que hay en `public/`
+acaba subido a Cloudflare, y un maestro de 3000 px no lo pide nadie: su lado
+largo es mayor que cualquier contenedor —una pantalla de 2x lo necesita— y su
+peso no tiene por qué costarle nada a quien visita el sitio.
+
+El `-og.jpg` va aparte porque Open Graph no elige entre anchos: quiere una sola
+imagen, y las fichas de WhatsApp y las redes se dibujan sobre 1200 × 630. Se
+recorta a esa proporción por el centro, igual que el `object-cover` con que el
+sitio dibuja las fotografías, y se guarda en JPEG porque un enlace lo abre
+cualquier cosa y ahí la compatibilidad vale más que los cuarenta kilobytes.
+Quien lo pide es `fotoParaCompartir()`, en `lib/images.ts`.
+
+Los anchos y la calidad están en `lib/image-widths.mjs`, en un solo sitio a
+propósito: los leen tanto el script que genera los archivos como
+`next.config.ts`, que arma el `srcset`. Si las dos listas se separaran, Next
+pediría anchos que no existen en disco.
+
+#### Por qué los maestros están en WebP
+
+Estaban en JPEG y pesaban 23.5 MB. En WebP de calidad 85 son 10.6 MB, y lo que
+llega al visitante no cambia: el maestro no se publica, solo se reduce, y esa
+reducción borra la diferencia. Medido antes de hacerlo, comparando cada variante
+generada desde el JPEG contra la misma generada desde el WebP: **37 dB de PSNR
+de media, 35 en el peor caso**, que es el terreno donde las dos imágenes son
+indistinguibles. La curva se aplana entre 80 y 85 y se cae por debajo de 75; de
+ahí el 85, que deja margen para regenerar más adelante con otros anchos o más
+calidad.
+
+El recorte no llegó a la mitad porque un JPEG ya comprimido no se deja: WebP
+tiene que reproducir también los artefactos que el JPEG dejó. Sobre el archivo
+original de la cámara el ahorro sería mayor, pero los recortes se hicieron sobre
+los JPEG y rehacerlos exigiría volver a encuadrar las 41 fotografías a mano.
+
+#### Por qué no las optimiza Cloudflare
+
+Antes sí: `next/image` pedía cada variante a `/_next/image` y el Worker la
+recortaba y reencodaba en el borde, con el binding `IMAGES`. Es trabajo de CPU
+dentro de la petición, y con una docena de fotografías por página bastaban unas
+pocas visitas para agotar la cuota del plan y devolver el **error 1102**
+(«Worker exceeded resource limits»), que deja el sitio entero fuera de
+servicio, no solo las imágenes.
+
+Generarlas al compilar quita el problema de raíz: no hay nada que calcular en
+la petición, Cloudflare sirve archivos estáticos y el Worker solo se despierta
+para el Server Action del formulario. Como efecto secundario, el sitio ya no
+depende de que estén activadas las Transformaciones de Imagen en el panel.
+
+Lo que se sube a Cloudflare pasó de 43 MB a 15 MB, y lo que descarga un
+visitante en un teléfono, de 23.5 MB de JPEG a 1.2 MB de WebP.
 
 ### 6. Dominio y correo — `.env.local`
 
@@ -245,9 +359,12 @@ estructura: hay que sustituirlo por trabajo real.
 
 El sitio corre en **Cloudflare Workers** con el adaptador
 [@opennextjs/cloudflare](https://opennext.js.org/cloudflare). Las 19 páginas
-están generadas al compilar y se sirven como archivos estáticos; el Worker solo
-entra para dos cosas: el Server Action del formulario y la optimización de
-imágenes de `next/image`.
+están generadas al compilar y se sirven como archivos estáticos, y las
+fotografías también. El Worker solo entra para una cosa: el Server Action del
+formulario.
+
+Se publica desde una máquina que tenga `fotos-maestras/`, porque de ahí salen
+las fotografías al compilar y esa carpeta no va en el repositorio.
 
 ### Primera vez
 
@@ -296,25 +413,20 @@ Después, volver a desplegar con el `NEXT_PUBLIC_SITE_URL` correcto.
 
 ### Imágenes
 
-`wrangler.jsonc` declara el binding `IMAGES`, que es lo que permite que
-`next/image` optimice en el borde. Requiere tener activadas las
-**Transformaciones de Imagen** en el panel de Cloudflare (Images → Transformations).
+No hay nada que configurar en el panel. Las fotografías se compilan a WebP en
+`scripts/imagenes.mjs` y Cloudflare las sirve como archivos estáticos, así que
+**no** hacen falta las Transformaciones de Imagen ni el binding `IMAGES`, que es
+lo que había antes y lo que devolvía el error 1102. Ver «Cómo se sirven» y «Por
+qué no las optimiza Cloudflare», más arriba.
 
-Si no se activan, las imágenes darían error. La salida es cambiar a servirlas sin
-optimizar, en `next.config.ts`:
-
-```ts
-images: { unoptimized: true }
-```
-
-Funciona, pero descarga el archivo maestro completo, que ronda los 3000 px de
-lado largo y hasta un mega y medio por fotografía. Con este material conviene
-activar las transformaciones; si no se van a activar, hay que volver a guardar
-las fotografías de `public/images` a un lado más corto y con menos calidad.
+Lo único que esto exige del entorno de compilación es `sharp`, que está en las
+dependencias de desarrollo y trae binarios ya compilados para Linux: si
+Cloudflare construye desde el repositorio con `npm ci`, se instala solo. Si el
+build fallara ahí, es lo primero que hay que mirar.
 
 ### Tamaño
 
-Última medición: **5.29 MB de subida, 1.09 MB comprimido**. El límite del plan
+Última medición: **5.41 MB de subida, 1.15 MB comprimido**. El límite del plan
 gratuito son 3 MB comprimidos, así que hay margen de sobra.
 
 Para medirlo sin publicar nada:
@@ -335,15 +447,25 @@ antes de enviar nada:
 | Capa | Qué hace |
 | --- | --- |
 | Campo trampa | un campo oculto que solo rellenan los bots; si viene lleno, se responde "gracias" y no se envía nada |
-| Límite de ráfaga | **3 envíos cada 60 segundos**, con el limitador nativo de Cloudflare (binding `CONTACTO_POR_IP`). No se guarda ninguna IP: el conteo lo lleva el borde |
-| Límite mensual | **3 envíos cada 30 días**, en KV (binding `CONTACTO_MENSUAL`). Aquí sí hay algo guardado: un hash SHA-256 de la IP con sal, nunca la IP en claro, y cada entrada caduca sola a los 30 días. Solo descuenta si el correo llegó a salir, para que un campo mal puesto no gaste intento. Ver `lib/monthly-limit.ts` |
+| Límite de ráfaga | **10 envíos cada 60 segundos**, con el limitador nativo de Cloudflare (binding `CONTACTO_POR_IP`). No se guarda ninguna IP: el conteo lo lleva el borde |
+| Límite mensual | **20 envíos cada 30 días**, en KV (binding `CONTACTO_MENSUAL`). Aquí sí hay algo guardado: un hash SHA-256 de la IP con sal, nunca la IP en claro, y cada entrada caduca sola a los 30 días. Solo descuenta si el correo llegó a salir, para que un campo mal puesto no gaste intento. Ver `lib/monthly-limit.ts` |
 | Validación | formato y longitud máxima de cada campo (nombre 80, teléfono 25, correo 120, mensaje 2000). El tipo de proyecto se contrasta con una lista blanca |
 | Limpieza | se quitan saltos de línea y caracteres de control del asunto del correo, que es el vector clásico de inyección de cabeceras |
 
-Comprobado en el runtime de Workers: los tres primeros envíos pasan y el cuarto
-responde "Recibimos varias solicitudes desde esta conexión".
+Comprobado en el runtime de Workers: al pasarse de cualquiera de los dos
+límites, la respuesta es "Recibimos varias solicitudes desde esta conexión".
 
-Si el límite se queda corto, la siguiente capa está fuera del código: una regla
+Los dos números empezaron en 3 y se subieron a 10 y 20. Tres se quedaba corto
+para el caso normal y no para el que preocupa: una obra en curso son varios
+mensajes —medidas que cambian, una foto de referencia, una duda del acabado—, y
+una oficina, un taller o un edificio salen todos a internet por la misma IP, así
+que tres personas distintas podían agotar el mes entre las tres. Lo que estos
+límites tienen que parar no es el cuarto mensaje de un cliente, sino una máquina
+goteando envíos durante semanas, y para eso siguen sobrando. Se cambian en
+`wrangler.jsonc` (el de ráfaga) y en `LIMITE`, de `lib/monthly-limit.ts` (el
+mensual); el mensual se aplica en caliente, el de ráfaga necesita desplegar.
+
+Si aun así se quedan cortos, la siguiente capa está fuera del código: una regla
 de **Rate Limiting del WAF** en el panel de Cloudflare, que permite ventanas más
 largas (por hora o por día) y actúa antes de que la petición llegue al Worker.
 
@@ -364,7 +486,7 @@ de lo horneado, así que el formulario funciona igual y no queda ninguna clave e
 el paquete. El `.env` sigue sirviendo para `npm run dev`.
 
 Verificado también que `wrangler deploy` no sube el contenido de `.env`: los
-únicos bindings del Worker son `IMAGES`, `CONTACTO_POR_IP`, `CONTACTO_MENSUAL` y
+únicos bindings del Worker son `CONTACTO_POR_IP`, `CONTACTO_MENSUAL` y
 `ASSETS`.
 
 ### Cabeceras
@@ -426,8 +548,18 @@ lib/
   projects.ts    proyectos
   contact.ts     tipos y opciones del formulario
   contact-action.ts  server action del formulario
+  rate-limit.ts · monthly-limit.ts  frenos del formulario
   seo.ts         metadata por página y JSON-LD
-public/images/   fotografías
+  images.ts      versión de las fotografías y ruta de la de compartir
+  image-widths.mjs   anchos y calidad de lo que se genera
+  image-loader.ts    de la fotografía al archivo que se descarga
+  image-caps.json    generado: hasta qué ancho llega cada fotografía
+scripts/
+  imagenes.mjs   genera los WebP al compilar; se lanza solo desde `dev` y `build`
+fotos-maestras/  las fotografías; ni en git ni publicadas (ver `.gitignore`)
+marca/logo.png   el logotipo; lo empaqueta Next por import estático
+public/images/   lo generado a partir de ellas, más `og/`
+public/_headers  caché de lo que Cloudflare sirve sin pasar por el Worker
 wrangler.jsonc   configuración del Worker de Cloudflare
 open-next.config.ts  adaptación del build de Next.js a Workers
 ```

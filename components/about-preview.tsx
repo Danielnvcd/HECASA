@@ -11,7 +11,7 @@ export function AboutPreview() {
     <div className="mt-16 grid gap-x-8 gap-y-12 md:mt-24 lg:grid-cols-12">
       <Reveal as="figure" className="lg:col-span-5">
         <Photo
-          src="/images/taller/proceso.jpg"
+          src="/images/taller/proceso"
           alt="Trabajo de taller en HECASA: pieza en proceso de fabricación"
           shape="portrait"
           sizes="(min-width: 1024px) 42vw, 100vw"

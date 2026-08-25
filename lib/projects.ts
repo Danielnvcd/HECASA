@@ -15,8 +15,10 @@
  *
  * Para publicar un proyecto basta con agregar un objeto a este arreglo: la
  * página `/proyectos/[slug]`, el sitemap y los enlaces internos se generan
- * solos. Las fotografías van en `public/images/proyectos/<slug>/`, recortadas
- * a la proporción que declare cada `shape`.
+ * solos. Las fotografías van en `fotos-maestras/proyectos/<slug>/`, recortadas
+ * a la proporción que declare cada `shape`, y se nombran aquí sin extensión:
+ * `src` no señala un archivo, señala la fotografía, y archivos hay siete por
+ * cada una. Ver `lib/image-loader.ts`.
  */
 
 /** Proporción del contenedor de cada fotografía. */
@@ -59,7 +61,7 @@ export const projects: Project[] = [
       { label: "Año", value: "2018" },
     ],
     cover: {
-      src: "/images/proyectos/cocina-integral-en-blanco/01.jpg",
+      src: "/images/proyectos/cocina-integral-en-blanco/01",
       alt: "Cocina integral blanca en escuadra con península y cubierta de piedra oscura",
       shape: "landscape",
     },
@@ -82,7 +84,7 @@ export const projects: Project[] = [
       { label: "Año", value: "2020" },
     ],
     cover: {
-      src: "/images/proyectos/vestidor-iluminado/01.jpg",
+      src: "/images/proyectos/vestidor-iluminado/01",
       alt: "Vestidor de madera con módulos abiertos y tiras de luz en los montantes",
       shape: "portrait",
     },
@@ -105,7 +107,7 @@ export const projects: Project[] = [
       { label: "Año", value: "2021" },
     ],
     cover: {
-      src: "/images/proyectos/librero-y-escritorio/01.jpg",
+      src: "/images/proyectos/librero-y-escritorio/01",
       alt: "Librero de nogal de muro completo con escritorio integrado y base metálica",
       shape: "landscape",
     },
@@ -128,13 +130,13 @@ export const projects: Project[] = [
       { label: "Año", value: "2022" },
     ],
     cover: {
-      src: "/images/proyectos/muro-de-tv-y-lambrin/01.jpg",
+      src: "/images/proyectos/muro-de-tv-y-lambrin/01",
       alt: "Muro de TV con lambrín de listones de madera, tablero de piedra y mueble bajo colgado",
       shape: "wide",
     },
     gallery: [
       {
-        src: "/images/proyectos/muro-de-tv-y-lambrin/02.jpg",
+        src: "/images/proyectos/muro-de-tv-y-lambrin/02",
         alt: "Barra de estudio frente a un lambrín de listones, con gabinetes altos y repisas",
         shape: "wide",
       },
@@ -157,7 +159,7 @@ export const projects: Project[] = [
       { label: "Año", value: "2019" },
     ],
     cover: {
-      src: "/images/proyectos/cocina-en-tono-cobre/01.jpg",
+      src: "/images/proyectos/cocina-en-tono-cobre/01",
       alt: "Cocina con frentes brillantes en tono cobre e isla con tarja doble",
       shape: "portrait",
     },
@@ -180,13 +182,13 @@ export const projects: Project[] = [
       { label: "Año", value: "2018" },
     ],
     cover: {
-      src: "/images/proyectos/closet-y-mueble-de-sala-en-nogal/01.jpg",
+      src: "/images/proyectos/closet-y-mueble-de-sala-en-nogal/01",
       alt: "Closet de piso a techo en nogal con puertas abatibles y cajonería central",
       shape: "landscape",
     },
     gallery: [
       {
-        src: "/images/proyectos/closet-y-mueble-de-sala-en-nogal/02.jpg",
+        src: "/images/proyectos/closet-y-mueble-de-sala-en-nogal/02",
         alt: "Mueble de muro para la sala con nichos abiertos, listones y panel para la pantalla",
         shape: "landscape",
       },
@@ -209,7 +211,7 @@ export const projects: Project[] = [
       { label: "Año", value: "2017" },
     ],
     cover: {
-      src: "/images/proyectos/cocina-lacada-en-rojo/01.jpg",
+      src: "/images/proyectos/cocina-lacada-en-rojo/01",
       alt: "Cocina integral con frentes lacados en rojo brillante y torre de horno y microondas",
       shape: "landscape",
     },
@@ -232,7 +234,7 @@ export const projects: Project[] = [
       { label: "Año", value: "2022" },
     ],
     cover: {
-      src: "/images/proyectos/recamara-juvenil/01.jpg",
+      src: "/images/proyectos/recamara-juvenil/01",
       alt: "Recámara juvenil con closet blanco de piso a techo, gabinetes altos y tocador con espejo iluminado",
       shape: "portrait",
     },
@@ -255,7 +257,7 @@ export const projects: Project[] = [
       { label: "Año", value: "2019" },
     ],
     cover: {
-      src: "/images/proyectos/recepcion-con-barra/01.jpg",
+      src: "/images/proyectos/recepcion-con-barra/01",
       alt: "Recepción con barra de piedra veteada y lambrín de listones de madera iluminado",
       shape: "landscape",
     },
@@ -278,13 +280,13 @@ export const projects: Project[] = [
       { label: "Año", value: "2023" },
     ],
     cover: {
-      src: "/images/proyectos/cocina-y-sala-en-departamento/01.jpg",
+      src: "/images/proyectos/cocina-y-sala-en-departamento/01",
       alt: "Cocina de departamento con frente continuo de madera clara de piso a techo e isla",
       shape: "wide",
     },
     gallery: [
       {
-        src: "/images/proyectos/cocina-y-sala-en-departamento/02.jpg",
+        src: "/images/proyectos/cocina-y-sala-en-departamento/02",
         alt: "Mueble bajo colgado en la sala, con tablero de listones de madera hasta el plafón",
         shape: "wide",
       },
@@ -307,18 +309,18 @@ export const projects: Project[] = [
       { label: "Año", value: "2019–2020" },
     ],
     cover: {
-      src: "/images/proyectos/muebles-de-lavabo/01.jpg",
+      src: "/images/proyectos/muebles-de-lavabo/01",
       alt: "Mueble de lavabo colgado con marco de madera y cajonería lacada en gris",
       shape: "portrait",
     },
     gallery: [
       {
-        src: "/images/proyectos/muebles-de-lavabo/02.jpg",
+        src: "/images/proyectos/muebles-de-lavabo/02",
         alt: "Mueble de lavabo doble con cubierta de madera y entrepaño abierto",
         shape: "landscape",
       },
       {
-        src: "/images/proyectos/muebles-de-lavabo/03.jpg",
+        src: "/images/proyectos/muebles-de-lavabo/03",
         alt: "Mueble de lavabo sencillo con cubierta de madera sobre cajones lacados",
         shape: "landscape",
       },
@@ -341,7 +343,7 @@ export const projects: Project[] = [
       { label: "Año", value: "2020" },
     ],
     cover: {
-      src: "/images/proyectos/celosia-de-varilla-y-madera/01.jpg",
+      src: "/images/proyectos/celosia-de-varilla-y-madera/01",
       alt: "Celosía de varilla de acero de doble altura con entrepaños de madera",
       shape: "landscape",
     },
@@ -364,7 +366,7 @@ export const projects: Project[] = [
       { label: "Año", value: "2021" },
     ],
     cover: {
-      src: "/images/proyectos/mueble-de-tv-en-departamento/01.jpg",
+      src: "/images/proyectos/mueble-de-tv-en-departamento/01",
       alt: "Mueble de TV con base de madera y módulos lacados en negro hasta el plafón",
       shape: "landscape",
     },
@@ -387,58 +389,58 @@ export const projects: Project[] = [
       { label: "Año", value: "2021" },
     ],
     cover: {
-      src: "/images/proyectos/platos-y-charolas-de-madera/01.jpg",
+      src: "/images/proyectos/platos-y-charolas-de-madera/01",
       alt: "Charola alargada de madera maciza labrada en una sola pieza",
       shape: "portrait",
     },
     gallery: [
       {
-        src: "/images/proyectos/platos-y-charolas-de-madera/02.jpg",
+        src: "/images/proyectos/platos-y-charolas-de-madera/02",
         alt: "Charola con forma de hoja en madera clara",
         shape: "wide",
       },
       {
-        src: "/images/proyectos/platos-y-charolas-de-madera/03.jpg",
+        src: "/images/proyectos/platos-y-charolas-de-madera/03",
         alt: "Plato ovalado de madera visto desde arriba",
         shape: "square",
       },
       {
-        src: "/images/proyectos/platos-y-charolas-de-madera/04.jpg",
+        src: "/images/proyectos/platos-y-charolas-de-madera/04",
         alt: "Plato de madera con la veta marcada, visto desde arriba",
         shape: "square",
       },
       {
-        src: "/images/proyectos/platos-y-charolas-de-madera/05.jpg",
+        src: "/images/proyectos/platos-y-charolas-de-madera/05",
         alt: "Tabla de servicio de madera oscura con asa calada",
         shape: "wide",
       },
       {
-        src: "/images/proyectos/platos-y-charolas-de-madera/06.jpg",
+        src: "/images/proyectos/platos-y-charolas-de-madera/06",
         alt: "Bowl hexagonal de madera con las caras facetadas",
         shape: "square",
       },
       {
-        src: "/images/proyectos/platos-y-charolas-de-madera/07.jpg",
+        src: "/images/proyectos/platos-y-charolas-de-madera/07",
         alt: "Plato hondo cuadrado de madera clara",
         shape: "square",
       },
       {
-        src: "/images/proyectos/platos-y-charolas-de-madera/08.jpg",
+        src: "/images/proyectos/platos-y-charolas-de-madera/08",
         alt: "Charola con forma de hoja con el interior en negro y la nervadura a la vista",
         shape: "wide",
       },
       {
-        src: "/images/proyectos/platos-y-charolas-de-madera/09.jpg",
+        src: "/images/proyectos/platos-y-charolas-de-madera/09",
         alt: "Florero de madera con tubo de ensayo",
         shape: "square",
       },
       {
-        src: "/images/proyectos/platos-y-charolas-de-madera/10.jpg",
+        src: "/images/proyectos/platos-y-charolas-de-madera/10",
         alt: "Candelero de madera labrado en una sola pieza",
         shape: "square",
       },
       {
-        src: "/images/proyectos/platos-y-charolas-de-madera/11.jpg",
+        src: "/images/proyectos/platos-y-charolas-de-madera/11",
         alt: "Charola ovalada de madera con el interior en negro brillante",
         shape: "wide",
       },

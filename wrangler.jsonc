@@ -7,34 +7,38 @@
   // las peticiones del propio Worker salgan a internet como las de un cliente.
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
 
-  // Las páginas ya vienen generadas y se sirven como archivos estáticos.
-  // El Worker solo entra para el Server Action del formulario y las imágenes.
+  // Las páginas ya vienen generadas y se sirven como archivos estáticos, y
+  // desde que las fotografías se compilan a WebP en `scripts/imagenes.mjs`
+  // ellas también. El Worker solo entra para el Server Action del formulario.
+  //
+  // Por eso ya no hay binding `images`: nadie optimiza nada en el borde, y el
+  // sitio no depende de que estén activadas las Transformaciones de Imagen en
+  // el panel de Cloudflare. Era ese trabajo, repetido por cada fotografía de
+  // cada visita, el que devolvía el error 1102 («Worker exceeded resource
+  // limits»).
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
 
-  // Optimización de imágenes de next/image en el borde. Requiere tener
-  // activadas las Transformaciones de Imagen en el panel de Cloudflare.
-  // Si no se activan, ver la nota del README para servirlas sin optimizar.
-  "images": {
-    "binding": "IMAGES"
-  },
-
-  // Freno de ráfaga: 3 envíos por IP cada 60 segundos.
+  // Freno de ráfaga: 10 envíos por IP cada 60 segundos.
   // El conteo lo lleva Cloudflare en el borde; no se almacena ninguna IP.
   // `namespace_id` es un identificador libre dentro de este Worker: cambiarlo
   // reinicia el contador. `period` solo admite 10 o 60, y por eso el límite
   // mensual de abajo no puede hacerse con este mismo mecanismo.
+  //
+  // Diez en un minuto no lo alcanza nadie escribiendo a mano —ni corrigiendo y
+  // reenviando varias veces—, y sigue cortando en seco a un script que dispare
+  // en bucle, que es lo único que este freno tiene que parar.
   "ratelimits": [
     {
       "name": "CONTACTO_POR_IP",
       "namespace_id": "1001",
-      "simple": { "limit": 3, "period": 60 }
+      "simple": { "limit": 10, "period": 60 }
     }
   ],
 
-  // Freno de fondo: 3 envíos por IP cada 30 días. Necesita recordar algo entre
+  // Freno de fondo: 20 envíos por IP cada 30 días. Necesita recordar algo entre
   // peticiones, así que va en KV y no en el limitador del borde.
   // La clave es un hash SHA-256 de la IP, nunca la IP en claro, y cada entrada
   // caduca sola a los 30 días. Ver `lib/monthly-limit.ts`.

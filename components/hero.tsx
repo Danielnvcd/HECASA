@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { cta } from "@/lib/site";
-import { foto, imageQuality } from "@/lib/images";
+import { foto } from "@/lib/images";
 
 /**
  * Portada. El panel negro continúa el header y la fotografía ocupa el resto
@@ -64,12 +64,17 @@ export function Hero() {
             precarga pesa un kilobyte en vez de sesenta. */}
         <div className="relative hidden w-full overflow-hidden bg-bone md:block md:aspect-[16/10] lg:col-span-7 lg:aspect-auto">
           <Image
-            src={foto("/images/hero/taller.jpg")}
+            /* La misma fotografía que encabeza el proyecto «Librero y
+               escritorio en nogal»: es esa pieza, y el `alt` lo dice. Estaba
+               duplicada en `fotos-maestras/hero/`, byte a byte, y de ahí salían
+               siete archivos más que no aportaban nada. Si algún día la portada
+               tiene que cambiar por su cuenta, se le pone maestro propio y se
+               cambia esta ruta. */
+            src={foto("/images/proyectos/librero-y-escritorio/01")}
             alt="Librero de nogal con escritorio integrado, fabricado por HECASA en Puebla"
             fill
             priority
             sizes="(min-width: 1024px) 58vw, (min-width: 768px) 100vw, 5vw"
-            quality={imageQuality}
             className="entra-imagen object-cover"
           />
         </div>

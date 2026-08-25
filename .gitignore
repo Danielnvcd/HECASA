@@ -23,6 +23,31 @@ tsconfig.tsbuildinfo
 .dev.vars
 cloudflare-env.d.ts
 .claude/
-# Fotografías tal como salen de la cámara. Pesan decenas de MB y no se
-# publican: de aquí salieron, recortadas, las de `public/images`.
+# Las fotografías, en sus dos formas, no se versionan.
+#
+# `fotos-originales/` es lo que salió de la cámara. `fotos-maestras/` son esas
+# mismas recortadas y en WebP, y es de donde `scripts/imagenes.mjs` saca, al
+# compilar, todo lo que se publica.
+#
+# Consecuencia de que `fotos-maestras/` esté aquí: **un clon del repositorio no
+# puede compilar el sitio.** Le faltan las fotografías y el script se detiene
+# diciéndolo. Compilar y publicar solo funciona en una máquina que las tenga.
+#
+# Y consecuencia de eso: estas dos carpetas son el único sitio donde viven las
+# fotografías. Conviene tener copia fuera de esta máquina, y cuidado con
+# `git clean -fdx`, que borra justamente lo que está en este archivo. Los JPEG
+# de los que salieron los maestros siguen en el historial de git, en los commits
+# anteriores a la conversión a WebP, así que de ahí se pueden recuperar.
 fotos-originales/
+fotos-maestras/
+
+# Todo lo que `scripts/imagenes.mjs` genera al compilar a partir de
+# `fotos-maestras/`: las variantes WebP de cada ancho y la imagen de 1200 × 630
+# para compartir. Se rehacen solas en cualquier clon, así que no se versionan.
+#
+# Lo que queda en git dentro de `public/images` es el único archivo que no sale
+# de ahí: `og/hecasa.jpg`. (`lib/image-caps.json` también lo escribe el script,
+# pero ese sí se versiona: lo importa `lib/image-loader.ts` y sin él no compila.)
+public/images/**/*.webp
+public/images/**/*-og.jpg
+.variantes-de-imagen.json

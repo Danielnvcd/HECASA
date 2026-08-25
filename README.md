@@ -128,18 +128,12 @@ Las fotografías viven en **`fotos-maestras/`**, no en `public/`. Son el maestro
 del que sale todo, y no se publica ninguna: lo que descarga el visitante lo
 genera `scripts/imagenes.mjs` al compilar y aparece en `public/images/`.
 
-**Esa carpeta no va en el repositorio** (`.gitignore`). Son 10 MB de fotografías
-que no tienen por qué viajar en cada clon. Lo que eso implica, y no es menor:
+**Esa carpeta sí va en el repositorio**, y tiene que seguir yendo: Cloudflare
+compila desde el clon en cada push, y sin las fotografías el build falla. Son
+40 archivos y 10.2 MB.
 
-- **Un clon del repositorio no puede compilar el sitio.** Le faltan las
-  fotografías y el script se detiene diciéndolo. Compilar y publicar solo
-  funciona en una máquina que tenga la carpeta.
-- **Las fotografías viven solo ahí.** Conviene tener copia fuera de esa máquina,
-  y cuidado con `git clean -fdx`: borra justamente lo que está en `.gitignore`,
-  y ahí están las dos carpetas de fotos. Los JPEG de los que salieron los
-  maestros siguen en el historial de git, en los commits anteriores a la
-  conversión a WebP, así que de ahí se recuperan:
-  `git show <commit>:public/images/hero/taller.jpg > taller.jpg`.
+Lo que no va son las de `fotos-originales/`, que son las mismas sin recortar y
+pesan 61 MB.
 
 | Carpeta                        | Contenido                        | Proporción     |
 | ------------------------------ | -------------------------------- | -------------- |
@@ -158,7 +152,7 @@ Y las tres carpetas de fotos, que es fácil confundirlas:
 | Carpeta            | Qué es                                      | ¿En git? | ¿Se publica? |
 | ------------------ | ------------------------------------------- | -------- | ------------ |
 | `fotos-originales/`| lo que salió de la cámara, sin recortar     | no       | no           |
-| `fotos-maestras/`  | recortadas y en WebP; la fuente de todo     | no       | no           |
+| `fotos-maestras/`  | recortadas y en WebP; la fuente de todo     | sí       | no           |
 | `public/images/`   | lo generado, más `og/hecasa.jpg`            | no (salvo esa) | sí |
 
 #### Cómo entra una fotografía nueva
@@ -208,7 +202,7 @@ JPEG de 1200 × 630 para compartir.
 
 ```
 fotos-maestras/proyectos/vestidor-iluminado/01.webp   ← maestro (960 px de ancho):
-                                                        ni se publica ni va en git
+                                                        en git, nunca se publica
 public/images/proyectos/vestidor-iluminado/01-384.webp  ← lo que descarga el visitante
 public/images/proyectos/vestidor-iluminado/01-640.webp
 public/images/proyectos/vestidor-iluminado/01-828.webp
@@ -363,8 +357,8 @@ están generadas al compilar y se sirven como archivos estáticos, y las
 fotografías también. El Worker solo entra para una cosa: el Server Action del
 formulario.
 
-Se publica desde una máquina que tenga `fotos-maestras/`, porque de ahí salen
-las fotografías al compilar y esa carpeta no va en el repositorio.
+Se publica haciendo push: Cloudflare compila desde el repositorio. Por eso
+`fotos-maestras/` va versionada — de ahí salen las fotografías al compilar.
 
 ### Primera vez
 
@@ -385,12 +379,43 @@ de publicar.
 
 ### Publicar
 
+**Con hacer push.** Cloudflare compila desde el repositorio y publica solo:
+
+```bash
+git add -A
+git commit -m "..."
+git push
+```
+
+Para que eso funcione, todo lo que el build necesita tiene que estar en el
+repositorio. Es la razón por la que `fotos-maestras/` **sí** se versiona: el
+clon que compila Cloudflare no tiene más fotografías que esas, y de ellas sale
+todo lo que se publica.
+
+`NEXT_PUBLIC_SITE_URL` se incrusta al compilar. Al contratar el dominio hay que
+ponerlo como variable de entorno del build, en **Settings → Variables and
+Secrets** del panel del Worker; si se pone como secreto de ejecución no sirve de
+nada y el sitio quedará con las URL canónicas mal. Mientras no esté, se usa
+`https://hecasapuebla.com`, el valor por defecto de `lib/site.ts`.
+
+#### Publicar a mano, sin push
+
+Sigue disponible, desde una máquina que tenga las fotografías:
+
 ```bash
 NEXT_PUBLIC_SITE_URL=https://hecasa.mx npm run cf:deploy
 ```
 
-`NEXT_PUBLIC_SITE_URL` se incrusta al compilar: si se pone después como secreto
-no sirve de nada, y el sitio quedará con las URL canónicas mal.
+Compila aquí y sube el resultado ya hecho. Útil para probar algo sin dejarlo en
+el historial, pero el camino normal es el push.
+
+#### Si un build de Cloudflare falla
+
+Lo primero que hay que mirar es si el commit se fue completo. `git mv` y
+`git rm` dejan cambios preparados por su cuenta, así que un `git commit` a secas
+puede llevarse solo esos y dejar fuera el código que los acompaña —el
+repositorio queda con un archivo movido y el `import` viejo, y el build no
+resuelve el módulo—. `git add -A` antes de commitear lo evita.
 
 ### Secretos del formulario
 
@@ -556,7 +581,7 @@ lib/
   image-caps.json    generado: hasta qué ancho llega cada fotografía
 scripts/
   imagenes.mjs   genera los WebP al compilar; se lanza solo desde `dev` y `build`
-fotos-maestras/  las fotografías; ni en git ni publicadas (ver `.gitignore`)
+fotos-maestras/  las fotografías: en git, nunca publicadas
 marca/logo.png   el logotipo; lo empaqueta Next por import estático
 public/images/   lo generado a partir de ellas, más `og/`
 public/_headers  caché de lo que Cloudflare sirve sin pasar por el Worker

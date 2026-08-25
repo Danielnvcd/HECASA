@@ -15,8 +15,8 @@
  *
  * De dónde a dónde:
  *
- *     fotos-maestras/hero/taller.webp     el maestro, que no se publica nunca
- *                                         ni se versiona (ver `.gitignore`)
+ *     fotos-maestras/hero/taller.webp     el maestro, versionado en git,
+ *                                         que no se publica nunca
  *     public/images/hero/taller-384.webp  lo que se descarga, uno por cada
  *     public/images/hero/taller-828.webp  ancho de `lib/image-widths.mjs`
  *     …
@@ -46,10 +46,10 @@ import {
 } from "../lib/image-widths.mjs";
 
 /**
- * Los maestros. Ni se publican ni se versionan: `.gitignore` los deja fuera,
- * así que solo están en la máquina de quien tiene las fotografías. Un clon del
- * repositorio no puede compilar el sitio, y `exigirMaestros` lo dice claro en
- * vez de dejar un build a medias con las imágenes rotas.
+ * Los maestros. Van en git y no se publican nunca: Cloudflare compila desde el
+ * repositorio en cada push, así que el clon tiene que traerlos. Si faltan,
+ * `exigirMaestros` lo dice claro en vez de dejar un build a medias con todas
+ * las imágenes rotas.
  */
 const ORIGEN = path.join(process.cwd(), "fotos-maestras");
 
@@ -175,13 +175,11 @@ async function exigirMaestros() {
       "",
       "[imágenes] No hay fotografías en `fotos-maestras/`.",
       "",
-      "Esa carpeta no va en git —está en `.gitignore`— porque son 10 MB de",
-      "fotografías que no tienen por qué viajar en el repositorio. De ella sale",
-      "todo lo que se publica, así que sin ella no se puede compilar el sitio.",
+      "De ella sale todo lo que se publica, así que sin ella no hay sitio.",
       "",
-      "Hay que copiarla de la máquina donde estén las fotografías. Los JPEG de",
-      "los que salieron siguen en el historial de git, en los commits anteriores",
-      "a la conversión a WebP.",
+      "Esa carpeta SÍ va en el repositorio. Si falta, lo más probable es que",
+      "alguien la haya metido en `.gitignore`: hay que sacarla de ahí y",
+      "commitearla, o el build fallará en cada push.",
       "",
     ].join("\n"),
   );

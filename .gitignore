@@ -23,23 +23,13 @@ tsconfig.tsbuildinfo
 .dev.vars
 cloudflare-env.d.ts
 .claude/
-# Las fotografías, en sus dos formas, no se versionan.
+# Fotografías tal como salen de la cámara. Pesan decenas de MB y no se
+# versionan: de aquí salieron, recortadas y en WebP, las de `fotos-maestras/`.
 #
-# `fotos-originales/` es lo que salió de la cámara. `fotos-maestras/` son esas
-# mismas recortadas y en WebP, y es de donde `scripts/imagenes.mjs` saca, al
-# compilar, todo lo que se publica.
-#
-# Consecuencia de que `fotos-maestras/` esté aquí: **un clon del repositorio no
-# puede compilar el sitio.** Le faltan las fotografías y el script se detiene
-# diciéndolo. Compilar y publicar solo funciona en una máquina que las tenga.
-#
-# Y consecuencia de eso: estas dos carpetas son el único sitio donde viven las
-# fotografías. Conviene tener copia fuera de esta máquina, y cuidado con
-# `git clean -fdx`, que borra justamente lo que está en este archivo. Los JPEG
-# de los que salieron los maestros siguen en el historial de git, en los commits
-# anteriores a la conversión a WebP, así que de ahí se pueden recuperar.
+# `fotos-maestras/` NO va aquí, y no debe volver a ponerse: Cloudflare compila
+# desde el repositorio en cada push, y de esa carpeta saca `scripts/imagenes.mjs`
+# todo lo que se publica. Si el clon no la trae, el build falla siempre.
 fotos-originales/
-fotos-maestras/
 
 # Todo lo que `scripts/imagenes.mjs` genera al compilar a partir de
 # `fotos-maestras/`: las variantes WebP de cada ancho y la imagen de 1200 × 630

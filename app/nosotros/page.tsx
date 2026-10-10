@@ -14,8 +14,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /**
- * Los datos que HECASA aún no ha confirmado quedan como marcadores entre
- * corchetes. No se inventan años de experiencia, clientes ni reconocimientos.
+ * Los datos que HECASA aún no ha confirmado no se inventan —años de
+ * experiencia, clientes, reconocimientos— ni se muestran como marcador.
  *
  * La página va sin fotografía a propósito. Las tres que llevaba —interior del
  * taller, una pieza en proceso y herramienta sobre el banco— eran marcadores
@@ -27,7 +27,8 @@ const principios = [
   {
     step: "01",
     title: "Materiales",
-    body: "Elegimos la madera, el tablero, el perfil y el herraje según el uso que va a tener la pieza y las condiciones del lugar: humedad si va dentro, intemperie si va fuera. [MATERIALES QUE TRABAJAMOS]",
+    body: "Elegimos la madera, el tablero, el perfil y el herraje según el uso que va a tener la pieza y las condiciones del lugar: humedad si va dentro, intemperie si va fuera.",
+    // Falta, al final de este texto, la lista de materiales que trabajamos.
   },
   {
     step: "02",

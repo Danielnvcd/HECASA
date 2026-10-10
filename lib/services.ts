@@ -5,7 +5,14 @@ export type Service = {
   summary: string;
   /** Párrafo para la página /servicios. */
   body: string;
-  image: {
+  /**
+   * Opcional: un servicio sin fotografía real va sin ella, en vez de con un
+   * recuadro gris. `/servicios` lo pinta como bloque de texto y el panel de la
+   * portada conserva la última foto mostrada. Cuando llegue la fotografía,
+   * basta con dejar el maestro en `fotos-maestras/servicios/<slug>.webp`,
+   * correr `npm run imagenes` y volver a declarar `image` aquí.
+   */
+  image?: {
     src: string;
     alt: string;
   };
@@ -87,23 +94,23 @@ export const services: Service[] = [
     title: "Herrería y estructuras metálicas",
     summary: "Estructura, escaleras y entrepisos calculados para carga real.",
     body: "Escaleras, entrepisos, marquesinas y estructura metálica a medida. Fabricamos y soldamos en taller, y llevamos la pieza al sitio para montarla con el menor trabajo posible en obra.",
-    // FOTOGRAFÍA PENDIENTE: no hay ninguna de estructura metálica todavía, así
-    // que esta sigue siendo un marcador gris.
-    image: {
-      src: "/images/servicios/herreria-y-estructuras",
-      alt: "Estructura metálica fabricada y soldada en el taller de HECASA",
-    },
+    // Sin fotografía todavía: no hay ninguna de estructura metálica. Cuando
+    // exista, va en `fotos-maestras/servicios/herreria-y-estructuras.webp` y
+    // aquí se declara:
+    //   image: {
+    //     src: "/images/servicios/herreria-y-estructuras",
+    //     alt: "<qué se ve en la foto>",
+    //   },
   },
   {
     slug: "puertas-portones-y-barandales",
     title: "Puertas, portones y barandales",
     summary: "Herrería de acceso y protección, con el herraje resuelto.",
     body: "Portones abatibles y corredizos, puertas, rejas, barandales y protecciones. El diseño parte del claro a cubrir, del peso de la hoja y del acabado que va a resistir la intemperie.",
-    // FOTOGRAFÍA PENDIENTE: tampoco hay ninguna de portones ni barandales.
-    image: {
-      src: "/images/servicios/puertas-portones-y-barandales",
-      alt: "Portón de herrería con barandal fabricado a medida",
-    },
+    // Sin fotografía todavía: tampoco hay ninguna de portones ni barandales.
+    // Cuando exista, va en
+    // `fotos-maestras/servicios/puertas-portones-y-barandales.webp` y aquí se
+    // declara `image` igual que en el resto.
   },
   {
     slug: "proyectos-especiales",

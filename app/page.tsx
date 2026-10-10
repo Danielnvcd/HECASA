@@ -1,6 +1,5 @@
 import { AboutPreview } from "@/components/about-preview";
 import { ContactSection } from "@/components/contact-section";
-import { DetailBand } from "@/components/detail-band";
 import { Hero } from "@/components/hero";
 import { ProcessSteps } from "@/components/process-steps";
 import { ProjectsGallery } from "@/components/projects-gallery";
@@ -56,8 +55,6 @@ export default function HomePage() {
         />
         <ProcessSteps />
       </Section>
-
-      <DetailBand />
 
       <ContactSection />
     </>

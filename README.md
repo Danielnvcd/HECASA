@@ -30,8 +30,10 @@ npm run cf:deploy     # compila y publica en Cloudflare
 ## Lo que falta para publicar
 
 El sitio está terminado a nivel de diseño, estructura y código. Lo pendiente es
-información que solo HECASA puede dar. Todo lo que aún no existe está escrito
-entre corchetes y se ve a simple vista en la página.
+información que solo HECASA puede dar. Lo que aún no existe sigue escrito entre
+corchetes en el código, pero **ya no se ve en la página**: cada lugar lo oculta
+o lo deja señalado con un comentario, y el dato aparece solo en cuanto se
+escribe el real.
 
 ### 1. Datos de contacto — `lib/site.ts`
 
@@ -57,12 +59,12 @@ el marcado: el sitio nunca publica un teléfono o una dirección que no existan.
 
 ### 2. Textos pendientes
 
-| Marcador                   | Dónde                                        |
-| -------------------------- | -------------------------------------------- |
-| `[HISTORIA DE HECASA]`     | `components/about-preview.tsx`, `app/nosotros/page.tsx` |
-| `[AÑOS DE EXPERIENCIA]`    | `app/nosotros/page.tsx`                      |
-| `[MATERIALES QUE TRABAJAMOS]` | `app/nosotros/page.tsx`                   |
-| `[MATERIALES]` `[ACABADO]` `[HERRAJES]` `[TIEMPO]` | ficha de cada proyecto en `lib/projects.ts` |
+| Falta                                  | Dónde va                                     | Cómo se activa |
+| -------------------------------------- | -------------------------------------------- | -------------- |
+| `[MATERIALES]` `[ACABADO]` `[HERRAJES]` `[TIEMPO]`… | ficha de cada proyecto en `lib/projects.ts` | sustituir el `value`; la ficha filtra con `isPlaceholder()` y la fila aparece sola |
+| materiales que trabajamos              | `app/nosotros/page.tsx`, al final del texto de «Materiales» | escribirlo; un comentario marca el sitio |
+| materiales y herrajes de closet        | `app/servicios/closets-y-vestidores/page.tsx`, bloque «El mueble» | añadir el párrafo donde dice el comentario |
+| rango de precio y tiempo de entrega    | el mismo bloque, después del anterior        | ídem |
 
 No se inventaron años de experiencia, número de clientes, certificaciones,
 premios ni empresas clientes.
@@ -118,11 +120,29 @@ La fecha de última actualización es la constante `actualizado` en
 
 ### 5. Fotografías
 
-Casi todas las fotografías del sitio son reales. Siguen siendo provisionales
-—gris neutro con la ruta impresa encima— las dos de herrería
-(`servicios/herreria-y-estructuras.webp` y
-`servicios/puertas-portones-y-barandales.webp`) y `taller/proceso.webp`, porque
-de eso todavía no hay ninguna fotografía.
+Todas las fotografías del sitio son reales: ya no hay fotos de relleno. Donde
+no hay fotografía, no se pone nada:
+
+- **Herrería y estructuras metálicas** y **Puertas, portones y barandales** van
+  sin `image` en `lib/services.ts`. En `/servicios` salen como bloque de texto
+  a dos columnas, y en la lista de la portada el panel conserva la última
+  fotografía mostrada.
+- **La sección «Nosotros» de la portada** (`components/about-preview.tsx`) va
+  solo con texto.
+
+Cuando lleguen esas fotografías:
+
+1. Dejar el maestro (vertical 4:5) en
+   `fotos-maestras/servicios/herreria-y-estructuras.webp`,
+   `fotos-maestras/servicios/puertas-portones-y-barandales.webp` o
+   `fotos-maestras/taller/proceso.webp`.
+2. Para un servicio, volver a declarar `image: { src, alt }` en su entrada de
+   `lib/services.ts` (la ruta va sin extensión, p. ej.
+   `/images/servicios/herreria-y-estructuras`). Con eso vuelve solo a la
+   composición con foto en `/servicios` y en la portada.
+3. Para el taller, devolver el `<Photo src="/images/taller/proceso" …>` a
+   `components/about-preview.tsx`; el comentario de ese archivo dice cómo.
+4. Seguir los pasos de «Cómo entra una fotografía nueva», más abajo.
 
 Las fotografías viven en **`fotos-maestras/`**, no en `public/`. Son el maestro
 del que sale todo, y no se publica ninguna: lo que descarga el visitante lo
@@ -130,7 +150,7 @@ genera `scripts/imagenes.mjs` al compilar y aparece en `public/images/`.
 
 **Esa carpeta sí va en el repositorio**, y tiene que seguir yendo: Cloudflare
 compila desde el clon en cada push, y sin las fotografías el build falla. Son
-40 archivos y 10.2 MB.
+37 archivos y 10.1 MB.
 
 Lo que no va son las de `fotos-originales/`, que son las mismas sin recortar y
 pesan 61 MB.
@@ -139,7 +159,7 @@ pesan 61 MB.
 | ------------------------------ | -------------------------------- | -------------- |
 | `fotos-maestras/servicios/`    | una por servicio                 | vertical 4:5   |
 | `fotos-maestras/proyectos/…/`  | portada (`01`) y galería de cada proyecto | según `lib/projects.ts` |
-| `fotos-maestras/taller/`       | pieza en proceso, en la portada  | vertical 4:5   |
+| `fotos-maestras/taller/`       | pieza en proceso, en la portada (aún no existe) | vertical 4:5   |
 | `public/images/og/`            | imagen general para redes sociales | 1200 × 630   |
 
 No hay carpeta `hero/`: la fotografía de la portada es la misma que encabeza el
@@ -339,6 +359,11 @@ estructurados y su línea en el sitemap.
   gallery: [{ src: "…/02.jpg", alt: "…", shape: "portrait" }],
 }
 ```
+
+`category` tiene que coincidir con el título de un servicio de `lib/services.ts`
+(«Carpintería residencial» → `carpinteria-residencial`): de ahí sale la fila
+«Servicio» de la ficha, que enlaza a ese servicio. Si no coincide, la fila no
+aparece. Un `value` entre corchetes en `details` no se muestra.
 
 `shape` acepta `portrait` (4:5), `landscape` (3:2), `wide` (16:9) y `square`.
 La galería alterna anchos y desfases por posición, así que la composición sigue
@@ -564,7 +589,7 @@ app/
   globals.css           sistema visual completo
 components/
   site-header · site-footer · hero · services-list · projects-gallery
-  project-figure · about-preview · process-steps · detail-band
+  project-figure · about-preview · process-steps
   contact-section · contact-form · cta-band · page-intro · logo · contact-value
   ui/  section-header · photo · arrow-link · reveal · json-ld
 lib/

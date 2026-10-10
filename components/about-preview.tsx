@@ -1,24 +1,22 @@
 import { ArrowLink } from "@/components/ui/arrow-link";
-import { Photo } from "@/components/ui/photo";
 import { Reveal } from "@/components/ui/reveal";
 
 /**
  * Presentación breve del taller. El texto largo vive en /nosotros.
- * Los datos que aún no existen quedan como marcadores visibles a propósito.
+ *
+ * Va sin fotografía: la que tenía —una pieza en proceso en el taller— era un
+ * recuadro gris. El texto se alinea con la columna del título, como el bloque
+ * «El oficio» de /nosotros. Cuando exista la foto del taller, va en
+ * `fotos-maestras/taller/proceso.webp` y vuelve aquí como `<Photo
+ * src="/images/taller/proceso" shape="portrait" />` en una columna de cinco,
+ * con el texto en las seis de la derecha.
  */
 export function AboutPreview() {
   return (
-    <div className="mt-16 grid gap-x-8 gap-y-12 md:mt-24 lg:grid-cols-12">
-      <Reveal as="figure" className="lg:col-span-5">
-        <Photo
-          src="/images/taller/proceso"
-          alt="Trabajo de taller en HECASA: pieza en proceso de fabricación"
-          shape="portrait"
-          sizes="(min-width: 1024px) 42vw, 100vw"
-        />
-      </Reveal>
-
-      <div className="lg:col-span-6 lg:col-start-7 lg:pt-8">
+    <div className="mt-12 grid gap-x-8 md:mt-16 md:grid-cols-12">
+      {/* `lg:col-span-7` reescribe `grid-column` entero, así que el inicio
+          se repite en `lg`: sin él, el bloque vuelve a la primera columna. */}
+      <Reveal className="md:col-span-8 md:col-start-4 lg:col-span-7 lg:col-start-4">
         <p className="type-lead max-w-xl">
           HECASA es un taller de herrería y carpintería en Puebla. Trabajamos por
           encargo: medimos el espacio, definimos el material y fabricamos la
@@ -40,7 +38,7 @@ export function AboutPreview() {
         <div className="mt-12">
           <ArrowLink href="/nosotros">Conocer el taller</ArrowLink>
         </div>
-      </div>
+      </Reveal>
     </div>
   );
 }

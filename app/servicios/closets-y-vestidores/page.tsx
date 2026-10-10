@@ -21,9 +21,9 @@ import { siteUrl } from "@/lib/site";
  * persigue «closets a medida en Puebla» y sus variantes.
  *
  * Los datos que HECASA aún no ha confirmado —materiales concretos, rango de
- * precio y plazo— quedan como marcadores entre corchetes, igual que en el
- * resto del sitio. No se inventan, y hasta que no estén, la página no compite
- * de verdad: es justo lo que la gente pregunta antes de decidir.
+ * precio y plazo— no se inventan ni se muestran como marcador: su lugar está
+ * señalado en el texto de «El mueble». Hasta que no estén, la página no
+ * compite de verdad: es justo lo que la gente pregunta antes de decidir.
  */
 
 export const metadata: Metadata = pageMetadata({
@@ -115,12 +115,10 @@ export default function ClosetsPage() {
               cuando sí, o vestidor abierto sin puertas cuando el cuarto lo
               permite.
             </p>
-            <p className="type-body mt-6 text-graphite">
-              [MATERIALES Y HERRAJES DE CLOSET]
-            </p>
-            <p className="type-body mt-6 text-graphite">
-              [RANGO DE PRECIO Y TIEMPO DE ENTREGA]
-            </p>
+            {/* Faltan dos párrafos, que van aquí, en este orden, cuando
+                HECASA los confirme: los materiales y herrajes de closet con
+                los que trabaja, y el rango de precio y el tiempo de entrega.
+                Es lo que la gente pregunta antes de decidir. */}
           </div>
         </div>
       </section>

@@ -30,6 +30,43 @@ export default function ServiciosPage() {
 
       <div className="wrap pb-24 md:pb-32">
         {services.map((service, index) => {
+          const number = String(index + 1).padStart(2, "0");
+          // Los servicios sin fotografía real —herrería y portones, por ahora—
+          // van como bloque de texto a dos columnas, sin hueco donde iría la
+          // imagen. En cuanto `image` se declare en `lib/services.ts`, el
+          // servicio vuelve solo a la composición con foto.
+          if (!service.image) {
+            return (
+              <Reveal
+                as="article"
+                key={service.slug}
+                className="border-t border-rule py-12 md:py-20"
+              >
+                <div
+                  id={service.slug}
+                  className="grid scroll-mt-28 gap-x-8 gap-y-6 md:grid-cols-12"
+                >
+                  <div className="md:col-span-6">
+                    <p className="type-label text-graphite">{number}</p>
+                    <h2 className="type-h2 mt-6">{service.title}</h2>
+                  </div>
+                  <div className="md:col-span-5 md:col-start-8 md:pt-12">
+                    <p className="type-body max-w-md text-graphite">
+                      {service.body}
+                    </p>
+                    {service.page ? (
+                      <div className="mt-8">
+                        <ArrowLink href={serviceHref(service)}>
+                          Ver {service.title.toLowerCase()}
+                        </ArrowLink>
+                      </div>
+                    ) : null}
+                  </div>
+                </div>
+              </Reveal>
+            );
+          }
+
           const imageLeft = index % 2 === 1;
           return (
             <Reveal
@@ -48,9 +85,7 @@ export default function ServiciosPage() {
                       : "md:col-span-6 md:col-start-1"
                   }`}
                 >
-                  <p className="type-label text-graphite">
-                    {String(index + 1).padStart(2, "0")}
-                  </p>
+                  <p className="type-label text-graphite">{number}</p>
                   <h2 className="type-h2 mt-6">{service.title}</h2>
                   <p className="type-body mt-6 max-w-md text-graphite">
                     {service.body}

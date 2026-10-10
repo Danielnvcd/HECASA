@@ -22,6 +22,9 @@ export function ServicesList() {
   const [pedidas, setPedidas] = useState<number[]>([0]);
 
   const señalar = (index: number) => {
+    // Un servicio sin fotografía no cambia el panel: se queda la última que
+    // se mostró, en vez de fundirse a un recuadro vacío.
+    if (!services[index].image) return;
     setActive(index);
     setPedidas((previas) =>
       previas.includes(index) ? previas : [...previas, index],
@@ -66,7 +69,7 @@ export function ServicesList() {
       >
         <div className="sticky top-32 aspect-[4/5] w-full overflow-hidden bg-bone">
           {services.map((service, index) =>
-            pedidas.includes(index) ? (
+            service.image && pedidas.includes(index) ? (
               <Image
                 key={service.slug}
                 src={foto(service.image.src)}

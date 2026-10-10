@@ -8,9 +8,21 @@ import { Reveal } from "@/components/ui/reveal";
 import { fotoParaCompartir } from "@/lib/images";
 import { getAdjacentProject, getProject, projects } from "@/lib/projects";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
-import { siteUrl } from "@/lib/site";
+import { serviceHref, services } from "@/lib/services";
+import { isPlaceholder, siteUrl } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
+
+/** «Carpintería residencial» → «carpinteria-residencial», el slug del servicio. */
+function slugify(text: string) {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -37,6 +49,12 @@ export default async function ProyectoPage({ params }: Params) {
   if (!project) notFound();
 
   const next = getAdjacentProject(project.slug);
+  const service = services.find((s) => s.slug === slugify(project.category));
+  // Los datos que siguen entre corchetes no se muestran; aparecen solos en
+  // cuanto se sustituyen por el real en `lib/projects.ts`.
+  const details = project.details.filter(
+    (detail) => !isPlaceholder(detail.value),
+  );
   const vertical =
     project.cover.shape === "portrait" || project.cover.shape === "square";
 
@@ -88,7 +106,22 @@ export default async function ProyectoPage({ params }: Params) {
           </div>
 
           <dl className="border-t border-rule md:col-span-4 md:col-start-9">
-            {project.details.map((detail) => (
+            {/* Enlace al servicio del proyecto: une la ficha con la página
+                que compite por esa búsqueda. */}
+            {service ? (
+              <div className="flex items-baseline justify-between gap-6 border-b border-rule py-4">
+                <dt className="type-label text-graphite">Servicio</dt>
+                <dd className="type-body text-right">
+                  <Link
+                    href={serviceHref(service)}
+                    className="underline decoration-rule-strong decoration-1 underline-offset-[6px] transition-colors hover:decoration-ink"
+                  >
+                    {service.title}
+                  </Link>
+                </dd>
+              </div>
+            ) : null}
+            {details.map((detail) => (
               <div
                 key={detail.label}
                 className="flex items-baseline justify-between gap-6 border-b border-rule py-4"

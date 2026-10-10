@@ -7,7 +7,23 @@ import { ServicesList } from "@/components/services-list";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
-import { projects } from "@/lib/projects";
+import { getProject, type Project } from "@/lib/projects";
+
+/**
+ * Los cuatro proyectos de la portada, elegidos y no los primeros de la lista.
+ * El librero se queda fuera porque ya es la foto principal, y entra la celosía,
+ * la única pieza con metal. El orden de `lib/projects.ts` no se toca: de él
+ * depende el ritmo de /proyectos. La celosía es 3:2 y cae en la tercera
+ * posición de la galería, que es horizontal.
+ */
+const destacados = [
+  "cocina-integral-en-blanco",
+  "vestidor-iluminado",
+  "celosia-de-varilla-y-madera",
+  "muro-de-tv-y-lambrin",
+]
+  .map(getProject)
+  .filter((project): project is Project => Boolean(project));
 
 export default function HomePage() {
   return (
@@ -35,7 +51,7 @@ export default function HomePage() {
           lead="Una selección de trabajos realizados por HECASA."
         />
         <div className="mt-16 md:mt-24">
-          <ProjectsGallery projects={projects.slice(0, 4)} />
+          <ProjectsGallery projects={destacados} />
         </div>
         <div className="mt-20 md:mt-28">
           <ArrowLink href="/proyectos">Ver todos los proyectos</ArrowLink>

@@ -47,8 +47,10 @@ export function ProjectFigure({
               <span className="type-h3 block group-hover:underline group-hover:decoration-1 group-hover:underline-offset-[6px]">
                 {project.title}
               </span>
+              {/* El tipo de trabajo dice más que la ubicación, que es casi
+                  siempre la misma. La ficha del proyecto la sigue mostrando. */}
               <span className="type-label mt-3 block text-graphite">
-                {project.location}
+                {project.category}
               </span>
             </span>
             <span

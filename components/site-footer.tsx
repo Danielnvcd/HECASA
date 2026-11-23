@@ -55,7 +55,7 @@ export function SiteFooter() {
           </div>
 
           {/* Ubicación del taller. Es la única petición a un servidor externo
-              del sitio, y no se hace hasta que alguien pide ver el mapa. */}
+              del sitio; el mapa se carga en diferido al acercarse al pie. */}
           <div className="col-span-2 md:col-span-6 lg:col-span-3">
             <h2 id="ubicacion" className="type-label text-silver">
               Ubicación

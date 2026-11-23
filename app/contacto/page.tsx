@@ -7,9 +7,9 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contacto · Solicitar cotización",
+  title: "Cotización sin costo de carpintería y herrería",
   description:
-    "Solicita una cotización de herrería o carpintería a medida en Puebla: muebles, cocinas, closets, portones y barandales. Cuéntanos qué necesitas.",
+    "Pide tu cotización sin costo en Puebla: closets, cocinas, muebles a medida, portones y estructuras de acero. Cuéntanos qué necesitas y te respondemos.",
   path: "/contacto",
 });
 

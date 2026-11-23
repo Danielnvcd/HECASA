@@ -41,7 +41,7 @@ export function Logo({
     <Image
       src={logo}
       alt={alt}
-      priority={priority}
+      preload={priority}
       // 13 KB con transparencia, dibujado a menos de 150 px: no hay nada que
       // recortar. `unoptimized` lo deja fuera del `loader` —y del `srcset` de
       // seis anchos que produciría— y lo sirve tal como lo empaquetó Next, con

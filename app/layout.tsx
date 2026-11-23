@@ -15,7 +15,9 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
-  alternates: { canonical: "/" },
+  // Sin `alternates.canonical` aquí: se heredaba a toda página que no
+  // declarara el suyo (la 404, por ejemplo) y la apuntaba a la portada. Cada
+  // página lo declara con `pageMetadata`, la portada incluida.
   openGraph: {
     type: "website",
     locale: "es_MX",

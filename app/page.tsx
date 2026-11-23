@@ -8,6 +8,19 @@ import { ArrowLink } from "@/components/ui/arrow-link";
 import { Section } from "@/components/ui/section";
 import { SectionHeader } from "@/components/ui/section-header";
 import { getProject, type Project } from "@/lib/projects";
+import { pageMetadata } from "@/lib/seo";
+
+/**
+ * Las palabras van antes que la marca: los 7 clics del sitio son búsquedas de
+ * «hecasa», que encuentran la portada igual, mientras que «carpintería» y
+ * «herrería en Puebla» solo la encuentran si el título lo dice primero.
+ */
+export const metadata = pageMetadata({
+  title: "Carpintería y herrería a medida en Puebla | HECASA",
+  description:
+    "Carpintería y herrería a medida en Puebla: closets, cocinas, muebles y estructuras de acero. Medimos, fabricamos e instalamos. Cotización sin costo.",
+  path: "/",
+});
 
 /**
  * Los cuatro proyectos de la portada, elegidos y no los primeros de la lista.

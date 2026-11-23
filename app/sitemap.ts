@@ -12,11 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/proyectos`, priority: 0.8, changeFrequency: "monthly" },
     { url: `${siteUrl}/nosotros`, priority: 0.6, changeFrequency: "yearly" },
     { url: `${siteUrl}/contacto`, priority: 0.7, changeFrequency: "yearly" },
-    {
-      url: `${siteUrl}/aviso-de-privacidad`,
-      priority: 0.2,
-      changeFrequency: "yearly",
-    },
+    // Sin `/aviso-de-privacidad`: lleva `noindex`, y un sitemap solo debe
+    // listar lo que se quiere en el índice.
   ];
 
   // Páginas propias de servicio. Se añaden solas conforme se van escribiendo:

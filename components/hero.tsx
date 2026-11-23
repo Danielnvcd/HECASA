@@ -54,7 +54,7 @@ export function Hero() {
             primera pantalla: es la que decide el LCP. Iba en diferido y sin
             precargar, así que el navegador no empezaba a pedirla hasta haber
             leído el HTML entero y comprobado que estaba en pantalla —tarde—.
-            Con `priority` se precarga desde la cabecera.
+            Con `preload` (antes `priority`, obsoleto en Next 16) se precarga desde la cabecera.
 
             En el teléfono también se ve, así que `sizes` declara su ancho
             real en todos los tramos: el 5vw que antes abarataba la precarga
@@ -70,7 +70,7 @@ export function Hero() {
             src={foto("/images/proyectos/librero-y-escritorio/01")}
             alt="Librero de nogal con escritorio integrado, fabricado por HECASA en Puebla"
             fill
-            priority
+            preload
             sizes="(min-width: 1024px) 58vw, (min-width: 768px) 100vw, 100vw"
             className="entra-imagen object-cover"
           />

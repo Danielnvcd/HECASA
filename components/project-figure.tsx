@@ -38,7 +38,7 @@ export function ProjectFigure({
               alt={project.cover.alt}
               fill
               sizes={sizes}
-              priority={priority}
+              preload={priority}
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
           </div>

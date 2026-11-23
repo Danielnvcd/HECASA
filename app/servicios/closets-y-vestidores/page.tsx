@@ -28,8 +28,10 @@ import { siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Closets y vestidores a medida en Puebla",
+  // 150 caracteres: la anterior pasaba de 180 y Google la cortaba antes de
+  // llegar a la instalación, que es lo que separa a un taller de una tienda.
   description:
-    "Fabricamos closets y vestidores a medida en Puebla: colgado, cajonería, entrepaños y zapateras según lo que guardas. Puertas corredizas o abatibles. Medimos, fabricamos e instalamos.",
+    "Closets y vestidores a medida en Puebla, de piso a techo y sin módulos de catálogo. Medimos en sitio, fabricamos e instalamos. Cotización sin costo.",
   path: "/servicios/closets-y-vestidores",
   image: fotoParaCompartir("/images/servicios/closets-y-vestidores-ancha"),
 });
@@ -73,7 +75,7 @@ export default function ClosetsPage() {
       <PageIntro
         label="Servicios"
         title="Closets y vestidores a medida en Puebla"
-        lead="Diseñamos, fabricamos e instalamos el mueble para las medidas exactas de tu espacio. Sin módulos de catálogo."
+        lead="Diseñamos, fabricamos e instalamos tu closet o vestidor para las medidas exactas de tu espacio, en Puebla y su zona metropolitana. Sin módulos de catálogo."
       />
 
       <div className="wrap pb-24 md:pb-32">
@@ -87,11 +89,18 @@ export default function ClosetsPage() {
         />
       </div>
 
-      <section className="wrap pb-24 md:pb-32">
+      {/* Antes este bloque era texto corrido bajo una etiqueta `<p>`: la
+          página tenía H1 y luego saltaba a «Closets que hemos hecho». Ahora
+          cada tema —qué es, interior, puertas— es un encabezado propio, que es
+          como Google y los asistentes entienden de qué trata cada parte. */}
+      <section aria-labelledby="el-mueble" className="wrap pb-24 md:pb-32">
         <div className="grid gap-x-8 gap-y-10 md:grid-cols-12">
           <p className="type-label text-graphite md:col-span-3">El mueble</p>
           <div className="md:col-span-8 lg:col-span-7">
-            <p className="type-lead">
+            <h2 id="el-mueble" className="type-h2">
+              Closets a medida, no modulares
+            </h2>
+            <p className="type-lead mt-8">
               Un closet a medida no es un mueble que se acomoda en un hueco: es
               un mueble que se construye para ese hueco.
             </p>
@@ -101,7 +110,8 @@ export default function ClosetsPage() {
               quedan al ajustar módulos de catálogo a una pared que nunca mide
               lo que el catálogo supone.
             </p>
-            <p className="type-body mt-6 text-graphite">
+            <h3 className="type-h3 mt-12">Interior planeado según lo que guardas</h3>
+            <p className="type-body mt-4 text-graphite">
               La distribución interior se planea según lo que se va a guardar:
               colgado largo para vestidos y abrigos, colgado corto para camisas
               y pantalones, cajonería para lo que no cuelga, entrepaños,
@@ -109,11 +119,21 @@ export default function ClosetsPage() {
               cada proyecto, y es la diferencia entre un closet que se usa bien
               y uno que se llena mal desde el primer mes.
             </p>
-            <p className="type-body mt-6 text-graphite">
+            <h3 className="type-h3 mt-12">
+              Puertas corredizas, abatibles o vestidor abierto
+            </h3>
+            <p className="type-body mt-4 text-graphite">
               Las puertas se resuelven según el espacio libre que quede
               enfrente: corredizas cuando no hay sitio para abatir, abatibles
               cuando sí, o vestidor abierto sin puertas cuando el cuarto lo
               permite.
+            </p>
+            <h3 className="type-h3 mt-12">Medida, fabricación e instalación</h3>
+            <p className="type-body mt-4 text-graphite">
+              Tomamos las medidas en tu casa, fabricamos en nuestro taller de
+              San Andrés Cholula e instalamos nosotros mismos: quien armó el
+              closet es quien lo ajusta en sitio. Atendemos Puebla capital,
+              Cholula y la zona metropolitana.
             </p>
             {/* Faltan dos párrafos, que van aquí, en este orden, cuando
                 HECASA los confirme: los materiales y herrajes de closet con
@@ -196,7 +216,10 @@ export default function ClosetsPage() {
         </div>
       </section>
 
-      <CtaBand title="¿Tienes el espacio? Cuéntanos las medidas." />
+      <CtaBand
+        title="¿Tienes el espacio? Cuéntanos las medidas."
+        text="Escríbenos con las medidas aproximadas y lo que quieres guardar. La cotización no tiene costo."
+      />
 
       <JsonLd
         data={[

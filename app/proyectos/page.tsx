@@ -8,9 +8,9 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Proyectos de herrería y carpintería en Puebla",
+  title: "Proyectos de carpintería y herrería en Puebla",
   description:
-    "Cocinas integrales, vestidores, mobiliario a medida y trabajos de herrería fabricados por HECASA en Puebla. Una selección de trabajos realizados.",
+    "Closets, vestidores, cocinas integrales y muebles a medida fabricados e instalados en Puebla. Mira trabajos reales y pide tu cotización sin costo.",
   path: "/proyectos",
 });
 
@@ -19,8 +19,8 @@ export default function ProyectosPage() {
     <>
       <PageIntro
         label="Proyectos"
-        title="Trabajos realizados"
-        lead="Una selección de trabajos realizados por HECASA."
+        title="Trabajos de carpintería y herrería en Puebla"
+        lead="Closets, cocinas, muebles y piezas de metal fabricados e instalados por HECASA en Puebla y su zona metropolitana."
       />
 
       <div className="wrap pb-24 md:pb-32">

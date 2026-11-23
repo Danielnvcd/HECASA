@@ -11,6 +11,9 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Aviso de privacidad de HECASA: qué datos personales recabamos a través del sitio, para qué los usamos y cómo ejercer los derechos ARCO.",
   path: "/aviso-de-privacidad",
+  // Aparecía en Search Console para búsquedas de marca, compitiendo con la
+  // portada. Sigue enlazada desde el formulario y el pie, pero fuera del índice.
+  noindex: true,
 });
 
 /**

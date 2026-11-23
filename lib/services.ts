@@ -90,15 +90,19 @@ export const services: Service[] = [
     },
   },
   {
-    slug: "herreria-y-estructuras",
-    title: "Herrería y estructuras metálicas",
+    // El slug lleva «de acero» porque así se busca: «servicios de
+    // construcción en acero» ya trae impresiones, «estructuras metálicas» no.
+    // Antes era `herreria-y-estructuras`, solo como ancla de /servicios.
+    slug: "herreria-y-estructuras-de-acero",
+    title: "Herrería y estructuras de acero",
     summary: "Estructura, escaleras y entrepisos calculados para carga real.",
     body: "Escaleras, entrepisos, marquesinas y estructura metálica a medida. Fabricamos y soldamos en taller, y llevamos la pieza al sitio para montarla con el menor trabajo posible en obra.",
+    page: true,
     // Sin fotografía todavía: no hay ninguna de estructura metálica. Cuando
-    // exista, va en `fotos-maestras/servicios/herreria-y-estructuras.webp` y
-    // aquí se declara:
+    // exista, va en `fotos-maestras/servicios/herreria-y-estructuras-de-acero.webp`
+    // y aquí se declara:
     //   image: {
-    //     src: "/images/servicios/herreria-y-estructuras",
+    //     src: "/images/servicios/herreria-y-estructuras-de-acero",
     //     alt: "<qué se ve en la foto>",
     //   },
   },

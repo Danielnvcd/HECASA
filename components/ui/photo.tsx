@@ -44,7 +44,7 @@ export function Photo({
         alt={alt}
         fill
         sizes={sizes}
-        priority={priority}
+        preload={priority}
         className={`object-cover ${imageClassName}`}
       />
     </div>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { faq } from "./faq";
+import { serviceHref, services } from "./services";
 import {
   contact,
   isPlaceholder,
@@ -15,6 +16,12 @@ type PageMetaInput = {
   path: string;
   /** Ruta de la imagen para Open Graph. Por defecto, la imagen general del sitio. */
   image?: string;
+  /**
+   * Fuera del índice, pero con los enlaces seguidos. Para páginas que tienen
+   * que existir y no deben competir en resultados —el aviso de privacidad,
+   * que llegó a aparecer por búsquedas de marca en lugar de la portada—.
+   */
+  noindex?: boolean;
 };
 
 export const ogImage = {
@@ -30,13 +37,27 @@ export function pageMetadata({
   description,
   path,
   image,
+  noindex = false,
 }: PageMetaInput): Metadata {
   const url = `${siteUrl}${path === "/" ? "" : path}`;
 
   return {
-    title,
+    // `absolute` en la portada: su título ya lleva la marca y no debe pasar
+    // por la plantilla «%s · HECASA» del layout.
+    title: path === "/" ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
+    // `robots` del layout no se fusiona campo a campo: si la página declara
+    // el suyo, sustituye al completo. Por eso va también `googleBot`.
+    ...(noindex
+      ? {
+          robots: {
+            index: false,
+            follow: true,
+            googleBot: { index: false, follow: true },
+          },
+        }
+      : {}),
     openGraph: {
       type: "website",
       locale: "es_MX",
@@ -95,13 +116,38 @@ export function localBusinessJsonLd() {
     ],
     knowsAbout: [
       "Herrería",
-      "Carpintería",
+      "Carpintería a medida",
       "Muebles a medida",
       "Cocinas integrales",
       "Closets y vestidores",
-      "Estructuras metálicas",
+      "Estructuras de acero",
+      "Escaleras metálicas",
       "Portones y barandales",
     ],
+    logo: `${siteUrl}/icon.png`,
+    // Catálogo de servicios con su página, si la tienen. Sale de la misma
+    // lista que pinta `/servicios`, así que no se desfasa.
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Servicios de herrería y carpintería",
+      itemListElement: services.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          description: service.summary,
+          ...(service.page ? { url: `${siteUrl}${serviceHref(service)}` } : {}),
+        },
+      })),
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      email: contact.email.value,
+      url: `${siteUrl}/contacto`,
+      areaServed: "MX",
+      availableLanguage: "es",
+    },
     // Coordenadas reales del taller, tomadas de su ficha en Google Maps.
     geo: {
       "@type": "GeoCoordinates",

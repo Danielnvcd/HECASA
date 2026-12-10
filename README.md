@@ -25,6 +25,11 @@ npm run cf:preview    # vista previa en el runtime de Cloudflare Workers
 npm run cf:deploy     # compila y publica en Cloudflare
 ```
 
+`AGENTS.md` lo escribe `next dev` (Next.js 16.4): avisa a los asistentes de IA
+que esta versión de Next.js cambia APIs y convenciones, y que antes de escribir
+código consulten la documentación de la versión instalada en
+`node_modules/next/dist/docs/`. No se edita a mano: `next dev` lo restaura.
+
 ---
 
 ## Lo que falta para publicar

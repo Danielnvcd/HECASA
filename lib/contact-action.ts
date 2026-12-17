@@ -49,7 +49,7 @@ function unaLinea(value: string): string {
  *
  *   RESEND_API_KEY      clave de la cuenta
  *   CONTACT_TO_EMAIL    correo de HECASA que recibe las solicitudes
- *   CONTACT_FROM_EMAIL  remitente verificado en el dominio, p. ej. web@hecasa.mx
+ *   CONTACT_FROM_EMAIL  remitente verificado en el dominio, p. ej. web@hecasapuebla.com
  *
  * En Cloudflare se cargan con `wrangler secret put`, nunca en el repositorio.
  * Mientras falte alguna, el formulario avisa que el envío no está disponible en

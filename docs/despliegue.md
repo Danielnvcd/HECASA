@@ -52,7 +52,7 @@ nada y el sitio quedará con las URL canónicas mal. Mientras no esté, se usa
 Sigue disponible, desde una máquina que tenga las fotografías:
 
 ```bash
-NEXT_PUBLIC_SITE_URL=https://hecasa.mx npm run cf:deploy
+NEXT_PUBLIC_SITE_URL=https://hecasapuebla.com npm run cf:deploy
 ```
 
 Compila aquí y sube el resultado ya hecho. Útil para probar algo sin dejarlo en

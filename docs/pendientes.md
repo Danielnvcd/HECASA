@@ -99,7 +99,7 @@ Ver [fotografias.md](fotografias.md).
 Copiar `.env.example` a `.env.local` y completar:
 
 ```bash
-NEXT_PUBLIC_SITE_URL=https://hecasa.mx   # dominio real, sin barra final
+NEXT_PUBLIC_SITE_URL=https://hecasapuebla.com   # dominio real, sin barra final
 RESEND_API_KEY=
 CONTACT_TO_EMAIL=
 CONTACT_FROM_EMAIL=

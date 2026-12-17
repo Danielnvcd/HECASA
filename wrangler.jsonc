@@ -56,8 +56,8 @@
   // Dominio propio. Al contratarlo, descomentar y ajustar (el dominio tiene que
   // estar en la cuenta de Cloudflare), o hacerlo desde el panel del Worker:
   // "routes": [
-  //   { "pattern": "hecasa.mx", "custom_domain": true },
-  //   { "pattern": "www.hecasa.mx", "custom_domain": true }
+  //   { "pattern": "hecasapuebla.com", "custom_domain": true },
+  //   { "pattern": "www.hecasapuebla.com", "custom_domain": true }
   // ]
 
   // El sitio no usa ISR ni `revalidate`: todas las páginas se generan al

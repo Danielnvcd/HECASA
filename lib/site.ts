@@ -114,7 +114,7 @@ export type ContactField = {
 export const contact = {
   email: {
     label: "Correo",
-    value: "hecasapuebla@gmail.com",
+    value: "contacto@hecasapuebla.com",
     href: (v: string) => `mailto:${v}`,
   },
   /**

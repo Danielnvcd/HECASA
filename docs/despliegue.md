@@ -1,10 +1,17 @@
 # Despliegue en Cloudflare
 
 El sitio corre en **Cloudflare Workers** con el adaptador
-[@opennextjs/cloudflare](https://opennext.js.org/cloudflare). Las 19 páginas
-están generadas al compilar y se sirven como archivos estáticos, y las
-fotografías también. El Worker solo entra para una cosa: el Server Action del
-formulario.
+[@opennextjs/cloudflare](https://opennext.js.org/cloudflare). Las fotografías
+y los JS/CSS se sirven como archivos estáticos. Las 19 páginas (y la 404) se
+generan al compilar; el Worker las entrega leyendo ese HTML de su caché en los
+Static Assets, sin volver a renderizarlas. Lo único que ejecuta código de
+verdad es el Server Action del formulario.
+
+Esa caché la llena `npm run cf:build` (paso `populateCache local`). Si se
+compila con otro comando, las páginas siguen funcionando pero se renderizan en
+cada visita, y con el límite de CPU del plan gratuito una ráfaga de peticiones
+—un escáner probando `/wp-login.php` y similares— termina en errores 500 y
+«Worker exceeded CPU time limit». Ver `open-next.config.ts`.
 
 Se publica haciendo push: Cloudflare compila desde el repositorio. Por eso
 `fotos-maestras/` va versionada — de ahí salen las fotografías al compilar.

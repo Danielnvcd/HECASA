@@ -7,9 +7,11 @@
   // las peticiones del propio Worker salgan a internet como las de un cliente.
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
 
-  // Las páginas ya vienen generadas y se sirven como archivos estáticos, y
-  // desde que las fotografías se compilan a WebP en `scripts/imagenes.mjs`
-  // ellas también. El Worker solo entra para el Server Action del formulario.
+  // Las fotografías (WebP de `scripts/imagenes.mjs`) y los JS/CSS se sirven
+  // como archivos estáticos sin despertar al Worker. Las páginas sí pasan por
+  // él, pero solo para leer su HTML ya generado de `cdn-cgi/_next_cache`, dentro
+  // de estos mismos assets: no se vuelve a renderizar nada. Ver
+  // `open-next.config.ts`.
   //
   // Por eso ya no hay binding `images`: nadie optimiza nada en el borde, y el
   // sitio no depende de que estén activadas las Transformaciones de Imagen en
@@ -61,7 +63,8 @@
   // ]
 
   // El sitio no usa ISR ni `revalidate`: todas las páginas se generan al
-  // compilar. Por eso no hace falta caché incremental en R2 ni el binding
-  // WORKER_SELF_REFERENCE. Si algún día se añade `revalidate`, ver
+  // compilar y la caché incremental es de solo lectura, en los propios assets.
+  // Por eso no hace falta R2 ni el binding WORKER_SELF_REFERENCE. Si algún día
+  // se añade `revalidate`, ver
   // https://opennext.js.org/cloudflare/caching
 }

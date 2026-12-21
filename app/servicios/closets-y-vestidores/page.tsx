@@ -39,6 +39,11 @@ export const metadata: Metadata = pageMetadata({
 /** Preguntas propias de este servicio. Solo las que se pueden responder. */
 const preguntas = [
   {
+    question: "¿También hacen closets sencillos?",
+    answer:
+      "Sí. Igual hacemos un vestidor para una residencia que un closet sencillo para un departamento. Medimos, fabricamos e instalamos de la misma forma; lo que cambia son los materiales y los acabados que elijas.",
+  },
+  {
     question: "¿Qué diferencia hay entre un closet a medida y uno modular?",
     answer:
       "El modular parte de módulos de un catálogo y se acomoda en el hueco, así que casi siempre sobra o falta espacio y hay que rellenar con remates. El de medida se construye para ese hueco: aprovecha la altura completa hasta el techo y cierra contra el muro sin centímetros muertos.",
@@ -103,6 +108,11 @@ export default function ClosetsPage() {
             <p className="type-lead mt-8">
               Un closet a medida no es un mueble que se acomoda en un hueco: es
               un mueble que se construye para ese hueco.
+            </p>
+            <p className="type-body mt-8 text-graphite">
+              Hacemos desde vestidores completos para residencias hasta el
+              closet sencillo de una recámara. El trabajo y el cuidado son los
+              mismos.
             </p>
             <p className="type-body mt-8 text-graphite">
               Aprovecha la altura completa hasta el techo, cierra contra el muro

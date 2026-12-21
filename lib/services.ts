@@ -54,6 +54,7 @@ export const services: Service[] = [
       src: "/images/servicios/cocinas-integrales",
       alt: "Torre de gabinetes de cocina en madera clara con horno empotrado",
     },
+    page: true,
   },
   {
     slug: "closets-y-vestidores",

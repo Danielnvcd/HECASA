@@ -36,6 +36,8 @@ el marcado: el sitio nunca publica un teléfono o una dirección que no existan.
 | materiales que trabajamos              | `app/nosotros/page.tsx`, al final del texto de «Materiales» | escribirlo; un comentario marca el sitio |
 | materiales y herrajes de closet        | `app/servicios/closets-y-vestidores/page.tsx`, bloque «El mueble» | añadir el párrafo donde dice el comentario |
 | rango de precio y tiempo de entrega    | el mismo bloque, después del anterior        | ídem |
+| materiales, cubiertas y herrajes de cocina (de la opción sencilla a la de residencia) | `app/servicios/cocinas-integrales/page.tsx`, bloque «La cocina» | añadir el párrafo donde dice el comentario |
+| rango de precio y tiempo de entrega de cocina | el mismo bloque, después del anterior | ídem |
 
 No se inventaron años de experiencia, número de clientes, certificaciones,
 premios ni empresas clientes.

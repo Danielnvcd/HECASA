@@ -48,7 +48,7 @@ export default function HomePage() {
           id="servicios"
           label="01 · Qué hacemos"
           title="Servicios"
-          lead="Soluciones de herrería, carpintería y mobiliario diseñadas para cada espacio."
+          lead="Lo mismo hacemos la cocina de una residencia que el closet de un departamento. Todo a medida y con el mismo cuidado."
         />
         <ServicesList />
         <div className="mt-16">

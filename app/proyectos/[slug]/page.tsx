@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   return pageMetadata({
     title: `${project.title} · ${project.location}`,
-    description: project.excerpt,
+    description: project.metaDescription,
     path: `/proyectos/${project.slug}`,
     image: fotoParaCompartir(project.cover.src),
   });

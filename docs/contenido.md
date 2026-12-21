@@ -35,7 +35,9 @@ estructurados y su línea en el sitemap.
   title: "Cocina en Angelópolis",
   location: "Puebla, México",
   category: "Cocinas integrales",
-  excerpt: "Una línea que también sirve de meta description.",
+  excerpt: "Una línea para la galería.",
+  metaDescription:
+    "Lo que sale en Google: qué es, «a medida en Puebla» y la cotización (≤ 155 caracteres).",
   description: ["Primer párrafo.", "Segundo párrafo."],
   details: [{ label: "Materiales", value: "Encino" }],
   cover: { src: "/images/proyectos/cocina-en-angelopolis/01.jpg", alt: "…", shape: "landscape" },
